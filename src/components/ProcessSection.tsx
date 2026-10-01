@@ -1,230 +1,212 @@
 import React, { useState } from 'react';
 import {
-  Compass,
+  MessageSquare,
   FileCheck,
-  Map,
-  PenTool,
-  Terminal,
-  Cpu,
-  CheckCircle2,
-  Users,
+  Compass,
+  Palette,
+  Code,
+  UploadCloud,
+  CheckCircle,
+  Eye,
   Rocket,
-  Headphones,
+  ShieldCheck,
+  ChevronDown,
+  ChevronUp,
   ArrowRight,
-  Sparkles,
-  ChevronRight,
 } from 'lucide-react';
 import { PROCESS_STEPS } from '../data/content';
 
 export const ProcessSection: React.FC = () => {
-  const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
+  const [expandedPhase, setExpandedPhase] = useState<number | null>(null);
+  const [showAllStepsModal, setShowAllStepsModal] = useState(false);
 
-  const getStepIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Compass':
-        return Compass;
-      case 'FileCheck':
-        return FileCheck;
-      case 'Map':
-        return Map;
-      case 'PenTool':
-        return PenTool;
-      case 'Terminal':
-        return Terminal;
-      case 'Cpu':
-        return Cpu;
-      case 'CheckCircle2':
-        return CheckCircle2;
-      case 'Users':
-        return Users;
-      case 'Rocket':
-        return Rocket;
-      case 'Headphones':
-        return Headphones;
-      default:
-        return Compass;
-    }
-  };
-
-  const currentStep = PROCESS_STEPS[activeStepIndex];
-  const CurrentIcon = getStepIcon(currentStep.icon);
+  // Four Large Phases grouping the 10 steps
+  const phases = [
+    {
+      phaseNum: '01',
+      title: 'Understand',
+      subtitle: 'Discovery + Requirements',
+      summary: 'We learn about your business, goals, audience, and technical needs.',
+      steps: [PROCESS_STEPS[0], PROCESS_STEPS[1]],
+      accentColor: '#FF5A1F',
+    },
+    {
+      phaseNum: '02',
+      title: 'Plan & Design',
+      subtitle: 'Strategy + Design',
+      summary: 'We create a tailored digital strategy, wireframes, and modern visual UI.',
+      steps: [PROCESS_STEPS[2], PROCESS_STEPS[3]],
+      accentColor: '#FF5A1F',
+    },
+    {
+      phaseNum: '03',
+      title: 'Develop & Test',
+      subtitle: 'Development + Functionality',
+      summary: 'We build with precision using modern frameworks and integrate business features.',
+      steps: [PROCESS_STEPS[4], PROCESS_STEPS[5], PROCESS_STEPS[6]],
+      accentColor: '#FF5A1F',
+    },
+    {
+      phaseNum: '04',
+      title: 'Launch & Support',
+      subtitle: 'Testing, Deployment + Support',
+      summary: 'We review, test thoroughly, launch seamlessly, and stay with you for ongoing care.',
+      steps: [PROCESS_STEPS[7], PROCESS_STEPS[8], PROCESS_STEPS[9]],
+      accentColor: '#FF5A1F',
+    },
+  ];
 
   return (
-    <section id="process" className="py-20 md:py-28 bg-[#FAF9F6] border-t border-zinc-200/80">
+    <section id="process" className="py-20 md:py-28 bg-[#FAF9F6] border-b border-zinc-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-bold uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Structured Delivery</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111111] tracking-tight leading-tight mb-4">
-            How We Build <span className="text-[#FF5A1F]">Your Website.</span>
+        {/* Section Header (matches reference design) */}
+        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+          <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+            HOW WE WORK
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-tight mb-3">
+            From Idea <span className="text-[#FF5A1F]">to Impact.</span>
           </h2>
           <p className="text-base sm:text-lg text-[#6B6B6B] leading-relaxed">
-            A clear, step-by-step process from first conversation to ongoing support. You always
-            know what stage your website is at, what is being worked on, and what comes next.
+            A clear and simple process to turn your vision into a powerful digital experience.
           </p>
         </div>
 
-        {/* Desktop Horizontal Step Navigation Selector */}
-        <div className="hidden lg:block mb-8">
-          <div className="relative flex items-center justify-between border-b border-zinc-200 pb-4">
-            {PROCESS_STEPS.map((step, idx) => {
-              const isActive = activeStepIndex === idx;
-              return (
-                <button
-                  key={step.step}
-                  onClick={() => setActiveStepIndex(idx)}
-                  className="flex flex-col items-center group focus:outline-none cursor-pointer relative"
-                >
-                  <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-xs transition-all ${
-                      isActive
-                        ? 'bg-[#FF5A1F] text-white shadow-md scale-110'
-                        : 'bg-white text-zinc-600 border border-zinc-300 group-hover:border-[#FF5A1F] group-hover:text-[#FF5A1F]'
-                    }`}
-                  >
-                    {step.step}
-                  </div>
-                  <span
-                    className={`text-[11px] font-semibold mt-2 transition-colors ${
-                      isActive ? 'text-[#FF5A1F]' : 'text-zinc-500 group-hover:text-zinc-900'
-                    }`}
-                  >
-                    {step.title}
-                  </span>
-
-                  {isActive && (
-                    <div className="absolute -bottom-4 w-12 h-1 bg-[#FF5A1F] rounded-t-full" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Selected Step Feature Card (Desktop Presentation) */}
-        <div className="hidden lg:grid grid-cols-12 gap-8 items-center bg-white rounded-3xl p-8 sm:p-10 border border-zinc-200/90 shadow-sm mb-12">
-          <div className="col-span-5 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-bold font-mono">
-              <span>STEP {currentStep.step} OF 10</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center">
-                <CurrentIcon className="w-6 h-6" />
-              </div>
-              <h3 className="text-2xl font-extrabold text-zinc-900">{currentStep.title}</h3>
-            </div>
-            <p className="text-base text-zinc-700 leading-relaxed">{currentStep.description}</p>
-
-            <div className="flex items-center gap-3 pt-2">
-              <button
-                onClick={() =>
-                  setActiveStepIndex((prev) => (prev > 0 ? prev - 1 : PROCESS_STEPS.length - 1))
-                }
-                className="px-4 py-2 rounded-xl border border-zinc-200 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 cursor-pointer"
-              >
-                ← Previous Step
-              </button>
-              <button
-                onClick={() =>
-                  setActiveStepIndex((prev) => (prev < PROCESS_STEPS.length - 1 ? prev + 1 : 0))
-                }
-                className="px-4 py-2 rounded-xl bg-[#FF5A1F] text-white text-xs font-semibold hover:bg-[#e04a12] cursor-pointer flex items-center gap-1.5"
-              >
-                <span>Next Step</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          <div className="col-span-7 bg-[#FAF9F6] rounded-2xl p-6 border border-zinc-200/80">
-            <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-3">
-              Key Deliverables & Activities:
-            </span>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {currentStep.deliverables?.map((deliv, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-zinc-200/70 text-xs sm:text-sm font-semibold text-zinc-800"
-                >
-                  <div className="w-2 h-2 rounded-full bg-[#FF5A1F]" />
-                  <span>{deliv}</span>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-zinc-500 mt-4 italic">
-              Every step is communicated directly through progress updates and milestone check-ins.
-            </p>
-          </div>
-        </div>
-
-        {/* Mobile & Tablet Vertical Interactive Accordion Timeline */}
-        <div className="lg:hidden space-y-3">
-          {PROCESS_STEPS.map((step, idx) => {
-            const isOpen = activeStepIndex === idx;
-            const StepIcon = getStepIcon(step.icon);
+        {/* 4 Large Phases Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {phases.map((phase, idx) => {
+            const isExpanded = expandedPhase === idx;
 
             return (
               <div
-                key={step.step}
-                className={`rounded-2xl border transition-all ${
-                  isOpen
-                    ? 'bg-white border-[#FF5A1F] shadow-sm'
-                    : 'bg-white/80 border-zinc-200/90'
+                key={phase.phaseNum}
+                id={`process-phase-${phase.phaseNum}`}
+                className={`bg-white rounded-2xl p-6 sm:p-7 border transition-all duration-200 flex flex-col justify-between ${
+                  isExpanded
+                    ? 'border-[#FF5A1F] shadow-lg ring-1 ring-[#FF5A1F]/20'
+                    : 'border-zinc-200/90 hover:border-zinc-300 shadow-2xs hover:shadow-md'
                 }`}
               >
-                <button
-                  onClick={() => setActiveStepIndex(isOpen ? -1 : idx)}
-                  className="w-full p-4.5 flex items-center justify-between text-left cursor-pointer"
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center font-mono font-bold text-xs transition-colors ${
-                        isOpen ? 'bg-[#FF5A1F] text-white' : 'bg-[#FFF0E8] text-[#FF5A1F]'
-                      }`}
-                    >
-                      {step.step}
-                    </div>
-                    <div>
-                      <h4 className="text-sm sm:text-base font-bold text-zinc-900">
-                        {step.title}
-                      </h4>
-                      <span className="text-[11px] text-zinc-500 line-clamp-1">
-                        {step.description}
-                      </span>
-                    </div>
+                <div>
+                  {/* Phase Number Header */}
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-2xl sm:text-3xl font-black font-mono text-[#FF5A1F]">
+                      {phase.phaseNum}
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 bg-zinc-100 px-2.5 py-1 rounded-md">
+                      {phase.subtitle}
+                    </span>
                   </div>
-                  <ChevronRight
-                    className={`w-4 h-4 text-zinc-400 transition-transform ${
-                      isOpen ? 'rotate-90 text-[#FF5A1F]' : ''
-                    }`}
-                  />
-                </button>
 
-                {isOpen && (
-                  <div className="px-5 pb-5 pt-1 border-t border-zinc-100 text-xs text-zinc-600 space-y-3">
-                    <p className="leading-relaxed">{step.description}</p>
-                    {step.deliverables && (
-                      <div className="space-y-1.5 pt-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block">
-                          Deliverables:
-                        </span>
-                        {step.deliverables.map((d, dIdx) => (
-                          <div key={dIdx} className="flex items-center gap-2 text-zinc-800 font-medium">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
-                            <span>{d}</span>
-                          </div>
-                        ))}
-                      </div>
+                  <h3 className="text-xl font-bold text-[#111111] mb-2">{phase.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] leading-relaxed mb-6">
+                    {phase.summary}
+                  </p>
+
+                  {/* Expandable detailed steps */}
+                  {isExpanded && (
+                    <div className="space-y-3 pt-4 border-t border-zinc-100 animate-in fade-in duration-150">
+                      {phase.steps.map((step) => (
+                        <div key={step.step} className="p-3 bg-zinc-50 rounded-xl">
+                          <span className="text-[11px] font-mono font-bold text-[#FF5A1F] block">
+                            Step {step.step}: {step.title}
+                          </span>
+                          <p className="text-xs text-zinc-600 mt-1 leading-snug">
+                            {step.description}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Card footer expand toggle */}
+                <div className="pt-4 mt-2 border-t border-zinc-100">
+                  <button
+                    onClick={() => setExpandedPhase(isExpanded ? null : idx)}
+                    className="w-full py-2 text-xs font-bold text-zinc-700 hover:text-[#FF5A1F] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <span>{isExpanded ? 'Hide Steps' : 'View Detailed Steps'}</span>
+                    {isExpanded ? (
+                      <ChevronUp className="w-3.5 h-3.5" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5" />
                     )}
-                  </div>
-                )}
+                  </button>
+                </div>
               </div>
             );
           })}
         </div>
+
+        {/* Action button to view all 10 steps in one complete view */}
+        <div className="mt-12 text-center">
+          <button
+            onClick={() => setShowAllStepsModal(true)}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-zinc-50 border border-zinc-300 text-xs sm:text-sm font-bold text-[#111111] hover:text-[#FF5A1F] transition-all shadow-2xs cursor-pointer"
+          >
+            <span>Explore Complete 10-Step Lifecycle</span>
+            <ArrowRight className="w-4 h-4 text-[#FF5A1F]" />
+          </button>
+        </div>
+
+        {/* Complete 10-Step Modal Overlay if requested */}
+        {showAllStepsModal && (
+          <div
+            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+            onClick={() => setShowAllStepsModal(false)}
+          >
+            <div
+              className="bg-[#FAF9F6] rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 border border-zinc-200 shadow-2xl space-y-6"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between border-b border-zinc-200 pb-4">
+                <div>
+                  <span className="text-xs font-mono font-bold uppercase text-[#FF5A1F] tracking-widest">
+                    Aakar Development Lifecycle
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-black text-zinc-900 mt-0.5">
+                    Our Complete 10-Step Process
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setShowAllStepsModal(false)}
+                  className="p-2 rounded-full hover:bg-zinc-200 text-zinc-700 font-bold"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                {PROCESS_STEPS.map((step) => (
+                  <div
+                    key={step.step}
+                    className="p-4 bg-white rounded-xl border border-zinc-200/80 shadow-2xs flex gap-4"
+                  >
+                    <span className="text-sm font-black font-mono text-[#FF5A1F] bg-[#FFF0E8] w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0">
+                      {step.step}
+                    </span>
+                    <div>
+                      <h4 className="text-sm font-bold text-zinc-900">{step.title}</h4>
+                      <p className="text-xs text-zinc-600 mt-1 leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-2 text-right">
+                <button
+                  onClick={() => setShowAllStepsModal(false)}
+                  className="px-6 py-2.5 rounded-full bg-[#111111] text-white font-bold text-xs hover:bg-zinc-800"
+                >
+                  Close Roadmap
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

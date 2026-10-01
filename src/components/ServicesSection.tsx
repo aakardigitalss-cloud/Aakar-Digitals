@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Layout,
+  PenTool,
   Code2,
   Workflow,
   Gauge,
@@ -8,22 +8,23 @@ import {
   ArrowRight,
   CheckCircle2,
   Sparkles,
-  ExternalLink,
+  ChevronRight,
+  Layers,
 } from 'lucide-react';
 import { SERVICES_DATA } from '../data/content';
-import { ServiceItem } from '../types';
 
 interface ServicesSectionProps {
   onSelectService: (serviceTitle: string) => void;
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectService }) => {
-  const [selectedServiceId, setSelectedServiceId] = useState<string>('design');
+  const [activeServiceId, setActiveServiceId] = useState<string>('design');
 
-  const getIcon = (iconName: string) => {
+  const getServiceIcon = (iconName: string) => {
     switch (iconName) {
       case 'Layout':
-        return Layout;
+      case 'PenTool':
+        return PenTool;
       case 'Code2':
         return Code2;
       case 'Workflow':
@@ -33,147 +34,188 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
       case 'ShieldCheck':
         return ShieldCheck;
       default:
-        return Layout;
+        return PenTool;
     }
   };
 
-  const activeService = SERVICES_DATA.find((s) => s.id === selectedServiceId) || SERVICES_DATA[0];
-  const ActiveIcon = getIcon(activeService.icon);
-
   return (
-    <section id="services" className="py-20 md:py-28 bg-[#FAF9F6] border-t border-zinc-200/80">
+    <section id="services" className="py-20 md:py-28 bg-[#FAF9F6] border-b border-zinc-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-bold uppercase tracking-wider mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Our Services</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111111] tracking-tight leading-tight">
-              Everything You Need to <span className="text-[#FF5A1F]">Grow Online.</span>
+        {/* Section Header with Eyebrow and Explore Link */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 gap-4">
+          <div>
+            <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+              OUR SERVICES
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-tight">
+              Everything You Need <br className="hidden sm:inline" />
+              <span className="text-[#FF5A1F]">to Grow Online.</span>
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#6B6B6B] leading-relaxed">
-              Aakar Digital offers end-to-end web development services, from first design concept to
-              a fully functional, tested, and supported website.
-            </p>
           </div>
 
           <button
             onClick={() => onSelectService('All Services')}
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#FF5A1F] hover:text-[#e04a12] group cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#FF5A1F] hover:text-[#e04a12] transition-colors cursor-pointer self-start sm:self-end"
           >
-            <span>Inquire About All Services</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            <span>Explore All Services</span>
+            <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
-        {/* 5-Column Interactive Cards Grid (as in visual reference) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-12">
-          {SERVICES_DATA.map((service) => {
-            const Icon = getIcon(service.icon);
-            const isSelected = service.id === selectedServiceId;
+        {/* Editorial Split Layout: Left Pitch & Right Interactive Expanding List */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* LEFT: Editorial Philosophy & Context */}
+          <div className="lg:col-span-5 space-y-6">
+            <p className="text-base sm:text-lg text-[#6B6B6B] leading-relaxed">
+              Aakar Digital offers end-to-end web development services, from first design concept to
+              a fully functional, tested, and supported website.
+            </p>
 
-            return (
-              <div
-                key={service.id}
-                id={`service-card-${service.id}`}
-                onClick={() => setSelectedServiceId(service.id)}
-                className={`cursor-pointer rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between border ${
-                  isSelected
-                    ? 'bg-white border-[#FF5A1F] shadow-lg ring-2 ring-[#FF5A1F]/10 -translate-y-1'
-                    : 'bg-white/80 hover:bg-white border-zinc-200/90 hover:border-orange-300 shadow-2xs hover:shadow-md'
-                }`}
+            <div className="p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs space-y-4">
+              <span className="text-xs font-bold text-zinc-900 uppercase tracking-wider block">
+                How We Deliver Value:
+              </span>
+              <ul className="space-y-3 text-xs sm:text-sm text-zinc-700">
+                <li className="flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-full bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                  </div>
+                  <span>
+                    <strong>Business Alignment:</strong> Built around your real commercial goals,
+                    not abstract design trends.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-full bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                  </div>
+                  <span>
+                    <strong>Production Rigor:</strong> Handled with modern frameworks, clean code,
+                    and cross-device verification.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-full bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                  </div>
+                  <span>
+                    <strong>Long-Term Support:</strong> We stay by your side after launch for
+                    updates, bug fixes, and maintenance.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="pt-2">
+              <button
+                onClick={() => onSelectService('Custom Consultation')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-sm font-bold shadow-sm transition-all cursor-pointer"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
+                <span>Discuss Your Requirements</span>
+                <ArrowRight className="w-4 h-4 text-[#FF5A1F]" />
+              </button>
+            </div>
+          </div>
+
+          {/* RIGHT: Interactive Editorial Service List (Expands on Click/Hover) */}
+          <div className="lg:col-span-7 space-y-3">
+            {SERVICES_DATA.map((service, index) => {
+              const Icon = getServiceIcon(service.icon);
+              const isExpanded = activeServiceId === service.id;
+
+              return (
+                <div
+                  key={service.id}
+                  id={`service-item-${service.id}`}
+                  onClick={() => setActiveServiceId(service.id)}
+                  className={`rounded-2xl transition-all duration-200 cursor-pointer border overflow-hidden ${
+                    isExpanded
+                      ? 'bg-white border-[#FF5A1F] shadow-md'
+                      : 'bg-white/80 hover:bg-white border-zinc-200/90 hover:border-zinc-300'
+                  }`}
+                >
+                  {/* Service Row Header */}
+                  <div className="p-5 sm:p-6 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <div
+                        className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors flex-shrink-0 ${
+                          isExpanded
+                            ? 'bg-[#FF5A1F] text-white'
+                            : 'bg-[#FFF0E8] text-[#FF5A1F]'
+                        }`}
+                      >
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-mono font-bold text-zinc-400">
+                            {service.number}
+                          </span>
+                          <h3 className="text-lg sm:text-xl font-bold text-[#111111]">
+                            {service.title}
+                          </h3>
+                        </div>
+                        <p className="text-xs text-[#6B6B6B] mt-0.5 line-clamp-1">
+                          {service.description}
+                        </p>
+                      </div>
+                    </div>
+
                     <div
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
-                        isSelected ? 'bg-[#FF5A1F] text-white' : 'bg-[#FFF0E8] text-[#FF5A1F]'
+                      className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-transform duration-200 ${
+                        isExpanded
+                          ? 'bg-[#FFF0E8] text-[#FF5A1F] rotate-90'
+                          : 'bg-zinc-100 text-zinc-400'
                       }`}
                     >
-                      <Icon className="w-5 h-5" />
+                      <ChevronRight className="w-4 h-4" />
                     </div>
-                    <span className="text-xs font-mono font-bold text-zinc-400">
-                      {service.number}
-                    </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-zinc-900 mb-2 leading-snug">
-                    {service.title}
-                  </h3>
+                  {/* Expanded Sub-Services & Inquire Action */}
+                  {isExpanded && (
+                    <div className="px-5 sm:px-6 pb-6 pt-1 border-t border-zinc-100 bg-[#FAF9F6]/50 animate-in fade-in duration-150">
+                      <p className="text-sm text-zinc-700 leading-relaxed mb-4">
+                        {service.description}
+                      </p>
 
-                  <p className="text-xs text-[#6B6B6B] leading-relaxed mb-4 line-clamp-3">
-                    {service.description}
-                  </p>
-                </div>
+                      <div className="space-y-2 mb-5">
+                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 block">
+                          Included Capabilities:
+                        </span>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {service.subServices.map((sub) => (
+                            <div
+                              key={sub}
+                              className="flex items-center gap-2 text-xs font-medium text-zinc-800 bg-white px-3 py-2 rounded-lg border border-zinc-200/70"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] flex-shrink-0" />
+                              <span>{sub}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
 
-                <div className="pt-3 border-t border-zinc-100 flex items-center justify-between text-xs">
-                  <span className={`font-semibold ${isSelected ? 'text-[#FF5A1F]' : 'text-zinc-600'}`}>
-                    {service.subServices.length} Features
-                  </span>
-                  <span
-                    className={`inline-flex items-center gap-1 font-bold ${
-                      isSelected ? 'text-[#FF5A1F]' : 'text-zinc-400'
-                    }`}
-                  >
-                    <span>View</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Selected Service In-Depth Feature Breakdown Drawer / Card */}
-        <div className="bg-white rounded-3xl p-7 sm:p-10 border border-zinc-200/90 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Detail */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-bold uppercase tracking-wider">
-                <ActiveIcon className="w-3.5 h-3.5" />
-                <span>Service {activeService.number} • {activeService.tag}</span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
-                {activeService.title}
-              </h3>
-              <p className="text-sm sm:text-base text-[#6B6B6B] leading-relaxed">
-                {activeService.description}
-              </p>
-
-              <div className="pt-2">
-                <button
-                  onClick={() => onSelectService(activeService.title)}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-[#FF5A1F] hover:bg-[#e04a12] shadow-sm hover:shadow-md transition-all cursor-pointer"
-                >
-                  <span>Request {activeService.title}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Right Sub-Services List */}
-            <div className="lg:col-span-7 bg-[#FAF9F6] rounded-2xl p-6 sm:p-8 border border-zinc-200/80">
-              <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-4">
-                Included Capabilities & Scope:
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {activeService.subServices.map((sub, idx) => (
-                  <div
-                    key={sub}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-white border border-zinc-200/80 shadow-2xs hover:border-[#FF5A1F]/50 transition-colors"
-                  >
-                    <div className="w-6 h-6 rounded-lg bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <div className="flex items-center justify-between pt-2">
+                        <span className="text-xs text-zinc-500">
+                          Tailored specifically to your business model
+                        </span>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSelectService(service.title);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white bg-[#FF5A1F] hover:bg-[#e04a12] transition-colors cursor-pointer"
+                        >
+                          <span>Inquire About {service.title}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
-                    <span className="text-xs sm:text-sm font-semibold text-zinc-800">
-                      {sub}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

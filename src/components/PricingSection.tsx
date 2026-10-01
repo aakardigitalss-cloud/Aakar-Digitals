@@ -1,122 +1,193 @@
 import React, { useState } from 'react';
-import { Check, ArrowRight, HelpCircle, Sparkles, Shield, Clock } from 'lucide-react';
-import { PRICING_TIERS } from '../data/content';
-import { PricingTier } from '../types';
+import { Check, ArrowRight, ShieldCheck, Sparkles, HelpCircle } from 'lucide-react';
 
 interface PricingSectionProps {
   onSelectTier: (tierName: string) => void;
 }
 
 export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) => {
-  const [currencyMode, setCurrencyMode] = useState<'INR' | 'USD'>('INR');
+  const [billingMode, setBillingMode] = useState<'onetime' | 'monthly'>('onetime');
+  const [showEstimatedFigures, setShowEstimatedFigures] = useState(false);
+
+  const packages = [
+    {
+      id: 'starter',
+      name: 'Starter',
+      target: 'Perfect for small businesses and personal brands.',
+      placeholderPrice: '₹XX,XXX',
+      sampleEstimate: '₹9,999/-',
+      monthlyPrice: '₹2,499/mo',
+      popular: false,
+      features: [
+        '5 Pages Website',
+        'Mobile Responsive Design',
+        'Basic SEO Setup',
+        'Contact Form & Lead Capture',
+        '1 Month Post-Launch Support',
+      ],
+    },
+    {
+      id: 'business',
+      name: 'Business',
+      target: 'Ideal for growing businesses that need real traction.',
+      placeholderPrice: '₹XX,XXX',
+      sampleEstimate: '₹14,999/-',
+      monthlyPrice: '₹3,999/mo',
+      popular: true, // Subtle orange moment
+      features: [
+        'Up to 10 Custom Pages',
+        'Bespoke UI/UX Design',
+        'Full SEO Optimization',
+        'WhatsApp Direct Integration',
+        'Speed & Performance Tuning',
+        '3 Months Post-Launch Support',
+      ],
+    },
+    {
+      id: 'premium',
+      name: 'Premium',
+      target: 'For established businesses with bigger requirements.',
+      placeholderPrice: '₹XX,XXX',
+      sampleEstimate: '₹19,999/-',
+      monthlyPrice: '₹5,999/mo',
+      popular: false,
+      features: [
+        'Up to 20 Pages / Complex Scope',
+        'Custom High-End Design & Motion',
+        'Advanced Business Features & CMS',
+        'Speed Optimization & Audit',
+        'Security Hardening & Backups',
+        '6 Months Post-Launch Support',
+      ],
+    },
+    {
+      id: 'ecommerce',
+      name: 'E-Commerce / Custom',
+      target: 'For online stores or custom web applications.',
+      placeholderPrice: '₹XX,XXX',
+      sampleEstimate: '₹24,999/-',
+      monthlyPrice: 'Custom Plan',
+      popular: false,
+      features: [
+        'Product Catalog Management',
+        'Payment Gateway Integration',
+        'Order & Checkout Workflows',
+        'Database & Inventory Logic',
+        'Mobile-First Shopping Flow',
+        '3 Months Priority Support',
+      ],
+    },
+  ];
 
   return (
-    <section id="pricing" className="py-20 md:py-28 bg-[#FAF9F6] border-t border-zinc-200/80">
+    <section id="pricing" className="py-20 md:py-28 bg-[#FAF9F6] border-b border-zinc-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-bold uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Transparent Pricing Model</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111111] tracking-tight leading-tight mb-4">
-            Structured Packages for <span className="text-[#FF5A1F]">Every Stage.</span>
+        {/* Section Header (matches reference design) */}
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+            CHOOSE YOUR PLAN
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-tight mb-3">
+            Simple Pricing. <span className="text-[#FF5A1F]">Real Value.</span>
           </h2>
           <p className="text-base sm:text-lg text-[#6B6B6B] leading-relaxed">
-            Every project is unique. We provide clear baseline scopes with placeholder starting
-            rates. Request a personalized quote to get an exact itemized estimate tailored to your
-            goals.
+            Transparent pricing with everything you need to get started. No hidden charges.
           </p>
 
-          {/* Currency / Region Preference Switcher */}
-          <div className="inline-flex items-center p-1 bg-zinc-200/70 rounded-full mt-6 text-xs font-semibold">
+          {/* Pricing Switcher Controls */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+            {/* Billing Mode Switcher (Monthly / One-Time) */}
+            <div className="inline-flex items-center p-1 bg-zinc-200/70 rounded-full text-xs font-bold">
+              <button
+                onClick={() => setBillingMode('monthly')}
+                className={`px-5 py-1.5 rounded-full transition-all cursor-pointer ${
+                  billingMode === 'monthly'
+                    ? 'bg-white text-zinc-900 shadow-xs'
+                    : 'text-zinc-600 hover:text-zinc-900'
+                }`}
+              >
+                Monthly Retainer
+              </button>
+              <button
+                onClick={() => setBillingMode('onetime')}
+                className={`px-5 py-1.5 rounded-full transition-all cursor-pointer ${
+                  billingMode === 'onetime'
+                    ? 'bg-[#FF5A1F] text-white shadow-xs'
+                    : 'text-zinc-600 hover:text-zinc-900'
+                }`}
+              >
+                One-Time Project
+              </button>
+            </div>
+
+            {/* Placeholder Indicator Toggle (Honesty Principle) */}
             <button
-              onClick={() => setCurrencyMode('INR')}
-              className={`px-4 py-1.5 rounded-full transition-all ${
-                currencyMode === 'INR'
-                  ? 'bg-white text-zinc-900 shadow-xs font-bold'
-                  : 'text-zinc-600 hover:text-zinc-900'
-              }`}
+              onClick={() => setShowEstimatedFigures(!showEstimatedFigures)}
+              className="text-xs font-medium text-zinc-500 hover:text-zinc-800 underline underline-offset-4 cursor-pointer"
             >
-              India (INR ₹)
-            </button>
-            <button
-              onClick={() => setCurrencyMode('USD')}
-              className={`px-4 py-1.5 rounded-full transition-all ${
-                currencyMode === 'USD'
-                  ? 'bg-white text-zinc-900 shadow-xs font-bold'
-                  : 'text-zinc-600 hover:text-zinc-900'
-              }`}
-            >
-              International (USD $)
+              {showEstimatedFigures ? 'View Standard Placeholder Format' : 'View Sample Baseline Estimates'}
             </button>
           </div>
         </div>
 
-        {/* 4 Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-          {PRICING_TIERS.map((tier) => {
-            const displayRate =
-              currencyMode === 'INR'
-                ? tier.priceDisplay
-                : tier.id === 'custom'
-                ? 'Custom Quote'
-                : 'Starting at $XXX';
+        {/* 4 Clean Vertical Package Cards (matches reference layout) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {packages.map((pkg) => {
+            const price =
+              billingMode === 'monthly'
+                ? pkg.monthlyPrice
+                : showEstimatedFigures
+                ? pkg.sampleEstimate
+                : pkg.placeholderPrice;
 
             return (
               <div
-                key={tier.id}
-                id={`pricing-card-${tier.id}`}
-                className="bg-white rounded-3xl p-7 border border-zinc-200/90 hover:border-orange-300 shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative group"
+                key={pkg.id}
+                id={`pricing-card-${pkg.id}`}
+                className={`bg-white rounded-2xl p-6 sm:p-7 border flex flex-col justify-between transition-all duration-200 relative ${
+                  pkg.popular
+                    ? 'border-[#FF5A1F] shadow-lg ring-1 ring-[#FF5A1F]/20'
+                    : 'border-zinc-200/90 hover:border-zinc-300 shadow-2xs hover:shadow-md'
+                }`}
               >
                 <div>
-                  {/* Card Header */}
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold font-mono tracking-widest text-[#FF5A1F] uppercase">
-                      {tier.name}
-                    </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-600 font-medium">
-                      Fixed Scope
-                    </span>
+                  {/* Package Name & Subtle Badge */}
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="text-xl font-bold text-[#111111]">{pkg.name}</h3>
+                    {pkg.popular && (
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF5A1F] text-white">
+                        Recommended
+                      </span>
+                    )}
                   </div>
 
-                  <p className="text-sm font-semibold text-zinc-900 mb-4 min-h-[40px]">
-                    {tier.tagline}
+                  <p className="text-xs text-[#6B6B6B] min-h-[36px] leading-relaxed mb-4">
+                    {pkg.target}
                   </p>
 
                   {/* Price Banner */}
-                  <div className="py-4 border-y border-zinc-100 mb-5">
-                    <div className="text-2xl sm:text-3xl font-black text-zinc-950 tracking-tight">
-                      {displayRate}
+                  <div className="py-4 border-y border-zinc-100 mb-6">
+                    <div className="text-3xl font-black text-[#111111] tracking-tight">
+                      {price}
                     </div>
-                    <span className="text-xs text-[#6B6B6B] block mt-1">
-                      {tier.period || 'tailored scope'}
+                    <span className="text-[11px] text-zinc-400 block mt-0.5">
+                      {billingMode === 'monthly'
+                        ? 'Includes ongoing maintenance'
+                        : 'Fixed project scope + handover'}
                     </span>
                   </div>
 
-                  {/* Description & Ideal For */}
-                  <p className="text-xs text-zinc-600 leading-relaxed mb-4">
-                    {tier.description}
-                  </p>
-
-                  <div className="mb-5 p-3 rounded-xl bg-[#FAF9F6] border border-zinc-200/60">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-zinc-700 mb-1">
-                      <Clock className="w-3 h-3 text-[#FF5A1F]" />
-                      <span>Timeline: {tier.deliveryEstimate}</span>
-                    </div>
-                    <span className="text-[10px] text-zinc-500 block">
-                      Best for: {tier.idealFor}
-                    </span>
-                  </div>
-
-                  {/* Feature Checklist */}
-                  <div className="space-y-2.5 mb-6">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-2">
-                      Included Deliverables:
-                    </span>
-                    {tier.features.map((feat, idx) => (
+                  {/* Deliverables checklist */}
+                  <div className="space-y-3 mb-6">
+                    {pkg.features.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs text-zinc-700">
-                        <div className="w-4 h-4 rounded-full bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div
+                          className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
+                            pkg.popular
+                              ? 'bg-[#FFF0E8] text-[#FF5A1F]'
+                              : 'bg-zinc-100 text-zinc-600'
+                          }`}
+                        >
                           <Check className="w-2.5 h-2.5 stroke-[3]" />
                         </div>
                         <span className="leading-snug">{feat}</span>
@@ -125,13 +196,17 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
                   </div>
                 </div>
 
-                {/* Card CTA */}
-                <div className="pt-4 border-t border-zinc-100">
+                {/* Card CTA Button */}
+                <div className="pt-2">
                   <button
-                    onClick={() => onSelectTier(tier.name)}
-                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-zinc-900 group-hover:text-white bg-zinc-100 group-hover:bg-[#FF5A1F] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
+                    onClick={() => onSelectTier(pkg.name)}
+                    className={`w-full py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                      pkg.popular
+                        ? 'bg-[#FF5A1F] hover:bg-[#e04a12] text-white shadow-sm'
+                        : 'bg-white hover:bg-zinc-50 text-[#111111] border border-zinc-300 hover:border-zinc-400'
+                    }`}
                   >
-                    <span>Request {tier.name} Scope</span>
+                    <span>Get Started</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -140,21 +215,18 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
           })}
         </div>
 
-        {/* Pricing Transparency Disclaimer / Honesty Note */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#FFF0E8]/50 border border-orange-200/70 max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-          <div className="w-10 h-10 rounded-full bg-white text-[#FF5A1F] border border-orange-200 flex items-center justify-center flex-shrink-0 shadow-xs">
-            <Shield className="w-5 h-5" />
-          </div>
-          <div className="space-y-1">
-            <h4 className="text-sm font-bold text-zinc-900">
-              Clear Quotes with No Hidden Additions
-            </h4>
-            <p className="text-xs text-zinc-600 leading-relaxed">
-              We discuss your exact requirements during the Discovery phase. You receive an
-              itemized statement of work, milestone breakdown, and confirmed timeline before any
-              code is written.
-            </p>
-          </div>
+        {/* Bottom Custom Solution Banner (from reference image) */}
+        <div className="mt-12 text-center">
+          <p className="text-sm font-medium text-zinc-700 mb-3">
+            Need a custom solution? Let's discuss your idea.
+          </p>
+          <button
+            onClick={() => onSelectTier('Custom Quote')}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-zinc-50 border border-zinc-300 text-xs sm:text-sm font-bold text-[#111111] hover:text-[#FF5A1F] transition-all shadow-2xs cursor-pointer"
+          >
+            <span>Request a Custom Quote</span>
+            <ArrowRight className="w-4 h-4 text-[#FF5A1F]" />
+          </button>
         </div>
       </div>
     </section>

@@ -1,46 +1,39 @@
 import React from 'react';
-import { Sparkles, Cpu, ShieldCheck, Check, UserCheck, Code, Zap } from 'lucide-react';
+import { ShieldCheck, Check, UserCheck, Zap, Sparkles } from 'lucide-react';
 
 export const AiDevelopmentSection: React.FC = () => {
   const aiAssistsWith = [
-    'Speed up development cycles and technical prototyping',
-    'Explore diverse UI design and layout directions faster',
-    'Improve overall engineering productivity and focus',
-    'Reduce repetitive, manual scaffolding and boilerplates',
+    'Speeding up prototyping and technical scaffolding',
+    'Exploring design and layout directions faster',
+    'Automating repetitive configuration boilerplates',
+    'Benchmarking responsive edge cases efficiently',
   ];
 
   const teamControls = [
     'Business & Brand Strategy',
-    'Creative & UI/UX Design Decisions',
-    'Frontend & Backend Engineering',
-    'End-to-End Cross-Device Testing',
-    'Security Hardening & Data Privacy',
-    'Accessibility & Performance Quality',
-    'Final Production Deployment & Hosting',
+    'Bespoke Creative & UI/UX Design Decisions',
+    'Frontend & Backend Architecture',
+    'Cross-Device & Cross-Browser Testing',
+    'Security Hardening & Privacy Protocols',
+    'SEO Foundations & Core Web Vitals',
+    'Production Launch & Post-Launch Support',
   ];
 
   return (
     <section
       id="ai-development"
-      className="py-20 md:py-28 bg-[#18181B] text-white relative overflow-hidden border-y border-zinc-800"
+      className="py-20 md:py-28 bg-[#111111] text-white relative overflow-hidden border-y border-zinc-800"
     >
-      {/* Background ambient lighting accents */}
-      <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#FF5A1F]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-orange-600/10 rounded-full blur-3xl pointer-events-none" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-800 border border-zinc-700 text-[#FF5A1F] text-xs font-bold uppercase tracking-wider mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Modern Engineering Philosophy</span>
-          </div>
+        <div className="max-w-3xl mb-12">
+          <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+            MODERN WORKFLOW • HUMAN EXPERTISE
+          </span>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
-            AI Accelerates Our Workflow.{' '}
-            <span className="text-[#FF5A1F] block sm:inline">
-              Human Expertise Controls the Final Result.
-            </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight mb-4">
+            AI Accelerates Our Workflow. <br />
+            <span className="text-[#FF5A1F]">Human Expertise Controls the Final Result.</span>
           </h2>
 
           <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
@@ -51,15 +44,15 @@ export const AiDevelopmentSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Most Important Statement Callout Banner */}
-        <div className="bg-gradient-to-r from-zinc-900 via-zinc-850 to-zinc-900 border border-zinc-800 rounded-2xl p-6 sm:p-8 mb-12 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#FF5A1F] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+        {/* Most Important Key Message Banner (Editorial & Bold) */}
+        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 sm:p-8 mb-12 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-[#FF5A1F] text-white flex items-center justify-center flex-shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <span className="text-xs font-bold tracking-widest text-[#FF5A1F] uppercase block mb-1">
-                Our Non-Negotiable Standard
+              <span className="text-[11px] font-mono font-bold tracking-widest text-[#FF5A1F] uppercase block mb-1">
+                OUR NON-NEGOTIABLE COMMITMENT
               </span>
               <p className="text-xl sm:text-2xl font-black text-white tracking-tight">
                 “AI is part of how we work. It is not what we sell.”
@@ -67,19 +60,19 @@ export const AiDevelopmentSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="text-xs text-zinc-400 max-w-sm md:text-right">
+          <div className="text-xs text-zinc-400 max-w-sm md:text-right leading-relaxed">
             Every website that reaches you has been strategically planned, coded, reviewed, tested,
-            and approved by our team.
+            and approved by our developers.
           </div>
         </div>
 
-        {/* Two-Column Comparison / Collaboration Grid */}
+        {/* Two-Column Comparison Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left: How AI Accelerates Workflow */}
-          <div className="lg:col-span-6 bg-zinc-900/90 rounded-3xl p-7 sm:p-9 border border-zinc-800/90 flex flex-col justify-between">
+          <div className="lg:col-span-6 bg-zinc-900/90 rounded-2xl p-7 sm:p-8 border border-zinc-800 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-zinc-800 text-orange-400 flex items-center justify-center border border-zinc-700">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-10 h-10 rounded-xl bg-zinc-800 text-[#FF5A1F] flex items-center justify-center border border-zinc-700">
                   <Zap className="w-5 h-5" />
                 </div>
                 <div>
@@ -92,14 +85,14 @@ export const AiDevelopmentSection: React.FC = () => {
 
               <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-6">
                 Modern developer tools empower our developers to eliminate manual boilerplate,
-                benchmark architecture variations, and validate edge cases rapidly.
+                explore layout alternatives faster, and validate edge cases rapidly.
               </p>
 
-              <div className="space-y-3.5">
+              <div className="space-y-3">
                 {aiAssistsWith.map((point, idx) => (
                   <div key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-zinc-300">
-                    <div className="w-5 h-5 rounded-full bg-orange-500/20 text-[#FF5A1F] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Check className="w-3 h-3 stroke-[2.5]" />
+                    <div className="w-4 h-4 rounded-full bg-[#FF5A1F]/20 text-[#FF5A1F] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Check className="w-2.5 h-2.5 stroke-[3]" />
                     </div>
                     <span>{point}</span>
                   </div>
@@ -107,25 +100,23 @@ export const AiDevelopmentSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-8 pt-5 border-t border-zinc-800 text-xs text-zinc-500">
-              Assistance toolset: Google AI Studio • Antigravity • Gemini API Architectures
+            <div className="mt-8 pt-4 border-t border-zinc-800 text-[11px] font-mono text-zinc-500">
+              Tooling: Google AI Studio • Antigravity Ecosystem
             </div>
           </div>
 
           {/* Right: Where Human Expertise Controls the Outcome */}
-          <div className="lg:col-span-6 bg-zinc-900/90 rounded-3xl p-7 sm:p-9 border border-orange-500/30 flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF5A1F]/10 rounded-full blur-xl" />
-
+          <div className="lg:col-span-6 bg-zinc-900/90 rounded-2xl p-7 sm:p-8 border border-zinc-800 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-[#FF5A1F] text-white flex items-center justify-center shadow-xs">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-10 h-10 rounded-xl bg-[#FF5A1F] text-white flex items-center justify-center">
                   <UserCheck className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-white">
                     Where Our Team Remains 100% Responsible
                   </h3>
-                  <span className="text-xs text-orange-400 font-mono">
+                  <span className="text-xs text-[#FF5A1F] font-mono">
                     Aakar Digital Human Leadership
                   </span>
                 </div>
@@ -136,21 +127,21 @@ export const AiDevelopmentSection: React.FC = () => {
                 empathy, business alignment, and technical reliability.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {teamControls.map((point, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2.5 p-2.5 rounded-xl bg-zinc-800/80 border border-zinc-700/80 text-xs font-medium text-zinc-200"
+                    className="flex items-center gap-2 p-2.5 rounded-lg bg-zinc-800/80 text-xs font-medium text-zinc-200 border border-zinc-700/60"
                   >
-                    <div className="w-2 h-2 rounded-full bg-[#FF5A1F]" />
-                    <span>{point}</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] flex-shrink-0" />
+                    <span className="truncate">{point}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="mt-8 pt-5 border-t border-zinc-800 text-xs text-zinc-400">
-              Result: Zero cookie-cutter AI hallucination — only intentional, tested code.
+            <div className="mt-8 pt-4 border-t border-zinc-800 text-[11px] font-mono text-zinc-400">
+              Outcome: Zero generic templates — only tested, bespoke production code.
             </div>
           </div>
         </div>

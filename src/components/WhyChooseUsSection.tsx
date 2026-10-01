@@ -2,12 +2,11 @@ import React from 'react';
 import {
   Code2,
   ShieldCheck,
-  GitPullRequest,
+  Compass,
   Smartphone,
-  Target,
+  TrendingUp,
   MessageSquare,
-  HeartHandshake,
-  Sparkles,
+  Headphones,
   ArrowRight,
 } from 'lucide-react';
 import { WHY_CHOOSE_DATA } from '../data/content';
@@ -23,101 +22,98 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
         return Code2;
       case 'ShieldCheck':
         return ShieldCheck;
+      case 'Compass':
       case 'GitPullRequest':
-        return GitPullRequest;
+        return Compass;
       case 'Smartphone':
         return Smartphone;
       case 'Target':
-        return Target;
+      case 'TrendingUp':
+        return TrendingUp;
       case 'MessageSquare':
         return MessageSquare;
       case 'HeartHandshake':
-        return HeartHandshake;
+      case 'Headphones':
+        return Headphones;
       default:
-        return Sparkles;
+        return Code2;
     }
   };
 
   return (
-    <section id="why-us" className="py-20 md:py-28 bg-[#FAF9F6] border-t border-zinc-200/80">
+    <section id="why-us" className="py-20 md:py-28 bg-[#FAF9F6] border-b border-zinc-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-bold uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>The Aakar Advantage</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111111] tracking-tight leading-tight mb-4">
-            Why Choose <span className="text-[#FF5A1F]">Aakar Digital?</span>
+        {/* Section Header (matches reference design) */}
+        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+          <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+            WHY CHOOSE AAKAR DIGITAL
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-tight mb-3">
+            A Partner for <span className="text-[#FF5A1F]">Your Growth.</span>
           </h2>
           <p className="text-base sm:text-lg text-[#6B6B6B] leading-relaxed">
-            We don’t treat websites like disposable templates or assembly-line commodities. Here is
-            what defines our standard of delivery for every client.
+            We're not just a service provider; we're your dedicated digital growth partner.
           </p>
         </div>
 
-        {/* 7 Interactive Grid Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Premium Editorial Grid (Clean, unified dividers rather than floating bubbly cards) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-zinc-200/90 rounded-2xl overflow-hidden border border-zinc-200/90 shadow-2xs">
           {WHY_CHOOSE_DATA.map((item, idx) => {
             const IconComponent = getIcon(item.icon);
-            const isFeatured = idx === 0 || idx === 1;
 
             return (
               <div
                 key={item.title}
-                id={`why-card-${idx}`}
-                className={`rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between border ${
-                  isFeatured
-                    ? 'bg-white border-orange-200 shadow-sm hover:shadow-md'
-                    : 'bg-white/80 hover:bg-white border-zinc-200/90 shadow-2xs hover:shadow-md'
-                }`}
+                id={`why-pillar-${idx}`}
+                className="bg-white p-7 sm:p-8 flex flex-col justify-between hover:bg-[#FFF0E8]/30 transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center">
-                      <IconComponent className="w-6 h-6" />
+                    <div className="w-11 h-11 rounded-xl bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0">
+                      <IconComponent className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-600 font-mono">
-                      {item.highlight}
+                    <span className="text-xs font-mono font-bold text-zinc-300">
+                      0{idx + 1}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-zinc-900 mb-2.5">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-sm text-[#6B6B6B] leading-relaxed">
+                  <h3 className="text-lg font-bold text-[#111111] mb-2">{item.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#6B6B6B] leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-zinc-100 flex items-center justify-between text-xs font-semibold text-zinc-500">
-                  <span>Pillar {idx + 1} of 7</span>
-                  <span className="text-[#FF5A1F] font-bold">Standard</span>
+                <div className="mt-5 pt-3 border-t border-zinc-100 flex items-center justify-between">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF5A1F]">
+                    {item.highlight || 'Guaranteed'}
+                  </span>
+                  <span className="text-xs text-zinc-400">Pillar 0{idx + 1}</span>
                 </div>
               </div>
             );
           })}
 
-          {/* 8th Action Card to complete balanced bento grid */}
-          <div className="rounded-3xl p-7 bg-gradient-to-br from-zinc-900 to-zinc-950 text-white flex flex-col justify-between border border-zinc-800 shadow-md">
+          {/* Direct CTA Action Box in Grid */}
+          <div className="bg-[#111111] text-white p-7 sm:p-8 flex flex-col justify-between md:col-span-2 lg:col-span-2">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-[#FF5A1F] text-white flex items-center justify-center mb-4">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-2">Ready to Build With Purpose?</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Let's discuss how our approach can give your business a dependable, custom-designed
-                web presence.
+              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#FF5A1F] block mb-2">
+                WORK DIRECTLY WITH OUR TEAM
+              </span>
+              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+                Have a project or idea to discuss?
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-lg">
+                We offer free discovery consultations to review your business goals, recommended
+                architecture, and a transparent project quote.
               </p>
             </div>
 
-            <div className="pt-6">
+            <div className="pt-6 flex items-center gap-4">
               <button
                 onClick={onOpenQuoteModal}
-                className="w-full py-3 px-4 rounded-xl bg-[#FF5A1F] hover:bg-[#e04a12] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
+                className="px-6 py-3 rounded-full bg-[#FF5A1F] hover:bg-[#e04a12] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer transition-colors shadow-sm"
               >
-                <span>Start Discovery Call</span>
+                <span>Book Free Discovery Call</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

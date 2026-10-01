@@ -1,7 +1,6 @@
 import React from 'react';
 import { Logo } from './Logo';
-import { BRAND_DATA } from '../data/content';
-import { Mail, Phone, MessageSquare, MapPin, Clock, ArrowUp, Heart } from 'lucide-react';
+import { ArrowUp, Instagram, Linkedin, Youtube, MessageSquare } from 'lucide-react';
 
 interface FooterProps {
   onOpenPrivacyModal?: () => void;
@@ -14,175 +13,172 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacyModal, onOpenTermsM
   };
 
   return (
-    <footer className="bg-[#111111] text-zinc-400 pt-16 pb-12 border-t border-zinc-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-zinc-800">
-          {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-4">
-            <Logo variant="white" size="md" />
+    <footer className="bg-[#FAF9F6] text-[#111111] pt-16 pb-12 border-t border-zinc-200/80 relative overflow-hidden">
+      {/* Subtle Aakar watermark mark in bottom right (as seen in reference design) */}
+      <div className="absolute right-0 bottom-0 w-80 h-80 opacity-[0.03] pointer-events-none -mr-16 -mb-16">
+        <svg viewBox="0 0 100 100" fill="currentColor">
+          <polygon points="16,82 48,18 36,18 8,82" />
+          <polygon points="48,18 84,82 68,82 40,32" />
+          <polygon points="28,60 64,60 58,72 22,72" />
+        </svg>
+      </div>
 
-            <p className="text-sm text-zinc-300 font-medium">
-              “{BRAND_DATA.tagline}”
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Top Grid (matches reference design) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-zinc-200/80">
+          {/* Brand Col */}
+          <div className="md:col-span-6 space-y-4">
+            <Logo variant="dark" size="md" />
+
+            <p className="text-sm text-zinc-600 font-medium max-w-sm">
+              Give Your Dreams a New Form.
             </p>
 
-            <p className="text-xs text-zinc-400 leading-relaxed max-w-sm">
-              An independent web development agency focused on bespoke design, reliable engineering,
-              and AI-assisted productivity. Based in Kataka, Odisha, serving clients worldwide.
-            </p>
-
-            <div className="pt-2 text-xs text-zinc-400 flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#FF5A1F]" />
-              <span>{BRAND_DATA.location}</span>
-            </div>
-          </div>
-
-          {/* Navigation Links Column */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
-              Navigation
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <a href="#about" className="hover:text-white transition-colors">
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  Our Services
-                </a>
-              </li>
-              <li>
-                <a href="#pricing" className="hover:text-white transition-colors">
-                  Transparent Pricing
-                </a>
-              </li>
-              <li>
-                <a href="#process" className="hover:text-white transition-colors">
-                  10-Step Process
-                </a>
-              </li>
-              <li>
-                <a href="#work" className="hover:text-white transition-colors">
-                  Our Work & Demos
-                </a>
-              </li>
-              <li>
-                <a href="#faq" className="hover:text-white transition-colors">
-                  FAQ
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-white transition-colors">
-                  Contact Us
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Services Column */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
-              Services
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  Website Design & UI/UX
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  Custom Web Development
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  Business Integrations & Tools
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  Performance & SEO Foundations
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  Post-Launch Maintenance & Support
-                </a>
-              </li>
-              <li>
-                <a href="#ai-development" className="hover:text-white transition-colors">
-                  AI-Assisted Development
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact & Hours Column */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
-              Get in Touch
-            </h4>
-            <div className="space-y-2.5 text-xs">
+            {/* Social Icons (matches reference design) */}
+            <div className="flex items-center gap-3 pt-2">
               <a
-                href={`mailto:${BRAND_DATA.contact.email}`}
-                className="flex items-center gap-2 text-zinc-300 hover:text-[#FF5A1F] transition-colors"
-              >
-                <Mail className="w-4 h-4 text-[#FF5A1F]" />
-                <span>{BRAND_DATA.contact.email}</span>
-              </a>
-
-              <a
-                href="https://wa.me/917008000000?text=Hello%20Aakar%20Digital,%20I%20would%20like%20to%20inquire%20about%20a%20website."
+                href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors"
+                className="w-9 h-9 rounded-full border border-zinc-300 hover:border-[#FF5A1F] hover:text-[#FF5A1F] bg-white flex items-center justify-center text-zinc-700 transition-colors"
+                aria-label="Instagram"
               >
-                <MessageSquare className="w-4 h-4 text-emerald-400" />
-                <span>{BRAND_DATA.contact.whatsapp}</span>
+                <Instagram className="w-4 h-4" />
               </a>
-
-              <div className="flex items-start gap-2 pt-2 text-zinc-400">
-                <Clock className="w-4 h-4 text-zinc-500 mt-0.5 flex-shrink-0" />
-                <div>
-                  <span className="text-white block font-medium">Business Hours</span>
-                  <span>{BRAND_DATA.contact.businessHours}</span>
-                </div>
-              </div>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full border border-zinc-300 hover:border-[#FF5A1F] hover:text-[#FF5A1F] bg-white flex items-center justify-center text-zinc-700 transition-colors"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full border border-zinc-300 hover:border-[#FF5A1F] hover:text-[#FF5A1F] bg-white flex items-center justify-center text-zinc-700 transition-colors"
+                aria-label="YouTube"
+              >
+                <Youtube className="w-4 h-4" />
+              </a>
+              <a
+                href="https://wa.me/917008000000?text=Hello%20Aakar%20Digital"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full border border-zinc-300 hover:border-emerald-500 hover:text-emerald-600 bg-white flex items-center justify-center text-zinc-700 transition-colors"
+                aria-label="WhatsApp"
+              >
+                <MessageSquare className="w-4 h-4" />
+              </a>
             </div>
+          </div>
+
+          {/* Quick Links Col */}
+          <div className="md:col-span-3 space-y-3">
+            <h4 className="text-sm font-bold text-[#111111]">Quick Links</h4>
+            <ul className="space-y-2 text-xs font-medium text-zinc-600">
+              <li>
+                <a href="#home" className="hover:text-[#FF5A1F] transition-colors">
+                  Home
+                </a>
+              </li>
+              <li>
+                <a href="#about" className="hover:text-[#FF5A1F] transition-colors">
+                  About
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
+                  Services
+                </a>
+              </li>
+              <li>
+                <a href="#work" className="hover:text-[#FF5A1F] transition-colors">
+                  Portfolio
+                </a>
+              </li>
+              <li>
+                <a href="#pricing" className="hover:text-[#FF5A1F] transition-colors">
+                  Pricing
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="hover:text-[#FF5A1F] transition-colors">
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Our Services Col */}
+          <div className="md:col-span-3 space-y-3">
+            <h4 className="text-sm font-bold text-[#111111]">Our Services</h4>
+            <ul className="space-y-2 text-xs font-medium text-zinc-600">
+              <li>
+                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
+                  Website Development
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
+                  Web Applications
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
+                  E-commerce Solutions
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
+                  UI/UX Design
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
+                  SEO & Performance
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
+                  Ongoing Support
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Copyright and Legal Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-          <div className="flex items-center gap-2 text-center sm:text-left">
+        {/* Bottom Bar (matches reference design) */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+          <div>
             <span>© {new Date().getFullYear()} Aakar Digital. All rights reserved.</span>
-            <span className="hidden sm:inline">•</span>
-            <span className="hidden sm:inline">Built with care in Kataka, Odisha, India.</span>
+            <span className="mx-2">•</span>
+            <span>Kataka, Odisha, India</span>
           </div>
 
           <div className="flex items-center gap-6">
             <button
               onClick={onOpenPrivacyModal}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-zinc-900 transition-colors cursor-pointer"
             >
               Privacy Policy
             </button>
+            <span className="text-zinc-300">|</span>
             <button
               onClick={onOpenTermsModal}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-zinc-900 transition-colors cursor-pointer"
             >
               Terms of Service
             </button>
 
             <button
               onClick={scrollToTop}
-              className="w-8 h-8 rounded-full bg-zinc-800 hover:bg-[#FF5A1F] text-zinc-300 hover:text-white transition-all flex items-center justify-center cursor-pointer ml-2"
+              className="w-8 h-8 rounded-full border border-zinc-200 hover:border-zinc-400 bg-white flex items-center justify-center text-zinc-700 ml-2"
               title="Back to Top"
             >
-              <ArrowUp className="w-4 h-4" />
+              <ArrowUp className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>

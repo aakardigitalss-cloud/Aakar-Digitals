@@ -48,8 +48,8 @@ export interface ProjectItem {
   country: string;
   description: string;
   technologies: string[];
-  projectLink: string;
-  badge: 'Concept Project' | 'Client Project';
+  projectLink?: string;
+  badge: 'Concept Project' | 'Client Project' | 'CONCEPT PROJECT';
   accentColor: string;
   aspectRatio?: string;
   previewUrl?: string;
