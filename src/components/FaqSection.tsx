@@ -50,13 +50,13 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header (matches reference design) */}
         <div className="text-center mb-12">
-          <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+          <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
             FREQUENTLY ASKED QUESTIONS
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-tight mb-3">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
             Got Questions? <span className="text-[#FF5A1F]">We've Got Answers.</span>
           </h2>
-          <p className="text-base sm:text-lg text-[#6B6B6B] leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
             Everything you need to know about our pricing, timelines, and post-launch support.
           </p>
         </div>

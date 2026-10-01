@@ -27,16 +27,16 @@ export const AiDevelopmentSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
-          <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+          <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
             MODERN WORKFLOW • HUMAN EXPERTISE
           </span>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-[-0.03em] leading-[1.12] mb-4">
             AI Accelerates Our Workflow. <br />
             <span className="text-[#FF5A1F]">Human Expertise Controls the Final Result.</span>
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-300 font-normal leading-[1.68]">
             We use modern AI-assisted development tools, including{' '}
             <strong className="text-white">Google AI Studio</strong> and{' '}
             <strong className="text-white">Antigravity</strong>, to work more efficiently. Even so,

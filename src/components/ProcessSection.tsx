@@ -61,13 +61,13 @@ export const ProcessSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header (matches reference design) */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-          <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+          <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
             HOW WE WORK
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-tight mb-3">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
             From Idea <span className="text-[#FF5A1F]">to Impact.</span>
           </h2>
-          <p className="text-base sm:text-lg text-[#6B6B6B] leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
             A clear and simple process to turn your vision into a powerful digital experience.
           </p>
         </div>
@@ -98,8 +98,8 @@ export const ProcessSection: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#111111] mb-2">{phase.title}</h3>
-                  <p className="text-xs sm:text-sm text-[#6B6B6B] leading-relaxed mb-6">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-[-0.02em] mb-2">{phase.title}</h3>
+                  <p className="text-sm text-zinc-600 leading-relaxed font-normal mb-6">
                     {phase.summary}
                   </p>
 

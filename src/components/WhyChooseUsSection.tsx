@@ -45,13 +45,13 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header (matches reference design) */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-          <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+          <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
             WHY CHOOSE AAKAR DIGITAL
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-tight mb-3">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
             A Partner for <span className="text-[#FF5A1F]">Your Growth.</span>
           </h2>
-          <p className="text-base sm:text-lg text-[#6B6B6B] leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
             We're not just a service provider; we're your dedicated digital growth partner.
           </p>
         </div>
@@ -77,8 +77,8 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#111111] mb-2">{item.title}</h3>
-                  <p className="text-xs sm:text-sm text-[#6B6B6B] leading-relaxed">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#111111] tracking-[-0.015em] mb-2">{item.title}</h3>
+                  <p className="text-sm text-zinc-600 leading-relaxed font-normal">
                     {item.description}
                   </p>
                 </div>

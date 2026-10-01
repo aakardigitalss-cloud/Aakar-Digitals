@@ -12,16 +12,16 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ onOpenQuoteMod
       <div className="absolute top-1/2 right-1/4 w-[450px] h-[450px] bg-[#FF5A1F]/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <span className="text-xs font-mono font-bold tracking-[0.18em] uppercase text-[#FF5A1F] block mb-3">
+        <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-3">
           READY TO BRING YOUR IDEA TO LIFE?
         </span>
 
-        <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.15] mb-4">
+        <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-[-0.035em] leading-[1.08] mb-4">
           Let's Build Something <br />
           <span className="text-[#FF5A1F]">Amazing Together.</span>
         </h2>
 
-        <p className="text-base sm:text-lg text-zinc-300 max-w-xl mx-auto leading-relaxed mb-10">
+        <p className="text-base sm:text-lg md:text-xl text-zinc-300 font-normal leading-[1.65] max-w-xl mx-auto mb-10">
           Your ideas. Our expertise. A better tomorrow.
         </p>
 

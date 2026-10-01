@@ -29,14 +29,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
           <div className="lg:col-span-6 flex flex-col justify-center space-y-6 z-10">
             {/* Orange Eyebrow */}
             <div className="inline-flex items-center gap-2">
-              <span className="text-[11px] sm:text-xs font-extrabold tracking-[0.16em] uppercase text-[#FF5A1F] font-mono">
+              <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F]">
                 DIGITAL SOLUTIONS FOR REAL GROWTH
               </span>
             </div>
 
             {/* Main Powerful Editorial Headline */}
             <div className="relative">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black text-[#111111] tracking-tight leading-[1.08]">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] font-extrabold text-[#111111] tracking-[-0.035em] leading-[1.04]">
                 Give Your <br />
                 Dreams a <br />
                 <span className="text-[#FF5A1F]">New Form.</span>
@@ -63,8 +63,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
               </div>
             </div>
 
-            {/* Sub-headline / Agency Proposition */}
-            <p className="text-base sm:text-lg text-[#6B6B6B] leading-relaxed max-w-xl">
+            {/* Sub-headline / Agency Proposition with refined editorial readability */}
+            <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.68] max-w-xl">
               We design modern websites, web applications, and digital solutions that help
               businesses grow, connect, and create real impact. Based in Kataka, Odisha, serving
               clients worldwide.

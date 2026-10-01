@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --color-brand-orange: #FF5A1F;
   --color-brand-peach: #FFF0E8;
   --color-brand-charcoal: #18181B;
@@ -10,11 +10,33 @@
   --color-brand-muted: #6B6B6B;
 }
 
-body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #FAF9F6;
-  color: #111111;
-  overflow-x: hidden;
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #FAF9F6;
+    color: #111111;
+    overflow-x: hidden;
+    letter-spacing: -0.01em;
+  }
+
+  /* Refined, high-contrast heading scales */
+  h1, h2, h3, h4, h5, h6 {
+    color: #111111;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  p {
+    color: #52525B; /* zinc-600: distinct readable contrast against deep #111111 headings */
+    line-height: 1.75;
+  }
 }
 
 /* Custom subtle scrollbar */

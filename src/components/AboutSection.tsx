@@ -15,24 +15,24 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
           {/* LEFT: Large Typography & Story from Word Document */}
           <div className="lg:col-span-6 space-y-6">
             <div>
-              <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+              <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
                 ABOUT AAKAR DIGITAL
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-[1.12]">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12]">
                 Giving Your Ideas a <br />
                 <span className="text-[#FF5A1F]">Digital Form.</span>
               </h2>
             </div>
 
-            <div className="space-y-4 text-sm sm:text-base text-[#6B6B6B] leading-relaxed">
+            <div className="space-y-4 text-base sm:text-lg text-zinc-600 font-normal leading-[1.75]">
               <p>
-                The word <strong className="text-zinc-900 font-bold">“Aakar”</strong> means form,
+                The word <strong className="text-zinc-950 font-bold">“Aakar”</strong> means form,
                 shape, or appearance. That is exactly what we do: we take a business idea and give
                 it a clear, professional, working digital form.
               </p>
               <p>
                 Aakar Digital is a web development agency based in{' '}
-                <strong className="text-zinc-900 font-semibold">Kataka, Odisha, India</strong>,
+                <strong className="text-zinc-950 font-semibold">Kataka, Odisha, India</strong>,
                 working with businesses locally and across the USA, UK, Canada, Australia, Europe,
                 and the Middle East.
               </p>

@@ -114,13 +114,13 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
         {/* Section Header (matches reference design) */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
           <div>
-            <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+            <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
               OUR WORK
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12]">
               Real Ideas. <span className="text-[#FF5A1F]">Real Results.</span>
             </h2>
-            <p className="mt-3 text-base sm:text-lg text-[#6B6B6B] max-w-2xl leading-relaxed">
+            <p className="mt-3 text-base sm:text-lg md:text-xl text-zinc-600 max-w-2xl font-normal leading-[1.65]">
               Take a look at some of the websites we've built for businesses like yours.
             </p>
           </div>
@@ -129,7 +129,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
             <span className="inline-block px-3 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800 font-semibold text-xs mb-1">
               Verified Concept Projects
             </span>
-            <p className="text-[11px] text-zinc-500">
+            <p className="text-[11px] text-zinc-500 font-normal">
               Demonstrating our production standard while client work progresses.
             </p>
           </div>

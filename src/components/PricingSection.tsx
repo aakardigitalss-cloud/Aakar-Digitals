@@ -84,13 +84,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header (matches reference design) */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+          <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
             CHOOSE YOUR PLAN
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-tight mb-3">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
             Simple Pricing. <span className="text-[#FF5A1F]">Real Value.</span>
           </h2>
-          <p className="text-base sm:text-lg text-[#6B6B6B] leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
             Transparent pricing with everything you need to get started. No hidden charges.
           </p>
 

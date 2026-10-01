@@ -44,10 +44,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         {/* Section Header with Eyebrow and Explore Link */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 gap-4">
           <div>
-            <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-[#FF5A1F] block mb-2">
+            <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
               OUR SERVICES
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111111] tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12]">
               Everything You Need <br className="hidden sm:inline" />
               <span className="text-[#FF5A1F]">to Grow Online.</span>
             </h2>
@@ -66,7 +66,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* LEFT: Editorial Philosophy & Context */}
           <div className="lg:col-span-5 space-y-6">
-            <p className="text-base sm:text-lg text-[#6B6B6B] leading-relaxed">
+            <p className="text-base sm:text-lg text-zinc-600 font-normal leading-[1.7]">
               Aakar Digital offers end-to-end web development services, from first design concept to
               a fully functional, tested, and supported website.
             </p>
