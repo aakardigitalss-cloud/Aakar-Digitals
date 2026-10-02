@@ -53,10 +53,14 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
           <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
             FREQUENTLY ASKED QUESTIONS
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
-            Got Questions? <span className="text-[#FF5A1F]">We've Got Answers.</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
+            Got{' '}
+            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1">
+              Questions?
+            </span>{' '}
+            <span className="text-[#FF5A1F] font-heading font-extrabold">We've Got Answers.</span>
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
             Everything you need to know about our pricing, timelines, and post-launch support.
           </p>
         </div>

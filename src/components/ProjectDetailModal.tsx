@@ -45,10 +45,10 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white mb-2">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.1] text-white mb-2">
             {project.name}
           </h2>
-          <p className="text-sm sm:text-base text-zinc-300 font-medium">
+          <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
             {project.industry}
           </p>
         </div>

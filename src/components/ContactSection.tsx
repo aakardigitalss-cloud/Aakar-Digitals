@@ -75,12 +75,15 @@ export const ContactSection: React.FC = () => {
             <span>Start a Conversation</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
             Tell Us What You're Building, and Let's{' '}
-            <span className="text-[#FF5A1F]">Give It a Digital Form.</span>
+            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1.5">
+              Give It a
+            </span>
+            <span className="text-[#FF5A1F] font-heading font-extrabold">Digital Form.</span>
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
             Fill out the project inquiry below with your requirements or reach out directly via
             email or WhatsApp. We review all inquiries within 24 hours.
           </p>
@@ -358,10 +361,10 @@ export const ContactSection: React.FC = () => {
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       className="w-full px-3.5 py-3 rounded-xl border border-zinc-200 bg-[#FAF9F6] text-xs font-medium focus:outline-none focus:border-[#FF5A1F]"
                     >
-                      <option>Under ₹30,000 / $500</option>
-                      <option>₹30,000 – ₹60,000</option>
-                      <option>₹60,000 – ₹1,20,000</option>
-                      <option>₹1,20,000+ / Custom</option>
+                      <option>Starter Tier (₹6,999)</option>
+                      <option>Business Tier (₹11,999)</option>
+                      <option>Premium Tier (₹19,999)</option>
+                      <option>Custom Scope (₹29,999+)</option>
                       <option>Flexible / Need Advice</option>
                     </select>
                   </div>

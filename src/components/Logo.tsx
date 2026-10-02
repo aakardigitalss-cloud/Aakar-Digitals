@@ -19,19 +19,19 @@ export const Logo: React.FC<LogoProps> = ({
 
   const iconSizes = {
     sm: 'w-7 h-7',
-    md: 'w-9 h-9',
-    lg: 'w-11 h-11',
+    md: 'w-8 h-8 sm:w-10 sm:h-10',
+    lg: 'w-11 h-11 sm:w-12 sm:h-12',
   };
 
   const titleSizes = {
     sm: 'text-base font-extrabold tracking-tight',
-    md: 'text-lg font-black tracking-tight',
-    lg: 'text-2xl font-black tracking-tight',
+    md: 'text-lg sm:text-[1.3rem] font-extrabold tracking-tight',
+    lg: 'text-2xl sm:text-3xl font-extrabold tracking-tight',
   };
 
   const subSizes = {
     sm: 'text-[9px] tracking-[0.28em]',
-    md: 'text-[10px] tracking-[0.32em]',
+    md: 'text-[10px] sm:text-[11px] tracking-[0.32em]',
     lg: 'text-xs tracking-[0.35em]',
   };
 

@@ -16,10 +16,13 @@ export const CaseStudiesSection: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5" />
             <span>Structured Methodology</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
-            Case <span className="text-[#FF5A1F]">Studies.</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
+            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1.5">
+              Case
+            </span>
+            <span className="text-[#FF5A1F] font-heading font-extrabold">Studies.</span>
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
             A closer look at how we approach specific projects, from the initial challenge to the
             final outcome.
           </p>

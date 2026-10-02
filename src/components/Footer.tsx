@@ -14,7 +14,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacyModal, onOpenTermsM
 
   return (
     <footer className="bg-[#FAF9F6] text-[#111111] pt-16 pb-12 border-t border-zinc-200/80 relative overflow-hidden">
-      {/* Subtle Aakar watermark mark in bottom right (as seen in reference design) */}
+      {/* Subtle Aakar watermark mark in bottom right */}
       <div className="absolute right-0 bottom-0 w-80 h-80 opacity-[0.03] pointer-events-none -mr-16 -mb-16">
         <svg viewBox="0 0 100 100" fill="currentColor">
           <polygon points="16,82 48,18 36,18 8,82" />
@@ -24,60 +24,49 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacyModal, onOpenTermsM
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Top Grid (matches reference design) */}
+        {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-zinc-200/80">
-          {/* Brand Col */}
+          {/* Brand & Cultural Origin Statement (Section 23) */}
           <div className="md:col-span-6 space-y-4">
             <Logo variant="dark" size="md" />
 
-            <p className="text-sm text-zinc-600 font-medium max-w-sm">
+            <p className="text-base text-zinc-900 font-bold max-w-sm">
               Give Your Dreams a New Form.
             </p>
 
-            {/* Social Icons (matches reference design) */}
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-zinc-300 hover:border-[#FF5A1F] hover:text-[#FF5A1F] bg-white flex items-center justify-center text-zinc-700 transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-zinc-300 hover:border-[#FF5A1F] hover:text-[#FF5A1F] bg-white flex items-center justify-center text-zinc-700 transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-zinc-300 hover:border-[#FF5A1F] hover:text-[#FF5A1F] bg-white flex items-center justify-center text-zinc-700 transition-colors"
-                aria-label="YouTube"
-              >
-                <Youtube className="w-4 h-4" />
-              </a>
+            {/* Cultural Identity in Footer */}
+            <div className="pt-1">
+              <span className="text-xs font-mono font-bold text-[#FF5A1F] uppercase tracking-[0.2em] block">
+                Brand Origin
+              </span>
+              <p className="font-serif italic text-lg sm:text-xl text-zinc-900 leading-snug mt-1 font-normal">
+                Jagannath-inspired. <br />
+                Odisha-rooted. <br />
+                Digitally built.
+              </p>
+              <p className="text-xs text-zinc-500 mt-1.5 max-w-sm leading-relaxed font-sans">
+                Born in Odisha, creating professional digital solutions for businesses worldwide.
+              </p>
+            </div>
+
+            {/* Contact channels */}
+            <div className="pt-2 flex items-center gap-3">
               <a
                 href="https://wa.me/917008000000?text=Hello%20Aakar%20Digital"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-zinc-300 hover:border-emerald-500 hover:text-emerald-600 bg-white flex items-center justify-center text-zinc-700 transition-colors"
-                aria-label="WhatsApp"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-300 hover:border-emerald-500 hover:text-emerald-600 bg-white text-xs font-semibold text-zinc-700 transition-colors"
+                aria-label="WhatsApp Direct"
               >
-                <MessageSquare className="w-4 h-4" />
+                <MessageSquare className="w-3.5 h-3.5 text-emerald-500" />
+                <span>WhatsApp Inquiry</span>
               </a>
             </div>
           </div>
 
-          {/* Quick Links Col */}
+          {/* Navigation Column */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-sm font-bold text-[#111111]">Quick Links</h4>
+            <h4 className="text-sm font-bold text-[#111111]">Navigation</h4>
             <ul className="space-y-2 text-xs font-medium text-zinc-600">
               <li>
                 <a href="#home" className="hover:text-[#FF5A1F] transition-colors">
@@ -96,12 +85,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacyModal, onOpenTermsM
               </li>
               <li>
                 <a href="#work" className="hover:text-[#FF5A1F] transition-colors">
-                  Portfolio
+                  Work & Portfolio
                 </a>
               </li>
               <li>
                 <a href="#pricing" className="hover:text-[#FF5A1F] transition-colors">
-                  Pricing
+                  Pricing & Packages
                 </a>
               </li>
               <li>
@@ -112,45 +101,40 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacyModal, onOpenTermsM
             </ul>
           </div>
 
-          {/* Our Services Col */}
+          {/* Services Column (Section 8 5-service structure) */}
           <div className="md:col-span-3 space-y-3">
             <h4 className="text-sm font-bold text-[#111111]">Our Services</h4>
             <ul className="space-y-2 text-xs font-medium text-zinc-600">
               <li>
                 <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
-                  Website Development
+                  01. Website Design
                 </a>
               </li>
               <li>
                 <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
-                  Web Applications
+                  02. Website Development
                 </a>
               </li>
               <li>
                 <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
-                  E-commerce Solutions
+                  03. Business Functionality
                 </a>
               </li>
               <li>
                 <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
-                  UI/UX Design
+                  04. Website Optimization
                 </a>
               </li>
               <li>
                 <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
-                  SEO & Performance
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
-                  Ongoing Support
+                  05. Website Maintenance
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar (matches reference design) */}
+        {/* Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <div>
             <span>© {new Date().getFullYear()} Aakar Digital. All rights reserved.</span>
@@ -175,7 +159,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacyModal, onOpenTermsM
 
             <button
               onClick={scrollToTop}
-              className="w-8 h-8 rounded-full border border-zinc-200 hover:border-zinc-400 bg-white flex items-center justify-center text-zinc-700 ml-2"
+              className="w-8 h-8 rounded-full border border-zinc-200 hover:border-zinc-400 bg-white flex items-center justify-center text-zinc-700 ml-2 cursor-pointer"
               title="Back to Top"
             >
               <ArrowUp className="w-3.5 h-3.5" />

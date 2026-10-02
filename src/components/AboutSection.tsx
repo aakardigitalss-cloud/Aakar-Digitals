@@ -18,41 +18,59 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
               <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
                 ABOUT AAKAR DIGITAL
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12]">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12]">
                 Giving Your Ideas a <br />
-                <span className="text-[#FF5A1F]">Digital Form.</span>
+                <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1.5">
+                  Digital
+                </span>
+                <span className="text-[#FF5A1F] font-heading font-extrabold">Form.</span>
               </h2>
             </div>
 
-            <div className="space-y-4 text-base sm:text-lg text-zinc-600 font-normal leading-[1.75]">
+            <div className="space-y-4 text-base sm:text-lg text-zinc-600 font-sans font-normal leading-[1.75]">
               <p>
-                The word <strong className="text-zinc-950 font-bold">“Aakar”</strong> means form,
+                The word <strong className="text-zinc-950 font-semibold">“Aakar”</strong> means form,
                 shape, or appearance. That is exactly what we do: we take a business idea and give
                 it a clear, professional, working digital form.
               </p>
               <p>
-                Aakar Digital is a web development agency based in{' '}
-                <strong className="text-zinc-950 font-semibold">Kataka, Odisha, India</strong>,
-                working with businesses locally and across the USA, UK, Canada, Australia, Europe,
-                and the Middle East.
+                Aakar is a young, growing digital agency. We design and develop modern websites,
+                build web applications and practical business functionality, and focus on real
+                commercial needs over empty trends. We combine human creativity with modern development
+                tools to build digital solutions that work reliably.
               </p>
               <p>
-                Whether you are building your very first website or replacing an outdated one, our
-                approach is straightforward: we understand your business first, then design and
-                build a digital experience around it.
+                Based in <strong className="text-zinc-950 font-semibold">Kataka, Odisha, India</strong>,
+                we work with businesses locally and with growing companies across the globe.
               </p>
             </div>
 
-            {/* Three Working Principles from Word Document */}
+            {/* Subtle Editorial Cultural Brand-Origin Block (Section 6) */}
+            <div className="p-6 sm:p-7 rounded-2xl bg-white border border-zinc-200/90 shadow-2xs space-y-2.5">
+              <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-[#FF5A1F] uppercase block">
+                Brand Origin & Devotion to Craft
+              </span>
+              <h3 className="font-serif italic text-2xl sm:text-3xl text-[#111111] leading-tight font-normal">
+                Jagannath-inspired. <br className="hidden sm:inline" />
+                Odisha-rooted. <br className="hidden sm:inline" />
+                Digitally built.
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-600 font-sans leading-relaxed font-normal">
+                Born in Odisha, Aakar carries the spirit of creating with purpose, clarity and devotion
+                to craft. Our roots influence who we are, while our work is built for businesses wherever they are.
+              </p>
+            </div>
+
+            {/* Three Working Principles from Brand Philosophy */}
             <div className="pt-2 space-y-3">
               <div className="flex items-start gap-3">
                 <div className="w-5 h-5 rounded-full bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0 mt-0.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-zinc-900">No Shortcuts</h4>
+                  <h4 className="text-sm font-bold text-zinc-900">Understand & Give Form</h4>
                   <p className="text-xs text-zinc-600">
-                    Clean code, modern frameworks, and responsive layouts tested across real devices.
+                    We understand your business first, then architect clean, modern frameworks around it.
                   </p>
                 </div>
               </div>
@@ -62,9 +80,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-zinc-900">Clear Communication</h4>
+                  <h4 className="text-sm font-bold text-zinc-900">Make It Work & Deliver Properly</h4>
                   <p className="text-xs text-zinc-600">
-                    Transparent milestones, direct updates, and no confusing technical jargon.
+                    Responsive, fast, tested on real devices, with transparent communication throughout.
                   </p>
                 </div>
               </div>
@@ -74,9 +92,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-zinc-900">Long-Term View</h4>
+                  <h4 className="text-sm font-bold text-zinc-900">Stand Behind It</h4>
                   <p className="text-xs text-zinc-600">
-                    Websites designed to grow with your business, with active post-launch support.
+                    Active post-launch support and ongoing maintenance to keep your site dependable.
                   </p>
                 </div>
               </div>

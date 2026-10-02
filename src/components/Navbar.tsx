@@ -77,7 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
             </a>
 
             {/* Desktop Navigation Links */}
-            <nav id="desktop-nav-menu" className="hidden lg:flex items-center gap-6 xl:gap-8">
+            <nav id="desktop-nav-menu" className="hidden lg:flex items-center gap-6 xl:gap-8 font-heading">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -105,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
             </nav>
 
             {/* Right CTAs */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 font-heading">
               <a
                 id="navbar-pricing-link"
                 href="#pricing"
@@ -121,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
               <button
                 id="navbar-start-project-btn"
                 onClick={onOpenQuoteModal}
-                className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#FF5A1F] hover:bg-[#e04a12] active:scale-[0.98] transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#FF5A1F] hover:bg-[#e04a12] active:scale-[0.98] transition-all shadow-xs cursor-pointer font-heading"
               >
                 <span>Start a Project</span>
                 <ArrowRight className="w-3.5 h-3.5" />

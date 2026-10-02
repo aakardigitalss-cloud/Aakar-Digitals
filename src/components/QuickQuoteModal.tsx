@@ -63,27 +63,27 @@ export const QuickQuoteModal: React.FC<QuickQuoteModalProps> = ({
             <div className="w-14 h-14 rounded-full bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-2xl font-extrabold text-zinc-900">Inquiry Received!</h3>
-            <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-              Thank you, <strong className="text-zinc-800">{name}</strong>. We have noted your
-              interest in <span className="font-semibold text-[#FF5A1F]">{projectType}</span>. We'll
-              email you at <span className="font-semibold">{email}</span> within 24 hours.
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 tracking-tight">Inquiry Received!</h3>
+            <p className="text-sm text-zinc-600 leading-relaxed max-w-sm mx-auto">
+              Thank you, <strong className="text-zinc-900 font-semibold">{name}</strong>. We have noted your
+              interest in <span className="font-bold text-[#FF5A1F]">{projectType}</span>. We will
+              email you at <span className="font-semibold text-zinc-800">{email}</span> within 24 hours.
             </p>
-            <div className="pt-4 flex flex-col gap-2">
+            <div className="pt-4 flex flex-col gap-2.5">
               <a
                 href={`https://wa.me/917008000000?text=Hi%20Aakar%20Digital,%20I%20am%20${encodeURIComponent(
                   name
                 )}%20inquiring%20about%20${encodeURIComponent(projectType)}.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-emerald-700"
+                className="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-emerald-700 transition-colors"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Chat Instantly on WhatsApp</span>
               </a>
               <button
                 onClick={handleReset}
-                className="w-full py-2.5 rounded-xl border border-zinc-200 text-xs font-semibold text-zinc-700 hover:bg-zinc-50"
+                className="w-full py-3 rounded-full border border-zinc-200 text-xs font-bold text-zinc-700 hover:bg-zinc-50 transition-colors cursor-pointer"
               >
                 Done
               </button>
@@ -92,14 +92,14 @@ export const QuickQuoteModal: React.FC<QuickQuoteModalProps> = ({
         ) : (
           <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-4">
             <div className="border-b border-zinc-100 pb-3">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-[10px] font-bold uppercase tracking-wider mb-2">
-                <Sparkles className="w-3 h-3" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-mono font-bold uppercase tracking-[0.2em] mb-2">
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>Quick Discovery Request</span>
               </div>
-              <h3 className="text-xl font-bold text-zinc-900">
+              <h3 className="text-2xl font-extrabold text-zinc-900 tracking-tight">
                 Start Your Website Project
               </h3>
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs sm:text-sm text-zinc-500 font-normal leading-relaxed mt-1">
                 Tell us a few quick details and our team will get back to you with next steps.
               </p>
             </div>

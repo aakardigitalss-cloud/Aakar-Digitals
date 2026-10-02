@@ -48,10 +48,14 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
           <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
             WHY CHOOSE AAKAR DIGITAL
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
-            A Partner for <span className="text-[#FF5A1F]">Your Growth.</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
+            A{' '}
+            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1">
+              Partner
+            </span>{' '}
+            for <span className="text-[#FF5A1F] font-heading font-extrabold">Your Growth.</span>
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
             We're not just a service provider; we're your dedicated digital growth partner.
           </p>
         </div>
@@ -85,7 +89,7 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
 
                 <div className="mt-5 pt-3 border-t border-zinc-100 flex items-center justify-between">
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF5A1F]">
-                    {item.highlight || 'Guaranteed'}
+                    {item.highlight || 'Aakar Principle'}
                   </span>
                   <span className="text-xs text-zinc-400">Pillar 0{idx + 1}</span>
                 </div>

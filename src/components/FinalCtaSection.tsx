@@ -1,11 +1,18 @@
 import React from 'react';
-import { ArrowRight, MessageSquare, Clock, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Clock, ShieldCheck, CheckCircle2, Eye } from 'lucide-react';
 
 interface FinalCtaSectionProps {
   onOpenQuoteModal: () => void;
 }
 
 export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ onOpenQuoteModal }) => {
+  const scrollToWork = () => {
+    const el = document.getElementById('work');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section className="py-20 md:py-28 bg-[#111111] text-white relative overflow-hidden">
       {/* Warm ambient studio lighting in background */}
@@ -13,19 +20,25 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ onOpenQuoteMod
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-3">
-          READY TO BRING YOUR IDEA TO LIFE?
+          START YOUR DIGITAL JOURNEY
         </span>
 
-        <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-[-0.035em] leading-[1.08] mb-4">
-          Let's Build Something <br />
-          <span className="text-[#FF5A1F]">Amazing Together.</span>
+        {/* Section 22 Headline */}
+        <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold font-heading text-white tracking-[-0.035em] leading-[1.08] mb-4">
+          Have an{' '}
+          <span className="font-serif italic font-normal text-4xl sm:text-6xl md:text-7xl tracking-tight text-white">
+            idea?
+          </span>{' '}
+          <br />
+          Let's give it <span className="text-[#FF5A1F] font-heading font-extrabold">form.</span>
         </h2>
 
-        <p className="text-base sm:text-lg md:text-xl text-zinc-300 font-normal leading-[1.65] max-w-xl mx-auto mb-10">
-          Your ideas. Our expertise. A better tomorrow.
+        {/* Section 22 Supporting Copy */}
+        <p className="text-base sm:text-lg md:text-xl text-zinc-300 font-sans font-normal leading-[1.65] max-w-xl mx-auto mb-10">
+          Tell us what you're building. We'll help turn the idea into a clear, functional digital experience.
         </p>
 
-        {/* Buttons (matching reference design) */}
+        {/* CTAs (Section 22: Start a Project & Explore Our Work) */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <button
             onClick={onOpenQuoteModal}
@@ -35,30 +48,28 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ onOpenQuoteMod
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </button>
 
-          <a
-            href="https://wa.me/917008000000?text=Hello%20Aakar%20Digital,%20I'd%20like%20to%20discuss%20a%20website%20project."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto px-7 py-4 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2.5"
+          <button
+            onClick={scrollToWork}
+            className="w-full sm:w-auto px-7 py-4 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
-            <MessageSquare className="w-4 h-4 text-emerald-400" />
-            <span>Chat on WhatsApp</span>
-          </a>
+            <Eye className="w-4 h-4 text-orange-400" />
+            <span>Explore Our Work</span>
+          </button>
         </div>
 
-        {/* Three Trust Footers (matches reference design) */}
+        {/* Three Trust Footers */}
         <div className="mt-12 pt-8 border-t border-zinc-800 flex flex-wrap items-center justify-center gap-y-3 gap-x-8 text-xs font-semibold text-zinc-400">
           <div className="flex items-center gap-2">
             <Clock className="w-3.5 h-3.5 text-[#FF5A1F]" />
-            <span>Quick Response</span>
+            <span>Quick 24h Response</span>
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5A1F]" />
-            <span>Free Consultation</span>
+            <span>Free Scope Consultation</span>
           </div>
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-3.5 h-3.5 text-[#FF5A1F]" />
-            <span>No Obligation</span>
+            <span>Clear Transparent Pricing</span>
           </div>
         </div>
       </div>

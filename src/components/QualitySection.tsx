@@ -22,12 +22,15 @@ export const QualitySection: React.FC = () => {
             <span>Quality & Testing Rigor</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
             A Website Isn't Finished{' '}
-            <span className="text-[#FF5A1F]">Until It Works.</span>
+            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1">
+              Until
+            </span>
+            <span className="text-[#FF5A1F] font-heading font-extrabold">It Works.</span>
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
             A good-looking website is only half the job. Before any website goes live, we check it
             against a full list of practical requirements across devices, browsers, and user flows.
           </p>
@@ -40,10 +43,10 @@ export const QualitySection: React.FC = () => {
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <span className="text-xs font-bold tracking-widest text-[#FF5A1F] uppercase block">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#FF5A1F] uppercase block mb-1">
                 The Aakar Standard
               </span>
-              <p className="text-lg sm:text-xl font-black text-zinc-900 leading-snug">
+              <p className="text-xl sm:text-2xl font-serif italic text-zinc-900 leading-snug font-normal">
                 “We don't consider a website finished just because it looks good. It needs to work.”
               </p>
             </div>

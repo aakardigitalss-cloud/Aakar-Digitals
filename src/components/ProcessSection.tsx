@@ -20,37 +20,37 @@ export const ProcessSection: React.FC = () => {
   const [expandedPhase, setExpandedPhase] = useState<number | null>(null);
   const [showAllStepsModal, setShowAllStepsModal] = useState(false);
 
-  // Four Large Phases grouping the 10 steps
+  // Four Large Phases grouping the 10 steps (Section 12)
   const phases = [
     {
       phaseNum: '01',
-      title: 'Understand',
+      title: 'DISCOVER',
       subtitle: 'Discovery + Requirements',
-      summary: 'We learn about your business, goals, audience, and technical needs.',
+      summary: 'We learn about your business, goals, audience, and define project requirements.',
       steps: [PROCESS_STEPS[0], PROCESS_STEPS[1]],
       accentColor: '#FF5A1F',
     },
     {
       phaseNum: '02',
-      title: 'Plan & Design',
+      title: 'PLAN',
       subtitle: 'Strategy + Design',
-      summary: 'We create a tailored digital strategy, wireframes, and modern visual UI.',
+      summary: 'We create a tailored digital strategy, wireframes, and modern visual UI architecture.',
       steps: [PROCESS_STEPS[2], PROCESS_STEPS[3]],
       accentColor: '#FF5A1F',
     },
     {
       phaseNum: '03',
-      title: 'Develop & Test',
-      subtitle: 'Development + Functionality',
-      summary: 'We build with precision using modern frameworks and integrate business features.',
+      title: 'BUILD',
+      subtitle: 'Development + Functionality + Testing',
+      summary: 'We build with precision using modern frameworks, business features, and thorough testing.',
       steps: [PROCESS_STEPS[4], PROCESS_STEPS[5], PROCESS_STEPS[6]],
       accentColor: '#FF5A1F',
     },
     {
       phaseNum: '04',
-      title: 'Launch & Support',
-      subtitle: 'Testing, Deployment + Support',
-      summary: 'We review, test thoroughly, launch seamlessly, and stay with you for ongoing care.',
+      title: 'LAUNCH & SUPPORT',
+      subtitle: 'Review, Deployment + Support',
+      summary: 'We review with you, test thoroughly, launch seamlessly, and stay available for ongoing care.',
       steps: [PROCESS_STEPS[7], PROCESS_STEPS[8], PROCESS_STEPS[9]],
       accentColor: '#FF5A1F',
     },
@@ -64,10 +64,14 @@ export const ProcessSection: React.FC = () => {
           <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
             HOW WE WORK
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
-            From Idea <span className="text-[#FF5A1F]">to Impact.</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
+            From Idea{' '}
+            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1">
+              to
+            </span>
+            <span className="text-[#FF5A1F] font-heading font-extrabold">Impact.</span>
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
             A clear and simple process to turn your vision into a powerful digital experience.
           </p>
         </div>

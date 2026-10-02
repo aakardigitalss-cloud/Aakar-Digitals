@@ -47,15 +47,18 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
               OUR SERVICES
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12]">
               Everything You Need <br className="hidden sm:inline" />
-              <span className="text-[#FF5A1F]">to Grow Online.</span>
+              <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-2">
+                to Grow
+              </span>
+              <span className="text-[#FF5A1F] font-heading font-extrabold">Online.</span>
             </h2>
           </div>
 
           <button
             onClick={() => onSelectService('All Services')}
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#FF5A1F] hover:text-[#e04a12] transition-colors cursor-pointer self-start sm:self-end"
+            className="inline-flex items-center gap-2 text-sm font-bold font-heading text-[#FF5A1F] hover:text-[#e04a12] transition-colors cursor-pointer self-start sm:self-end"
           >
             <span>Explore All Services</span>
             <ArrowRight className="w-4 h-4" />

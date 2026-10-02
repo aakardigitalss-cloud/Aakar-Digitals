@@ -12,11 +12,14 @@ export const MissionVisionSection: React.FC = () => {
             <span>Guiding Principles</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
-            Mission & <span className="text-[#FF5A1F]">Vision.</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
+            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1.5">
+              Mission
+            </span>{' '}
+            & <span className="text-[#FF5A1F] font-heading font-extrabold">Vision.</span>
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
             The enduring principles that guide every client interaction, project roadmap, and line
             of code at Aakar Digital.
           </p>

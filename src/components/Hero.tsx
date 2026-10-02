@@ -1,6 +1,5 @@
 import React from 'react';
-import { ArrowRight, Play, CheckCircle2, ShieldCheck, Sparkles, Layers, Cpu, HeartHandshake, Clock, Headphones } from 'lucide-react';
-import heroLaptopImage from '../assets/images/aakar_hero_laptop_1789285389637.jpg';
+import { ArrowRight, Play, CheckCircle2, ShieldCheck, Sparkles, HeartHandshake, Clock, Headphones } from 'lucide-react';
 
 interface HeroProps {
   onOpenQuoteModal: () => void;
@@ -24,139 +23,70 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
       <div className="absolute bottom-10 left-10 w-72 h-72 bg-orange-100/40 rounded-full blur-3xl -z-10 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center min-h-[70vh] lg:min-h-[78vh]">
-          {/* LEFT: Editorial Brand Messaging & Conversion Triggers */}
-          <div className="lg:col-span-6 flex flex-col justify-center space-y-6 z-10">
-            {/* Orange Eyebrow */}
-            <div className="inline-flex items-center gap-2">
-              <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F]">
-                DIGITAL SOLUTIONS FOR REAL GROWTH
-              </span>
-            </div>
-
-            {/* Main Powerful Editorial Headline */}
-            <div className="relative">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] font-extrabold text-[#111111] tracking-[-0.035em] leading-[1.04]">
-                Give Your <br />
-                Dreams a <br />
-                <span className="text-[#FF5A1F]">New Form.</span>
-              </h1>
-
-              {/* Editorial script accent (as seen in reference design) */}
-              <div className="hidden sm:block absolute -top-4 right-6 lg:-right-4 rotate-3 text-right">
-                <span className="font-serif italic text-lg sm:text-xl text-[#111111] font-semibold tracking-wide block leading-tight">
-                  Ideas <br />
-                  Shape <br />
-                  <span className="text-[#FF5A1F]">Tomorrows.</span>
-                </span>
-                <svg
-                  className="w-12 h-10 text-[#FF5A1F] ml-auto -mt-1 -rotate-12"
-                  viewBox="0 0 50 40"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                >
-                  <path d="M 40 5 Q 25 35 8 28" />
-                  <path d="M 12 34 L 8 28 L 16 26" />
-                </svg>
-              </div>
-            </div>
-
-            {/* Sub-headline / Agency Proposition with refined editorial readability */}
-            <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.68] max-w-xl">
-              We design modern websites, web applications, and digital solutions that help
-              businesses grow, connect, and create real impact. Based in Kataka, Odisha, serving
-              clients worldwide.
-            </p>
-
-            {/* Primary & Secondary Call to Actions */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-              <button
-                id="hero-start-project-cta"
-                onClick={onOpenQuoteModal}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm sm:text-base font-bold text-white bg-[#FF5A1F] hover:bg-[#e04a12] active:scale-[0.98] transition-all shadow-md hover:shadow-lg cursor-pointer group"
-              >
-                <span>Start a Project</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
-
-              <button
-                id="hero-view-work-cta"
-                onClick={scrollToWork}
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full text-sm sm:text-base font-bold text-[#111111] hover:text-[#FF5A1F] bg-white border border-zinc-200/90 hover:border-zinc-300 transition-all shadow-2xs hover:shadow-xs cursor-pointer"
-              >
-                <div className="w-6 h-6 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-800">
-                  <Play className="w-3 h-3 fill-current ml-0.5" />
-                </div>
-                <span>View Our Work</span>
-              </button>
-            </div>
-
-            {/* Clean Trust / Capability Points (No Fake Stats) */}
-            <div className="pt-4 border-t border-zinc-200/80 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs sm:text-sm font-semibold text-zinc-700">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#FF5A1F]" />
-                <span>Custom Built</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#FF5A1F]" />
-                <span>Human Verified</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#FF5A1F]" />
-                <span>Clear Process</span>
-              </div>
-            </div>
+        <div className="max-w-4xl mx-auto text-center flex flex-col items-center justify-center space-y-6 z-10 py-6 md:py-10">
+          {/* Orange Eyebrow */}
+          <div className="inline-flex items-center gap-2">
+            <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F]">
+              DIGITAL SOLUTIONS FOR REAL GROWTH
+            </span>
           </div>
 
-          {/* RIGHT: Large Premium Visual (Modern Laptop in Workspace Studio) */}
-          <div className="lg:col-span-6 relative flex items-center justify-center">
-            {/* The Main Realistic Laptop Photo */}
-            <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl border border-zinc-200/90 group">
-              <img
-                src={heroLaptopImage}
-                alt="Aakar Digital Modern Web Development on Laptop in Creative Studio"
-                className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-102"
-                referrerPolicy="no-referrer"
-              />
+          {/* Main Powerful Editorial Headline with Serif Contrast */}
+          <div className="relative">
+            <h1 className="text-[clamp(2.75rem,7.5vw,5.75rem)] font-extrabold font-heading text-[#111111] tracking-[-0.035em] leading-[1.02]">
+              <span className="block font-heading font-extrabold">Give Your</span>
+              <span className="block font-serif italic font-normal text-[clamp(3.25rem,8.5vw,6.75rem)] leading-[0.98] text-[#111111] my-1">
+                Dreams a
+              </span>
+              <span className="block font-heading font-extrabold">
+                New <span className="text-[#FF5A1F]">Form.</span>
+              </span>
+            </h1>
+          </div>
 
-              {/* Subtle gradient vignette to blend cleanly with warm ivory */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+          {/* Sub-headline / Agency Proposition with refined editorial readability */}
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.68] max-w-2xl mx-auto">
+            We design modern websites, web applications, and digital solutions that help
+            businesses grow, connect, and create real impact. Based in Kataka, Odisha, serving
+            clients worldwide.
+          </p>
 
-              {/* Overlay Label on bottom of image */}
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs backdrop-blur-md bg-black/40 px-4 py-2.5 rounded-xl border border-white/10">
-                <span className="font-semibold tracking-wide">
-                  Aakar Digital Studio Showcase
-                </span>
-                <span className="font-mono text-[11px] text-orange-300">
-                  Kataka, Odisha
-                </span>
+          {/* Primary & Secondary Call to Actions */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+            <button
+              id="hero-start-project-cta"
+              onClick={onOpenQuoteModal}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm sm:text-base font-bold text-white bg-[#FF5A1F] hover:bg-[#e04a12] active:scale-[0.98] transition-all shadow-md hover:shadow-lg cursor-pointer group"
+            >
+              <span>Start a Project</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </button>
+
+            <button
+              id="hero-view-work-cta"
+              onClick={scrollToWork}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-sm sm:text-base font-bold text-[#111111] hover:text-[#FF5A1F] bg-white border border-zinc-200/90 hover:border-zinc-300 transition-all shadow-2xs hover:shadow-xs cursor-pointer"
+            >
+              <div className="w-6 h-6 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-800">
+                <Play className="w-3 h-3 fill-current ml-0.5" />
               </div>
+              <span>View Our Work</span>
+            </button>
+          </div>
+
+          {/* Clean Trust / Capability Points (No Fake Stats) */}
+          <div className="pt-4 border-t border-zinc-200/80 flex flex-wrap items-center justify-center gap-y-2 gap-x-8 text-xs sm:text-sm font-semibold text-zinc-700">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#FF5A1F]" />
+              <span>Custom Built</span>
             </div>
-
-            {/* Three Floating Interface Callouts (as in reference design) */}
-            <div className="absolute -left-3 sm:-left-6 top-6 sm:top-12 z-20 flex flex-col gap-2.5">
-              <div className="bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-xl shadow-lg border border-zinc-200/90 flex items-center gap-2.5 text-xs font-bold text-zinc-900">
-                <div className="w-6 h-6 rounded-lg bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0">
-                  <Sparkles className="w-3.5 h-3.5" />
-                </div>
-                <span>Modern Design.</span>
-              </div>
-
-              <div className="bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-xl shadow-lg border border-zinc-200/90 flex items-center gap-2.5 text-xs font-bold text-zinc-900">
-                <div className="w-6 h-6 rounded-lg bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0">
-                  <Layers className="w-3.5 h-3.5" />
-                </div>
-                <span>Better Experience.</span>
-              </div>
-
-              <div className="bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-xl shadow-lg border border-zinc-200/90 flex items-center gap-2.5 text-xs font-bold text-zinc-900">
-                <div className="w-6 h-6 rounded-lg bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                </div>
-                <span>Real Growth.</span>
-              </div>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#FF5A1F]" />
+              <span>Human Verified</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#FF5A1F]" />
+              <span>Clear Process</span>
             </div>
           </div>
         </div>

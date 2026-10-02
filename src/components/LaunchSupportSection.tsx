@@ -13,11 +13,14 @@ export const LaunchSupportSection: React.FC = () => {
             <span>End-to-End Lifecycle</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
-            Build → Test → Launch → <span className="text-[#FF5A1F]">Support.</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
+            Build → Test → Launch →{' '}
+            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#FF5A1F]">
+              Support.
+            </span>
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
             Getting a website online involves more than uploading files. We help clients with every
             step of going live, and stay available afterward.
           </p>

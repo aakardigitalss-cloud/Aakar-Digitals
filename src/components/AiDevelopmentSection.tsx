@@ -31,15 +31,18 @@ export const AiDevelopmentSection: React.FC = () => {
             MODERN WORKFLOW • HUMAN EXPERTISE
           </span>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-[-0.03em] leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white tracking-[-0.03em] leading-[1.12] mb-4">
             AI Accelerates Our Workflow. <br />
-            <span className="text-[#FF5A1F]">Human Expertise Controls the Final Result.</span>
+            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-white mr-2">
+              Human Expertise
+            </span>
+            <span className="text-[#FF5A1F] font-heading font-extrabold">Controls the Final Result.</span>
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-300 font-normal leading-[1.68]">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-300 font-sans font-normal leading-[1.68]">
             We use modern AI-assisted development tools, including{' '}
-            <strong className="text-white">Google AI Studio</strong> and{' '}
-            <strong className="text-white">Antigravity</strong>, to work more efficiently. Even so,
+            <strong className="text-white font-semibold">Google AI Studio</strong> and{' '}
+            <strong className="text-white font-semibold">Antigravity</strong>, to work more efficiently. Even so,
             the people responsible for your website's success are our team, not the software.
           </p>
         </div>
@@ -54,7 +57,7 @@ export const AiDevelopmentSection: React.FC = () => {
               <span className="text-[11px] font-mono font-bold tracking-widest text-[#FF5A1F] uppercase block mb-1">
                 OUR NON-NEGOTIABLE COMMITMENT
               </span>
-              <p className="text-xl sm:text-2xl font-black text-white tracking-tight">
+              <p className="text-2xl sm:text-3xl font-serif italic text-white tracking-normal font-normal">
                 “AI is part of how we work. It is not what we sell.”
               </p>
             </div>

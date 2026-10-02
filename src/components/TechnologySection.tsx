@@ -42,10 +42,14 @@ export const TechnologySection: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5" />
             <span>Architecture & Frameworks</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
-            Technology Chosen for <span className="text-[#FF5A1F]">Real Needs.</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
+            Technology Chosen for{' '}
+            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1">
+              Real
+            </span>
+            <span className="text-[#FF5A1F] font-heading font-extrabold">Needs.</span>
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
             We choose technology based on what each project actually needs, not a fixed stack. Below
             is the range of tools, platforms, and AI-accelerated frameworks we work with.
           </p>

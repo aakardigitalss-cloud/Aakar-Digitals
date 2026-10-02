@@ -66,10 +66,14 @@ export const ExpertiseSection: React.FC<ExpertiseSectionProps> = ({ onSelectIndu
               <Sparkles className="w-3.5 h-3.5" />
               <span>Scope & Domains</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.12]">
-              Industries We Serve & <span className="text-[#FF5A1F]">Our Expertise.</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12]">
+              Industries We Serve &{' '}
+              <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1">
+                Our
+              </span>
+              <span className="text-[#FF5A1F] font-heading font-extrabold">Expertise.</span>
             </h2>
-            <p className="mt-4 text-base sm:text-lg md:text-xl text-zinc-600 font-normal leading-[1.65]">
+            <p className="mt-4 text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
               We work with businesses across a wide range of industries, adapting our technical and
               design approach to each one's specific operational needs.
             </p>
