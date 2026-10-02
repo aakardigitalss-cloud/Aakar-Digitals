@@ -183,7 +183,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                       </p>
 
                       <div className="space-y-2 mb-5">
-                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 block">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-500 block">
                           Included Capabilities:
                         </span>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

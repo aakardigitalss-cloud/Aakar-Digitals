@@ -54,7 +54,7 @@ export const AiDevelopmentSection: React.FC = () => {
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <span className="text-[11px] font-mono font-bold tracking-widest text-[#FF5A1F] uppercase block mb-1">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#FF5A1F] uppercase block mb-1">
                 OUR NON-NEGOTIABLE COMMITMENT
               </span>
               <p className="text-2xl sm:text-3xl font-serif italic text-white tracking-normal font-normal">
@@ -103,7 +103,7 @@ export const AiDevelopmentSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-zinc-800 text-[11px] font-mono text-zinc-500">
+            <div className="mt-8 pt-4 border-t border-zinc-800 text-xs font-mono text-zinc-400">
               Tooling: Google AI Studio • Antigravity Ecosystem
             </div>
           </div>
@@ -130,20 +130,21 @@ export const AiDevelopmentSection: React.FC = () => {
                 empathy, business alignment, and technical reliability.
               </p>
 
+              {/* Fixed Issues 9 & 10: Removed truncate so points display fully without clipping */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {teamControls.map((point, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2 p-2.5 rounded-lg bg-zinc-800/80 text-xs font-medium text-zinc-200 border border-zinc-700/60"
+                    className="flex items-start gap-2 p-2.5 rounded-lg bg-zinc-800/80 text-xs font-medium text-zinc-200 border border-zinc-700/60"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] flex-shrink-0" />
-                    <span className="truncate">{point}</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] flex-shrink-0 mt-1.5" />
+                    <span className="leading-snug break-words">{point}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-zinc-800 text-[11px] font-mono text-zinc-400">
+            <div className="mt-8 pt-4 border-t border-zinc-800 text-xs font-mono text-zinc-400">
               Outcome: Zero generic templates — only tested, bespoke production code.
             </div>
           </div>

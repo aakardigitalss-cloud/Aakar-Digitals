@@ -24,10 +24,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center flex flex-col items-center justify-center space-y-6 z-10 py-6 md:py-10">
-          {/* Orange Eyebrow */}
+          {/* Orange Eyebrow - Fixed Issue 5: Sentence/Title case instead of long all-caps run */}
           <div className="inline-flex items-center gap-2">
-            <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F]">
-              DIGITAL SOLUTIONS FOR REAL GROWTH
+            <span className="text-xs font-mono font-bold tracking-wider text-[#FF5A1F]">
+              Digital Solutions for Real Growth
             </span>
           </div>
 
@@ -51,12 +51,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
             clients worldwide.
           </p>
 
-          {/* Primary & Secondary Call to Actions */}
+          {/* Primary & Secondary Call to Actions - Issue 4: Unified buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
             <button
               id="hero-start-project-cta"
               onClick={onOpenQuoteModal}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm sm:text-base font-bold text-white bg-[#FF5A1F] hover:bg-[#e04a12] active:scale-[0.98] transition-all shadow-md hover:shadow-lg cursor-pointer group"
+              className="btn-primary w-full sm:w-auto text-sm group"
             >
               <span>Start a Project</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -65,9 +65,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
             <button
               id="hero-view-work-cta"
               onClick={scrollToWork}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-sm sm:text-base font-bold text-[#111111] hover:text-[#FF5A1F] bg-white border border-zinc-200/90 hover:border-zinc-300 transition-all shadow-2xs hover:shadow-xs cursor-pointer"
+              className="btn-secondary w-full sm:w-auto text-sm"
             >
-              <div className="w-6 h-6 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-800">
+              <div className="w-5 h-5 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-800">
                 <Play className="w-3 h-3 fill-current ml-0.5" />
               </div>
               <span>View Our Work</span>
@@ -91,7 +91,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
           </div>
         </div>
 
-        {/* Benefits Directly Under Hero (as in reference image) */}
+        {/* Benefits Directly Under Hero (Issues 6 & 13 fixed) */}
         <div className="mt-14 sm:mt-16 pt-10 border-t border-zinc-200/80">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
             <div className="bg-white rounded-2xl p-5 border border-zinc-200/80 shadow-2xs flex items-center gap-4 hover:border-orange-300 transition-colors">
@@ -99,8 +99,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-zinc-900">Creative Solutions</h4>
-                <span className="text-[11px] text-zinc-500">Built for your identity</span>
+                <p className="text-sm font-bold text-zinc-900">Creative Solutions</p>
+                <span className="text-xs text-zinc-500">Built for your identity</span>
               </div>
             </div>
 
@@ -109,8 +109,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
                 <HeartHandshake className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-zinc-900">Client Focused</h4>
-                <span className="text-[11px] text-zinc-500">Your goals come first</span>
+                <p className="text-sm font-bold text-zinc-900">Client Focused</p>
+                <span className="text-xs text-zinc-500">Your goals come first</span>
               </div>
             </div>
 
@@ -119,8 +119,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-zinc-900">On-Time Delivery</h4>
-                <span className="text-[11px] text-zinc-500">Milestone accountability</span>
+                <p className="text-sm font-bold text-zinc-900">On-Time Delivery</p>
+                <span className="text-xs text-zinc-500">Milestone accountability</span>
               </div>
             </div>
 
@@ -129,14 +129,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
                 <Headphones className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-zinc-900">Ongoing Support</h4>
-                <span className="text-[11px] text-zinc-500">With you after launch</span>
+                <p className="text-sm font-bold text-zinc-900">Ongoing Support</p>
+                <span className="text-xs text-zinc-500">With you after launch</span>
               </div>
             </div>
           </div>
 
           {/* Clean Capability Typographic Strip */}
-          <div className="mt-8 py-3 px-4 rounded-xl bg-[#FAF9F6] border border-zinc-200/60 overflow-x-auto text-[11px] font-mono font-bold text-zinc-500 uppercase tracking-widest flex items-center justify-between gap-6 whitespace-nowrap">
+          <div className="mt-8 py-3 px-4 rounded-xl bg-[#FAF9F6] border border-zinc-200/60 overflow-x-auto text-xs font-mono font-bold text-zinc-500 uppercase tracking-widest flex items-center justify-between gap-6 whitespace-nowrap">
             <span>CUSTOM DEVELOPMENT</span>
             <span className="text-[#FF5A1F]">•</span>
             <span>RESPONSIVE DESIGN</span>

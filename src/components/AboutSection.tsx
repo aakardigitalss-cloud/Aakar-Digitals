@@ -47,7 +47,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
 
             {/* Subtle Editorial Cultural Brand-Origin Block (Section 6) */}
             <div className="p-6 sm:p-7 rounded-2xl bg-white border border-zinc-200/90 shadow-2xs space-y-2.5">
-              <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-[#FF5A1F] uppercase block">
+              <span className="text-xs font-mono font-bold tracking-wider text-[#FF5A1F] uppercase block">
                 Brand Origin & Devotion to Craft
               </span>
               <h3 className="font-serif italic text-2xl sm:text-3xl text-[#111111] leading-tight font-normal">
@@ -68,7 +68,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-zinc-900">Understand & Give Form</h4>
+                  <h3 className="text-sm font-bold text-zinc-900">Understand & Give Form</h3>
                   <p className="text-xs text-zinc-600">
                     We understand your business first, then architect clean, modern frameworks around it.
                   </p>
@@ -80,7 +80,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-zinc-900">Make It Work & Deliver Properly</h4>
+                  <h3 className="text-sm font-bold text-zinc-900">Make It Work & Deliver Properly</h3>
                   <p className="text-xs text-zinc-600">
                     Responsive, fast, tested on real devices, with transparent communication throughout.
                   </p>
@@ -92,7 +92,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-zinc-900">Stand Behind It</h4>
+                  <h3 className="text-sm font-bold text-zinc-900">Stand Behind It</h3>
                   <p className="text-xs text-zinc-600">
                     Active post-launch support and ongoing maintenance to keep your site dependable.
                   </p>
@@ -134,7 +134,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
                     <span className="text-xs font-bold text-zinc-900 block">
                       Aakar Digital Studio
                     </span>
-                    <span className="text-[11px] text-zinc-500">
+                    <span className="text-xs text-zinc-500">
                       Crafting digital experiences with precision & care
                     </span>
                   </div>

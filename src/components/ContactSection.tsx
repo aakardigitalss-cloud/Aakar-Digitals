@@ -111,7 +111,7 @@ export const ContactSection: React.FC = () => {
                     >
                       {BRAND_DATA.contact.email}
                     </a>
-                    <span className="text-[10px] text-zinc-400 block mt-0.5">
+                    <span className="text-xs text-zinc-400 block mt-0.5">
                       {BRAND_DATA.contact.emailPlaceholder}
                     </span>
                   </div>
@@ -132,7 +132,7 @@ export const ContactSection: React.FC = () => {
                     >
                       {BRAND_DATA.contact.whatsapp}
                     </a>
-                    <span className="text-[10px] text-zinc-400 block mt-0.5">
+                    <span className="text-xs text-zinc-400 block mt-0.5">
                       {BRAND_DATA.contact.whatsappPlaceholder}
                     </span>
                   </div>
@@ -250,7 +250,7 @@ export const ContactSection: React.FC = () => {
                 {/* Name & Business Name */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="contact-form-name" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
                       Your Name *
                     </label>
                     <input
@@ -266,12 +266,12 @@ export const ContactSection: React.FC = () => {
                       }`}
                     />
                     {errors.name && (
-                      <span className="text-[11px] text-red-500 mt-1 block">{errors.name}</span>
+                      <span className="text-xs text-red-500 mt-1 block">{errors.name}</span>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="contact-form-business" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
                       Business Name
                     </label>
                     <input
@@ -288,7 +288,7 @@ export const ContactSection: React.FC = () => {
                 {/* Email & Country */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="contact-form-email" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
                       Email Address *
                     </label>
                     <input
@@ -304,12 +304,12 @@ export const ContactSection: React.FC = () => {
                       }`}
                     />
                     {errors.email && (
-                      <span className="text-[11px] text-red-500 mt-1 block">{errors.email}</span>
+                      <span className="text-xs text-red-500 mt-1 block">{errors.email}</span>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="contact-form-country" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
                       Country / Location *
                     </label>
                     <input
@@ -325,7 +325,7 @@ export const ContactSection: React.FC = () => {
                       }`}
                     />
                     {errors.country && (
-                      <span className="text-[11px] text-red-500 mt-1 block">{errors.country}</span>
+                      <span className="text-xs text-red-500 mt-1 block">{errors.country}</span>
                     )}
                   </div>
                 </div>
@@ -333,7 +333,7 @@ export const ContactSection: React.FC = () => {
                 {/* Project Type, Budget & Timeline */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="contact-form-project-type" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
                       Project Type
                     </label>
                     <select
@@ -352,7 +352,7 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="contact-form-budget" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
                       Target Budget
                     </label>
                     <select
@@ -370,7 +370,7 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="contact-form-timeline" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
                       Timeline
                     </label>
                     <select
@@ -389,7 +389,7 @@ export const ContactSection: React.FC = () => {
 
                 {/* Project Details */}
                 <div>
-                  <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="contact-form-details" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
                     Project Details *
                   </label>
                   <textarea
@@ -405,7 +405,7 @@ export const ContactSection: React.FC = () => {
                     }`}
                   />
                   {errors.projectDetails && (
-                    <span className="text-[11px] text-red-500 mt-1 block">
+                    <span className="text-xs text-red-500 mt-1 block">
                       {errors.projectDetails}
                     </span>
                   )}

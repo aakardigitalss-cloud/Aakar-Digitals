@@ -20,11 +20,11 @@ export const ProcessSection: React.FC = () => {
   const [expandedPhase, setExpandedPhase] = useState<number | null>(null);
   const [showAllStepsModal, setShowAllStepsModal] = useState(false);
 
-  // Four Large Phases grouping the 10 steps (Section 12)
+  // Four Large Phases grouping the 10 steps (Section 12) - Fixed Issue 8: Title Case
   const phases = [
     {
       phaseNum: '01',
-      title: 'DISCOVER',
+      title: 'Discover',
       subtitle: 'Discovery + Requirements',
       summary: 'We learn about your business, goals, audience, and define project requirements.',
       steps: [PROCESS_STEPS[0], PROCESS_STEPS[1]],
@@ -32,7 +32,7 @@ export const ProcessSection: React.FC = () => {
     },
     {
       phaseNum: '02',
-      title: 'PLAN',
+      title: 'Plan & Design',
       subtitle: 'Strategy + Design',
       summary: 'We create a tailored digital strategy, wireframes, and modern visual UI architecture.',
       steps: [PROCESS_STEPS[2], PROCESS_STEPS[3]],
@@ -40,16 +40,16 @@ export const ProcessSection: React.FC = () => {
     },
     {
       phaseNum: '03',
-      title: 'BUILD',
-      subtitle: 'Development + Functionality + Testing',
+      title: 'Develop & Test',
+      subtitle: 'Development + Testing',
       summary: 'We build with precision using modern frameworks, business features, and thorough testing.',
       steps: [PROCESS_STEPS[4], PROCESS_STEPS[5], PROCESS_STEPS[6]],
       accentColor: '#FF5A1F',
     },
     {
       phaseNum: '04',
-      title: 'LAUNCH & SUPPORT',
-      subtitle: 'Review, Deployment + Support',
+      title: 'Launch & Support',
+      subtitle: 'Review & Deployment',
       summary: 'We review with you, test thoroughly, launch seamlessly, and stay available for ongoing care.',
       steps: [PROCESS_STEPS[7], PROCESS_STEPS[8], PROCESS_STEPS[9]],
       accentColor: '#FF5A1F',
@@ -92,12 +92,12 @@ export const ProcessSection: React.FC = () => {
                 }`}
               >
                 <div>
-                  {/* Phase Number Header */}
+                  {/* Phase Number Header - Fixed Issue 7: text-xs instead of 10px */}
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-2xl sm:text-3xl font-black font-mono text-[#FF5A1F]">
                       {phase.phaseNum}
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 bg-zinc-100 px-2.5 py-1 rounded-md">
+                    <span className="text-xs font-medium text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-full">
                       {phase.subtitle}
                     </span>
                   </div>
@@ -112,7 +112,7 @@ export const ProcessSection: React.FC = () => {
                     <div className="space-y-3 pt-4 border-t border-zinc-100 animate-in fade-in duration-150">
                       {phase.steps.map((step) => (
                         <div key={step.step} className="p-3 bg-zinc-50 rounded-xl">
-                          <span className="text-[11px] font-mono font-bold text-[#FF5A1F] block">
+                          <span className="text-xs font-mono font-bold text-[#FF5A1F] block">
                             Step {step.step}: {step.title}
                           </span>
                           <p className="text-xs text-zinc-600 mt-1 leading-snug">

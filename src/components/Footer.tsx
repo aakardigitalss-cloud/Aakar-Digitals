@@ -64,9 +64,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacyModal, onOpenTermsM
             </div>
           </div>
 
-          {/* Navigation Column */}
+          {/* Navigation Column - Fixed Issue 15: H3 instead of H4 to maintain proper heading hierarchy */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-sm font-bold text-[#111111]">Navigation</h4>
+            <h3 className="text-sm font-bold text-[#111111]">Navigation</h3>
             <ul className="space-y-2 text-xs font-medium text-zinc-600">
               <li>
                 <a href="#home" className="hover:text-[#FF5A1F] transition-colors">
@@ -101,9 +101,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacyModal, onOpenTermsM
             </ul>
           </div>
 
-          {/* Services Column (Section 8 5-service structure) */}
+          {/* Services Column (Section 8 5-service structure) - Fixed Issue 15: H3 instead of H4 */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-sm font-bold text-[#111111]">Our Services</h4>
+            <h3 className="text-sm font-bold text-[#111111]">Our Services</h3>
             <ul className="space-y-2 text-xs font-medium text-zinc-600">
               <li>
                 <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
@@ -159,10 +159,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacyModal, onOpenTermsM
 
             <button
               onClick={scrollToTop}
-              className="w-8 h-8 rounded-full border border-zinc-200 hover:border-zinc-400 bg-white flex items-center justify-center text-zinc-700 ml-2 cursor-pointer"
+              className="w-11 h-11 rounded-full border border-zinc-200 hover:border-zinc-400 bg-white flex items-center justify-center text-zinc-700 ml-2 cursor-pointer transition-colors"
               title="Back to Top"
+              aria-label="Scroll back to top"
             >
-              <ArrowUp className="w-3.5 h-3.5" />
+              <ArrowUp className="w-4 h-4" />
             </button>
           </div>
         </div>

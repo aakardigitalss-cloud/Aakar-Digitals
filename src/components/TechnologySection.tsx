@@ -90,7 +90,7 @@ export const TechnologySection: React.FC = () => {
                         {cat.category}
                       </h3>
                       <span
-                        className={`text-[11px] block ${
+                        className={`text-xs block ${
                           isAi ? 'text-zinc-400' : 'text-zinc-500'
                         }`}
                       >
@@ -117,7 +117,7 @@ export const TechnologySection: React.FC = () => {
                 </div>
 
                 <div
-                  className={`mt-6 pt-4 border-t text-[11px] font-mono ${
+                  className={`mt-6 pt-4 border-t text-xs font-mono ${
                     isAi ? 'border-zinc-800 text-orange-400' : 'border-zinc-100 text-zinc-400'
                   }`}
                 >

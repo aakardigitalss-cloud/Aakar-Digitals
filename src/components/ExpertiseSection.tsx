@@ -127,7 +127,7 @@ export const ExpertiseSection: React.FC<ExpertiseSectionProps> = ({ onSelectIndu
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-[11px] font-semibold text-zinc-400 group-hover:text-[#FF5A1F]">
+                  <div className="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-xs font-semibold text-zinc-400 group-hover:text-[#FF5A1F]">
                     <span>Custom Solution</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
@@ -149,8 +149,8 @@ export const ExpertiseSection: React.FC<ExpertiseSectionProps> = ({ onSelectIndu
                   {(idx + 1).toString().padStart(2, '0')}
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-zinc-900">{exp}</h4>
-                  <span className="text-[11px] text-zinc-500">Core Capability</span>
+                  <h3 className="text-sm font-bold text-zinc-900">{exp}</h3>
+                  <span className="text-xs text-zinc-500">Core Capability</span>
                 </div>
               </div>
             ))}

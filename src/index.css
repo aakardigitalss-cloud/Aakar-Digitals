@@ -6,12 +6,14 @@
   --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Space Mono', monospace;
 
+  /* Disciplined color tokens (Issue 2) */
   --color-brand-orange: #FF5A1F;
+  --color-brand-orange-hover: #E04A12;
   --color-brand-peach: #FFF0E8;
-  --color-brand-charcoal: #18181B;
   --color-brand-black: #111111;
+  --color-brand-body: #52525B;
+  --color-brand-muted: #71717A;
   --color-brand-ivory: #FAF9F6;
-  --color-brand-muted: #6B6B6B;
 }
 
 @layer base {
@@ -20,6 +22,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    font-size: 16px;
   }
 
   body {
@@ -29,7 +32,7 @@
     overflow-x: hidden;
   }
 
-  /* Headings default to Manrope UI/Heading font */
+  /* Headings default to Manrope UI/Heading font with disciplined weights */
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Manrope', system-ui, -apple-system, sans-serif;
     color: #111111;
@@ -38,8 +41,8 @@
 
   p {
     font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #52525B; /* zinc-600 */
-    line-height: 1.7;
+    color: #52525B;
+    line-height: 1.65;
   }
 }
 
@@ -58,6 +61,89 @@
 
 .font-mono {
   font-family: 'Space Mono', monospace;
+}
+
+/* Consolidated Button System (Issue 4) - ensures min touch target and consistent styles */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background-color: #FF5A1F;
+  min-height: 44px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary:hover {
+  background-color: #E04A12;
+  box-shadow: 0 4px 6px -1px rgba(255, 90, 31, 0.2);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #111111;
+  background-color: #FFFFFF;
+  border: 1px solid #E4E4E7;
+  min-height: 44px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: #D4D4D8;
+  color: #FF5A1F;
+  background-color: #F8FAFC;
+}
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background-color: #111111;
+  min-height: 44px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-dark:hover {
+  background-color: #27272A;
+}
+
+.btn-pill-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-height: 38px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 /* Custom subtle scrollbar */

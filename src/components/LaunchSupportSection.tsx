@@ -38,7 +38,7 @@ export const LaunchSupportSection: React.FC = () => {
                   <span className="w-9 h-9 rounded-xl bg-[#FFF0E8] text-[#FF5A1F] font-mono font-bold text-xs flex items-center justify-center">
                     {stage.stage}
                   </span>
-                  <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
+                  <span className="text-xs font-bold text-zinc-400 uppercase tracking-widest">
                     Phase {idx + 1}
                   </span>
                 </div>
@@ -59,7 +59,7 @@ export const LaunchSupportSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-6 pt-3 text-[11px] font-mono text-zinc-400 border-t border-zinc-100">
+              <div className="mt-6 pt-3 text-xs font-mono text-zinc-400 border-t border-zinc-100">
                 Aakar Full Handover
               </div>
             </div>

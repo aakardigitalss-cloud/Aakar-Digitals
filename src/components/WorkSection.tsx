@@ -180,17 +180,17 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
           </div>
 
           <div className="text-left sm:text-right">
-            <span className="inline-block px-3 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800 font-mono font-semibold text-xs mb-1">
+            <span className="inline-block px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-mono font-semibold text-xs mb-1">
               Verified Concept Projects
             </span>
-            <p className="text-[11px] text-zinc-500 font-normal">
+            <p className="text-xs text-zinc-500 font-normal">
               Demonstrating our production standard while client work progresses.
             </p>
           </div>
         </div>
 
         {/* SECTION 11: Dedicated Custom Web Application Concept — Aakar Business Hub */}
-        <div className="mb-16 rounded-3xl bg-[#111111] text-white p-7 sm:p-10 border border-zinc-800 shadow-2xl relative overflow-hidden">
+        <div className="mb-16 rounded-2xl bg-[#111111] text-white p-7 sm:p-10 border border-zinc-800 shadow-2xl relative overflow-hidden">
           {/* Subtle warm glow */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#FF5A1F]/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -198,7 +198,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
             {/* Top Eyebrows */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-zinc-800">
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-md bg-[#FF5A1F] text-white font-mono text-[11px] font-bold tracking-wider uppercase">
+                <span className="px-3 py-1 rounded-full bg-[#FF5A1F] text-white font-mono text-xs font-bold tracking-wider uppercase">
                   CONCEPT PROJECT · CUSTOM WEB APPLICATION
                 </span>
               </div>
@@ -225,7 +225,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                   {['React / Next.js', 'PostgreSQL Database', 'Auth & Roles', 'Payment Gateway', 'Admin CRM', 'RESTful APIs'].map((t) => (
                     <span
                       key={t}
-                      className="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/80 text-[11px] font-mono text-zinc-300"
+                      className="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700/80 text-xs font-mono text-zinc-300"
                     >
                       {t}
                     </span>
@@ -239,23 +239,23 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#FF5A1F]">
                     System Architecture Flow:
                   </span>
-                  <span className="text-[11px] text-zinc-400">Step {activeHubStep + 1} of 4</span>
+                  <span className="text-xs text-zinc-400 font-mono">Step {activeHubStep + 1} of 4</span>
                 </div>
 
-                {/* Stepper Tabs */}
+                {/* Stepper Tabs - Fixed Issue 12: removed truncate so tab text never clips */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {hubSteps.map((s, idx) => (
                     <button
                       key={s.step}
                       onClick={() => setActiveHubStep(idx)}
-                      className={`px-3 py-2 rounded-xl text-xs font-bold text-center transition-all cursor-pointer ${
+                      className={`px-3 py-2.5 rounded-xl text-xs font-bold text-center transition-all cursor-pointer min-h-[44px] flex flex-col justify-center ${
                         activeHubStep === idx
                           ? 'bg-[#FF5A1F] text-white shadow-xs'
                           : 'bg-zinc-800/80 text-zinc-400 hover:text-zinc-200'
                       }`}
                     >
-                      <span className="block text-[10px] opacity-75">{s.step}</span>
-                      <span className="truncate block">{s.name}</span>
+                      <span className="block text-xs font-mono opacity-80">{s.step}</span>
+                      <span className="block leading-snug break-words">{s.name}</span>
                     </button>
                   ))}
                 </div>
@@ -351,7 +351,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
 
                 {/* Badge Overlay */}
                 <div className="absolute top-4 left-4 z-10">
-                  <span className="px-3 py-1 rounded-md bg-black/75 backdrop-blur-md text-white font-mono text-[10px] font-bold tracking-wider uppercase border border-white/20">
+                  <span className="px-3 py-1 rounded-md bg-black/75 backdrop-blur-md text-white font-mono text-xs font-bold tracking-wider uppercase border border-white/20">
                     {project.badge}
                   </span>
                 </div>
@@ -389,7 +389,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                     {project.technologies.map((t) => (
                       <span
                         key={t}
-                        className="text-[11px] font-medium px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-700 font-mono"
+                        className="text-xs font-medium px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-700 font-mono"
                       >
                         {t}
                       </span>

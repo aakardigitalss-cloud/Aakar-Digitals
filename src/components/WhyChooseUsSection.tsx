@@ -88,7 +88,7 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
                 </div>
 
                 <div className="mt-5 pt-3 border-t border-zinc-100 flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF5A1F]">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#FF5A1F]">
                     {item.highlight || 'Aakar Principle'}
                   </span>
                   <span className="text-xs text-zinc-400">Pillar 0{idx + 1}</span>
@@ -100,8 +100,8 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
           {/* Direct CTA Action Box in Grid */}
           <div className="bg-[#111111] text-white p-7 sm:p-8 flex flex-col justify-between md:col-span-2 lg:col-span-2">
             <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#FF5A1F] block mb-2">
-                WORK DIRECTLY WITH OUR TEAM
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF5A1F] block mb-2">
+                Work Directly With Our Team
               </span>
               <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
                 Have a project or idea to discuss?

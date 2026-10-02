@@ -105,11 +105,12 @@ export const QuickQuoteModal: React.FC<QuickQuoteModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1">
+              <label htmlFor="quote-name" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1">
                 Your Name *
               </label>
               <input
                 type="text"
+                id="quote-name"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -120,11 +121,12 @@ export const QuickQuoteModal: React.FC<QuickQuoteModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1">
+                <label htmlFor="quote-email" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1">
                   Email Address *
                 </label>
                 <input
                   type="email"
+                  id="quote-email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -134,11 +136,12 @@ export const QuickQuoteModal: React.FC<QuickQuoteModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1">
+                <label htmlFor="quote-phone" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1">
                   Phone / WhatsApp
                 </label>
                 <input
                   type="tel"
+                  id="quote-phone"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 00000 00000"
@@ -148,11 +151,12 @@ export const QuickQuoteModal: React.FC<QuickQuoteModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1">
+              <label htmlFor="quote-project-type" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1">
                 Selected Scope / Interest
               </label>
               <input
                 type="text"
+                id="quote-project-type"
                 value={projectType}
                 onChange={(e) => setProjectType(e.target.value)}
                 placeholder="e.g. Starter Package, Custom Store, Redesign"
@@ -161,10 +165,11 @@ export const QuickQuoteModal: React.FC<QuickQuoteModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1">
+              <label htmlFor="quote-notes" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1">
                 Brief Notes / Specific Goals
               </label>
               <textarea
+                id="quote-notes"
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}

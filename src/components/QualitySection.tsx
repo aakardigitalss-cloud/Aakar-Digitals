@@ -83,8 +83,8 @@ export const QualitySection: React.FC = () => {
 
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-sm font-bold text-zinc-900">{item.title}</h4>
-                  <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-zinc-100 text-zinc-500">
+                  <h3 className="text-sm font-bold text-zinc-900">{item.title}</h3>
+                  <span className="text-xs font-mono font-medium px-2 py-0.5 rounded bg-zinc-100 text-zinc-500">
                     {item.category}
                   </span>
                 </div>

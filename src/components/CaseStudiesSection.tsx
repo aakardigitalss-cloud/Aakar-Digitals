@@ -66,7 +66,7 @@ export const CaseStudiesSection: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-8">
             {/* 01. Client & Industry */}
             <div className="p-5 rounded-2xl bg-[#FAF9F6] border border-zinc-200/70 space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF5A1F]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F]">
                 01. Client & Industry
               </span>
               <p className="text-sm font-semibold text-zinc-900">{activeCase.client}</p>
@@ -75,7 +75,7 @@ export const CaseStudiesSection: React.FC = () => {
 
             {/* 02. The Challenge */}
             <div className="p-5 rounded-2xl bg-[#FAF9F6] border border-zinc-200/70 space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF5A1F]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F]">
                 02. Initial Challenge
               </span>
               <p className="text-xs sm:text-sm text-zinc-800 leading-relaxed font-mono">
@@ -85,7 +85,7 @@ export const CaseStudiesSection: React.FC = () => {
 
             {/* 03. Strategic Solution */}
             <div className="p-5 rounded-2xl bg-[#FAF9F6] border border-zinc-200/70 space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF5A1F]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F]">
                 03. Strategic Solution
               </span>
               <p className="text-xs sm:text-sm text-zinc-800 leading-relaxed font-mono">
@@ -95,7 +95,7 @@ export const CaseStudiesSection: React.FC = () => {
 
             {/* 04. Engineering & Development */}
             <div className="p-5 rounded-2xl bg-[#FAF9F6] border border-zinc-200/70 space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF5A1F]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F]">
                 04. Development Details
               </span>
               <p className="text-xs sm:text-sm text-zinc-800 leading-relaxed font-mono">

@@ -52,7 +52,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
                   {/* Top Badges */}
                   <div className="flex items-center justify-between gap-2 mb-3 min-h-[26px]">
                     <span
-                      className={`text-[11px] font-mono font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full ${
+                      className={`text-xs font-mono font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full ${
                         isBusiness
                           ? 'bg-[#FF5A1F] text-white'
                           : isCustom
@@ -66,13 +66,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
                     </span>
 
                     {isBusiness && (
-                      <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white text-[#111111]">
+                      <span className="text-xs font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white text-[#111111]">
                         MOST POPULAR
                       </span>
                     )}
 
                     {isCustom && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#FFF0E8] text-[#FF5A1F]">
+                      <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#FFF0E8] text-[#FF5A1F]">
                         Built Around You
                       </span>
                     )}
@@ -130,7 +130,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
                   {/* Features Deliverable List */}
                   <div className="space-y-2.5 mb-6">
                     <span
-                      className={`text-[11px] font-mono font-bold tracking-wider uppercase block mb-1 ${
+                      className={`text-xs font-mono font-bold tracking-wider uppercase block mb-1 ${
                         isBusiness ? 'text-[#FF5A1F]' : 'text-zinc-400'
                       }`}
                     >
@@ -191,12 +191,12 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
         <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-white border border-zinc-200/90 shadow-2xs max-w-4xl mx-auto">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-1 max-w-xl">
-              <span className="text-[11px] font-mono font-bold tracking-widest text-[#FF5A1F] uppercase block">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#FF5A1F] uppercase block">
                 Scope Transparency
               </span>
-              <h4 className="text-base sm:text-lg font-bold text-[#111111]">
+              <h3 className="text-base sm:text-lg font-bold text-[#111111]">
                 Understanding Premium vs. Custom
-              </h4>
+              </h3>
               <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
                 <strong>Premium (₹19,999)</strong> covers advanced predefined website features
                 (bookings, payments, CMS, high-end motion). <br />
