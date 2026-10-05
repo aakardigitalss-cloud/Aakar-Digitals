@@ -7,7 +7,6 @@ import {
   TrendingUp,
   MessageSquare,
   ArrowRight,
-  Sparkles,
 } from 'lucide-react';
 import { WHY_CHOOSE_DATA } from '../data/content';
 
@@ -50,12 +49,12 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
   return (
     <section id="why-us" className="section why" aria-labelledby="why-title">
       <div className="container">
-        {/* LeadBricks Section Header */}
+        {/* Section Header */}
         <div className="section-head section-head--center mb-12 sm:mb-16">
           <div className="eyebrow inline-flex items-center gap-2 mb-3">
-            <span className="brick brick--purple w-2 h-2 rounded-xs" />
-            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
-              WHY CHOOSE AAKAR DIGITAL
+            <span className="brick brick--purple w-2.5 h-2.5 rounded-full" />
+            <span className="font-bold tracking-wide text-[#4a2372] text-xs">
+              Why Choose Aakar Digital
             </span>
           </div>
 
@@ -64,13 +63,13 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
             <span className="accent">YOUR GROWTH.</span>
           </h2>
 
-          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-normal">
             We're not just a service provider; we're your dedicated digital growth partner. Here is
             why growing businesses trust Aakar Digital.
           </p>
         </div>
 
-        {/* LeadBricks Bento Why Grid */}
+        {/* Bento Why Grid */}
         <div className="bento gap-4 sm:gap-6">
           {WHY_CHOOSE_DATA.map((item, idx) => {
             const Icon = getIcon(item.icon);
@@ -93,7 +92,7 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
                       <Icon className="w-5 h-5" />
                     </span>
                     <span
-                      className={`text-xs font-mono font-black ${
+                      className={`text-xs font-mono font-bold ${
                         isDark ? 'text-white/60' : 'text-[#776f85]'
                       }`}
                     >
@@ -102,7 +101,7 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
                   </div>
 
                   <h3
-                    className={`text-xl sm:text-2xl font-black uppercase tracking-tight mb-3 ${
+                    className={`text-xl sm:text-2xl font-bold tracking-tight mb-3 ${
                       isDark ? 'text-white' : 'text-[#17111f]'
                     }`}
                   >
@@ -140,10 +139,10 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
         {/* Bottom Fast Action Bar */}
         <div className="card mt-8 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 border border-[#4a2372]/15 shadow-soft">
           <div>
-            <h4 className="text-xl font-black uppercase text-[#17111f]">
+            <h3 className="text-xl font-bold text-[#17111f]">
               Ready for a transparent, dedicated digital partner?
-            </h4>
-            <p className="text-xs sm:text-sm text-[#463f52] mt-1">
+            </h3>
+            <p className="text-sm text-[#463f52] mt-1">
               Speak directly with our engineering team to discuss your project scope and timeline.
             </p>
           </div>

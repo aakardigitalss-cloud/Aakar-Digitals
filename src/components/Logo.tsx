@@ -24,14 +24,8 @@ export const Logo: React.FC<LogoProps> = ({
 
   const titleSizes = {
     sm: 'text-base font-black tracking-tight',
-    md: 'text-lg sm:text-[1.3rem] font-black tracking-tight',
+    md: 'text-lg sm:text-xl font-black tracking-tight',
     lg: 'text-2xl sm:text-3xl font-black tracking-tight',
-  };
-
-  const subSizes = {
-    sm: 'text-[9px] tracking-[0.24em]',
-    md: 'text-[10px] tracking-[0.28em]',
-    lg: 'text-xs tracking-[0.3em]',
   };
 
   return (
@@ -49,7 +43,7 @@ export const Logo: React.FC<LogoProps> = ({
             d="M 16 82 L 48 18 L 36 18 L 8 82 Z"
             fill={isLight ? '#FFFFFF' : '#2A1245'}
           />
-          {/* Central vibrant purple/accent facet */}
+          {/* Central vibrant purple facet */}
           <path
             d="M 48 18 L 84 82 L 68 82 L 40 32 Z"
             fill={isLight ? '#fdb52b' : '#4a2372'}
@@ -69,20 +63,19 @@ export const Logo: React.FC<LogoProps> = ({
 
       {/* Brand Typographic Lockup */}
       <div className="flex flex-col justify-center leading-none">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           <span className={`uppercase font-black ${textColor} ${titleSizes[size]}`} style={{ fontFamily: 'var(--font)' }}>
             AAKAR
           </span>
-          <span className="brick brick--yellow w-2 h-2 rounded-xs animate-pulse inline-block" />
+          <span className="brick brick--yellow w-2 h-2 rounded-full inline-block" />
         </div>
         <span
-          className={`font-extrabold uppercase mt-0.5 ${subSizes[size]} text-[#4a2372]`}
-          style={{ letterSpacing: '0.24em' }}
+          className="font-bold text-xs uppercase text-[#4a2372] mt-0.5 tracking-widest"
         >
           DIGITAL
         </span>
         {showTagline && (
-          <span className={`text-[9px] tracking-wider mt-1 font-medium ${isLight ? 'text-white/70' : 'text-[#776f85]'}`}>
+          <span className={`text-xs tracking-wide mt-1 font-medium ${isLight ? 'text-white/70' : 'text-[#776f85]'}`}>
             Give Your Dreams a New Form.
           </span>
         )}

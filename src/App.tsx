@@ -18,7 +18,6 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { MissionVisionSection } from './components/MissionVisionSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
-import { FinalCtaSection } from './components/FinalCtaSection';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
@@ -118,9 +117,6 @@ export default function App() {
 
         {/* 18. Split Contact & Project Inquiry Bento */}
         <ContactSection />
-
-        {/* 19. Final High-Impact Night CTA Banner */}
-        <FinalCtaSection onOpenQuoteModal={() => handleOpenQuote('Start Website Project')} />
       </main>
 
       {/* 20. LeadBricks Night Footer Panel */}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Check, Zap, Sparkles, UserCheck } from 'lucide-react';
+import { ShieldCheck, Check, Zap, UserCheck } from 'lucide-react';
 
 export const AiDevelopmentSection: React.FC = () => {
   const aiAssistsWith = [
@@ -26,12 +26,12 @@ export const AiDevelopmentSection: React.FC = () => {
       <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-[#18a7e6]/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container relative z-10">
-        {/* LeadBricks Section Header for Dark Theme */}
+        {/* Section Header */}
         <div className="section-head section-head--center mb-12 sm:mb-16">
           <div className="eyebrow eyebrow--dark inline-flex items-center gap-2 mb-3">
-            <span className="brick brick--yellow w-2 h-2 rounded-xs" />
-            <span className="font-bold tracking-widest text-[#fdb52b] text-xs uppercase">
-              MODERN WORKFLOW • HUMAN EXPERTISE
+            <span className="brick brick--yellow w-2.5 h-2.5 rounded-full" />
+            <span className="font-bold tracking-wide text-[#fdb52b] text-xs">
+              Modern Workflow · Human Expertise
             </span>
           </div>
 
@@ -40,7 +40,7 @@ export const AiDevelopmentSection: React.FC = () => {
             <span className="text-[#fdb52b]">HUMAN EXPERTISE CONTROLS THE RESULT.</span>
           </h2>
 
-          <p className="lead text-white/80 max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+          <p className="lead text-white/80 max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-normal">
             We use modern AI-assisted development tools, including{' '}
             <strong className="text-white font-bold">Google AI Studio</strong> and{' '}
             <strong className="text-white font-bold">Antigravity</strong>, to work more efficiently.
@@ -49,17 +49,17 @@ export const AiDevelopmentSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Commitment Banner */}
+        {/* Commitment Banner: Natural title case (Fix Issue 10) */}
         <div className="card card--dark border border-white/10 p-6 sm:p-8 mb-10 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <span className="w-12 h-12 rounded-2xl bg-[#fdb52b] text-[#160a27] grid place-items-center flex-shrink-0 font-bold">
               <ShieldCheck className="w-7 h-7 stroke-[2.5]" />
             </span>
             <div>
-              <span className="text-xs font-mono font-bold tracking-widest text-[#fdb52b] uppercase block mb-1">
-                OUR NON-NEGOTIABLE COMMITMENT
+              <span className="text-xs font-mono font-bold tracking-wider text-[#fdb52b] block mb-1">
+                Our Non-Negotiable Commitment
               </span>
-              <p className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight">
+              <p className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                 No generic templates. No unverified code.
               </p>
             </div>
@@ -76,11 +76,11 @@ export const AiDevelopmentSection: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <Zap className="w-5 h-5 text-[#18a7e6]" />
-                <span className="text-xs font-mono font-black uppercase text-[#18a7e6] tracking-wider">
+                <span className="text-xs font-mono font-bold text-[#18a7e6] tracking-wide">
                   Where AI Assists (Speed)
                 </span>
               </div>
-              <h3 className="text-xl font-black uppercase text-white mb-6">
+              <h3 className="text-xl font-bold text-white mb-6">
                 Development Acceleration
               </h3>
               <ul className="space-y-3.5">
@@ -105,18 +105,18 @@ export const AiDevelopmentSection: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <UserCheck className="w-5 h-5 text-[#fdb52b]" />
-                <span className="text-xs font-mono font-black uppercase text-[#fdb52b] tracking-wider">
+                <span className="text-xs font-mono font-bold text-[#fdb52b] tracking-wide">
                   Where Humans Lead (Quality & Craft)
                 </span>
               </div>
-              <h3 className="text-xl font-black uppercase text-white mb-6">
+              <h3 className="text-xl font-bold text-white mb-6">
                 Architectural & Creative Control
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {teamControls.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-start gap-2.5 text-xs sm:text-sm text-white/90"
+                    className="p-3.5 rounded-lg bg-white/5 border border-white/10 flex items-start gap-2.5 text-xs sm:text-sm text-white/90"
                   >
                     <Check className="w-4 h-4 text-[#fdb52b] flex-shrink-0 mt-0.5 stroke-[2.5]" />
                     <span>{item}</span>

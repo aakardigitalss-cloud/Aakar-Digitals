@@ -1,17 +1,17 @@
 import React from 'react';
-import { TrendingUp, ArrowRight, CheckCircle2, Sparkles, Building, Briefcase } from 'lucide-react';
+import { TrendingUp, CheckCircle2 } from 'lucide-react';
 import { CASE_STUDIES_DATA } from '../data/content';
 
 export const CaseStudiesSection: React.FC = () => {
   return (
     <section id="case-studies" className="section case-studies" aria-labelledby="cases-title">
       <div className="container">
-        {/* LeadBricks Section Header */}
+        {/* Section Header */}
         <div className="section-head section-head--center mb-12 sm:mb-16">
           <div className="eyebrow inline-flex items-center gap-2 mb-3">
-            <span className="brick brick--purple w-2 h-2 rounded-xs" />
-            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
-              PROVEN RESULTS & IMPACT
+            <span className="brick brick--purple w-2.5 h-2.5 rounded-full" />
+            <span className="font-bold tracking-wide text-[#4a2372] text-xs">
+              Proven Results & Impact
             </span>
           </div>
 
@@ -20,13 +20,13 @@ export const CaseStudiesSection: React.FC = () => {
             <span className="accent">STUDIES.</span>
           </h2>
 
-          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-normal">
             Real commercial transformation: how we turn architectural challenges into measured
             business results.
           </p>
         </div>
 
-        {/* Case Studies Bento Grid */}
+        {/* Case Studies Bento Grid (Fix Issue 20: Readable text size & structured bullet points) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {CASE_STUDIES_DATA.map((study, idx) => (
             <div
@@ -43,53 +43,62 @@ export const CaseStudiesSection: React.FC = () => {
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-black uppercase text-[#17111f] mb-2 tracking-tight">
+                <h3 className="text-2xl font-bold text-[#17111f] mb-1 tracking-tight">
                   {study.client}
                 </h3>
                 <p className="text-xs font-semibold text-[#776f85] uppercase tracking-wider mb-6">
                   Domain: {study.industry}
                 </p>
 
-                {/* Challenge & Solution */}
+                {/* Structured Challenge & Solution with bullet points & readable text-sm (Fix Issue 20) */}
                 <div className="space-y-4 mb-6">
-                  <div className="p-4 rounded-xl bg-white border border-[#4a2372]/10">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#e3196f] block mb-1">
+                  {/* Challenge Box */}
+                  <div className="p-4 rounded-xl bg-white border border-[#4a2372]/10 shadow-2xs">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#e3196f] block mb-2">
                       The Challenge:
                     </span>
-                    <p className="text-xs sm:text-sm text-[#463f52] leading-relaxed">
-                      {study.challenge}
-                    </p>
+                    <ul className="space-y-1.5 text-sm text-[#463f52]">
+                      <li className="flex items-start gap-2">
+                        <span className="text-[#e3196f] font-bold">•</span>
+                        <span>{study.challenge}</span>
+                      </li>
+                    </ul>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-white border border-[#4a2372]/10">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#4a2372] block mb-1">
+                  {/* Solution Box */}
+                  <div className="p-4 rounded-xl bg-white border border-[#4a2372]/10 shadow-2xs">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#4a2372] block mb-2">
                       Our Technical Solution:
                     </span>
-                    <p className="text-xs sm:text-sm text-[#463f52] leading-relaxed">
-                      {study.solution}
-                    </p>
+                    <ul className="space-y-1.5 text-sm text-[#463f52]">
+                      <li className="flex items-start gap-2">
+                        <span className="text-[#4a2372] font-bold">•</span>
+                        <span>{study.solution}</span>
+                      </li>
+                    </ul>
                   </div>
 
+                  {/* Development Highlights if available */}
                   {study.development && (
-                    <div className="p-4 rounded-xl bg-white border border-[#4a2372]/10">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#18a7e6] block mb-1">
-                        Development Highlights:
+                    <div className="p-4 rounded-xl bg-white border border-[#4a2372]/10 shadow-2xs">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#18a7e6] block mb-2">
+                        Development Execution:
                       </span>
-                      <p className="text-xs sm:text-sm text-[#463f52] leading-relaxed">
+                      <p className="text-sm text-[#463f52] leading-relaxed">
                         {study.development}
                       </p>
                     </div>
                   )}
                 </div>
 
-                {/* Outcome */}
-                <div className="p-3.5 rounded-xl bg-[#4a2372]/5 border border-[#4a2372]/10 flex items-start gap-2.5 mb-4">
+                {/* Outcome Badge */}
+                <div className="p-4 rounded-xl bg-[#4a2372]/5 border border-[#4a2372]/15 flex items-start gap-3 mb-4">
                   <TrendingUp className="w-5 h-5 text-[#4a2372] flex-shrink-0 mt-0.5" />
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-[#4a2372] block mb-0.5">
                       Measured Outcome:
                     </span>
-                    <p className="text-xs sm:text-sm font-semibold text-[#17111f]">
+                    <p className="text-sm font-bold text-[#17111f]">
                       {study.outcome}
                     </p>
                   </div>

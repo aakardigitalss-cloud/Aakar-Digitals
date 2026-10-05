@@ -7,7 +7,6 @@ import {
   RefreshCw,
   ShieldCheck,
   ArrowRight,
-  CheckCircle2,
 } from 'lucide-react';
 import { SERVICES_DATA } from '../data/content';
 
@@ -38,12 +37,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   return (
     <section id="services" className="section services" aria-labelledby="services-title">
       <div className="container">
-        {/* LeadBricks Section Header */}
+        {/* Section Header */}
         <div className="section-head section-head--center mb-12 sm:mb-16">
           <div className="eyebrow inline-flex items-center gap-2 mb-3">
-            <span className="brick brick--purple w-2 h-2 rounded-xs" />
-            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
-              OUR CAPABILITIES
+            <span className="brick brick--purple w-2.5 h-2.5 rounded-full" />
+            <span className="font-bold tracking-wide text-[#4a2372] text-xs">
+              Our Capabilities
             </span>
           </div>
 
@@ -52,7 +51,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             <span className="accent">GROW ONLINE.</span>
           </h2>
 
-          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-normal">
             Aakar Digital offers end-to-end web development services, from first design concept to a
             fully functional, tested, and supported website.
           </p>
@@ -62,10 +61,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         <div className="bento gap-4 sm:gap-6">
           {SERVICES_DATA.map((svc, index) => {
             const Icon = getServiceIcon(svc.id);
-            const isFeatured = index === 0;
             const isDark = index === 1;
 
-            // Layout arrangement for dynamic Bento visual rhythm
             const colSpan =
               index === 0
                 ? 'col-span-12 lg:col-span-7'
@@ -87,7 +84,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   {/* Top Bar: Number + Tag */}
                   <div className="flex items-center justify-between gap-2 mb-6">
                     <span
-                      className={`text-xs font-mono font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${
+                      className={`text-xs font-mono font-bold tracking-wider px-3 py-1 rounded-full ${
                         isDark
                           ? 'bg-white/10 text-white'
                           : 'bg-[#4a2372]/10 text-[#4a2372]'
@@ -105,9 +102,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                     </span>
                   </div>
 
-                  {/* Title */}
+                  {/* Title (Title Case, no harsh all-caps) */}
                   <h3
-                    className={`text-2xl sm:text-3xl font-black uppercase tracking-tight mb-3 ${
+                    className={`text-2xl sm:text-3xl font-bold tracking-tight mb-3 ${
                       isDark ? 'text-white' : 'text-[#17111f]'
                     }`}
                   >
@@ -142,7 +139,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   )}
                 </div>
 
-                {/* Bottom Action */}
+                {/* Bottom Action (Standardized Button Hierarchy) */}
                 <div
                   className={`pt-5 border-t flex items-center justify-between ${
                     isDark ? 'border-white/10' : 'border-[#4a2372]/10'
@@ -158,14 +155,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
                   <button
                     onClick={() => onSelectService(svc.title)}
-                    className={`inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider py-2 px-4 rounded-full transition-all cursor-pointer ${
-                      isDark
-                        ? 'bg-white text-[#2A1245] hover:bg-white/90'
-                        : 'bg-[#4a2372] text-white hover:bg-[#5b2c8d]'
-                    }`}
+                    className={`btn ${isDark ? 'btn--glass-dark' : 'btn--primary'} btn--sm`}
                   >
                     <span>Request Service</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 ml-1" />
                   </button>
                 </div>
               </div>

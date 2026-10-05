@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, ArrowRight, Sparkles } from 'lucide-react';
+import { Check, ArrowRight, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import { PRICING_TIERS } from '../data/content';
 
 interface PricingSectionProps {
@@ -8,6 +8,7 @@ interface PricingSectionProps {
 
 export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) => {
   const [filter, setFilter] = useState<'all' | 'essential' | 'growth'>('all');
+  const [showComparisonTable, setShowComparisonTable] = useState(false);
 
   const filteredTiers = PRICING_TIERS.filter((tier) => {
     if (filter === 'essential') return tier.id === 'starter' || tier.id === 'business';
@@ -15,15 +16,27 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
     return true;
   });
 
+  const comparisonFeatures = [
+    { feature: 'Custom Responsive Pages', starter: 'Up to 5 Pages', business: 'Up to 12 Pages', custom: 'Unlimited Architecture' },
+    { feature: 'Mobile-First Design (375px+)', starter: true, business: true, custom: true },
+    { feature: 'Core Web Vitals & Speed Score 90+', starter: true, business: true, custom: true },
+    { feature: 'Contact Form & WhatsApp Routing', starter: true, business: true, custom: true },
+    { feature: 'CMS / Dynamic Content Management', starter: false, business: true, custom: true },
+    { feature: 'Database & User Authentication', starter: false, business: 'Basic Portal', custom: 'Advanced Multi-Role' },
+    { feature: 'Payment Gateway Integration', starter: false, business: 'Razorpay / Stripe', custom: 'Custom Checkout Flows' },
+    { feature: 'AI-Assisted Workflow & Scaffolding', starter: true, business: true, custom: true },
+    { feature: 'Included Post-Launch Care', starter: '14 Days Warranty', business: '30 Days Priority', custom: '60 Days Dedicated SLA' },
+  ];
+
   return (
     <section id="pricing" className="section pricing" aria-labelledby="pricing-title">
       <div className="container">
-        {/* LeadBricks Section Header */}
-        <div className="section-head section-head--center mb-12 sm:mb-16">
+        {/* Section Header */}
+        <div className="section-head section-head--center mb-10 sm:mb-12">
           <div className="eyebrow inline-flex items-center gap-2 mb-3">
-            <span className="brick brick--purple w-2 h-2 rounded-xs" />
-            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
-              CLEAR & PREDICTABLE INVESTMENT
+            <span className="brick brick--purple w-2.5 h-2.5 rounded-full" />
+            <span className="font-bold tracking-wide text-[#4a2372] text-xs">
+              Clear & Predictable Investment
             </span>
           </div>
 
@@ -32,12 +45,12 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
             <span className="accent">REAL VALUE.</span>
           </h2>
 
-          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-normal">
             Affordable introductory pricing with everything you need to get started. No hidden
             charges. Transparent deliverables from day one.
           </p>
 
-          {/* Interactive Filter Tabs matching LeadBricks style */}
+          {/* Filter Tabs */}
           <div className="flex items-center justify-center gap-2 mt-8">
             <div className="inline-flex items-center p-1.5 rounded-full bg-white border border-[#4a2372]/15 shadow-2xs">
               <button
@@ -74,7 +87,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
           </div>
         </div>
 
-        {/* Pricing Cards Bento Grid */}
+        {/* Pricing Cards (Fix Issue 18: Streamlined height & focused on core value proposition) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {filteredTiers.map((tier) => {
             const isFeatured = tier.isPopular || tier.id === 'business';
@@ -90,7 +103,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
               >
                 {/* Popular Pill Badge */}
                 {isFeatured && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#fdb52b] text-[#17111f] text-xs font-black uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#fdb52b] text-[#17111f] text-xs font-bold uppercase tracking-wider shadow-sm flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Most Popular</span>
                   </div>
@@ -100,7 +113,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
                   {/* Category Tag */}
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <span
-                      className={`text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
+                      className={`text-xs font-mono font-bold tracking-wider px-3 py-1 rounded-full ${
                         isFeatured
                           ? 'bg-white/10 text-[#fdb52b]'
                           : 'bg-[#4a2372]/10 text-[#4a2372]'
@@ -109,7 +122,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
                       {tier.tagline}
                     </span>
                     <span
-                      className={`text-xs font-medium ${isFeatured ? 'text-white/60' : 'text-[#776f85]'}`}
+                      className={`text-xs font-medium ${isFeatured ? 'text-white/70' : 'text-[#776f85]'}`}
                     >
                       {tier.deliveryEstimate}
                     </span>
@@ -117,7 +130,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
 
                   {/* Tier Title */}
                   <h3
-                    className={`text-2xl font-black uppercase tracking-tight mb-2 ${
+                    className={`text-2xl font-bold tracking-tight mb-2 ${
                       isFeatured ? 'text-white' : 'text-[#17111f]'
                     }`}
                   >
@@ -126,8 +139,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
 
                   {/* Target Audience Description */}
                   <p
-                    className={`text-xs mb-6 font-normal min-h-[34px] leading-relaxed ${
-                      isFeatured ? 'text-white/80' : 'text-[#776f85]'
+                    className={`text-sm mb-6 leading-relaxed ${
+                      isFeatured ? 'text-white/80' : 'text-[#463f52]'
                     }`}
                   >
                     {tier.idealFor || tier.description}
@@ -135,7 +148,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
 
                   {/* Price Banner */}
                   <div
-                    className={`p-4 rounded-2xl mb-6 ${
+                    className={`p-4 rounded-xl mb-6 ${
                       isFeatured ? 'bg-white/10' : 'bg-white/90 border border-[#4a2372]/15 shadow-2xs'
                     }`}
                   >
@@ -159,18 +172,18 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
                     </div>
                   </div>
 
-                  {/* Features Checklist */}
+                  {/* Primary 3-4 Key Deliverables (Concise & Scannable) */}
                   <div className="space-y-3 mb-8">
                     <span
                       className={`text-xs font-bold uppercase tracking-wider block ${
                         isFeatured ? 'text-white/90' : 'text-[#17111f]'
                       }`}
                     >
-                      Included In This Plan:
+                      Key Deliverables:
                     </span>
                     <ul className="space-y-2.5">
-                      {tier.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm">
+                      {tier.features.slice(0, 4).map((feature, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5 text-sm">
                           <span
                             className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
                               isFeatured
@@ -181,7 +194,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
                             <Check className="w-2.5 h-2.5 stroke-[3]" />
                           </span>
                           <span
-                            className={`leading-tight ${isFeatured ? 'text-white/90' : 'text-[#463f52]'}`}
+                            className={`leading-snug ${isFeatured ? 'text-white/90' : 'text-[#463f52]'}`}
                           >
                             {feature}
                           </span>
@@ -209,6 +222,77 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
             );
           })}
         </div>
+
+        {/* Comparison Table Toggle Button (Fix Issue 18) */}
+        <div className="mt-12 text-center">
+          <button
+            onClick={() => setShowComparisonTable(!showComparisonTable)}
+            className="btn btn--ghost inline-flex items-center gap-2 text-sm font-bold text-[#4a2372] cursor-pointer"
+            aria-expanded={showComparisonTable}
+          >
+            <span>{showComparisonTable ? 'Hide Detailed Comparison Table' : 'Compare All Features in Table'}</span>
+            {showComparisonTable ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          </button>
+        </div>
+
+        {/* Feature Comparison Table (Fix Issue 18: Clean Side-by-Side Comparison) */}
+        {showComparisonTable && (
+          <div className="mt-8 card p-6 sm:p-8 overflow-x-auto shadow-soft animate-fade-in">
+            <h3 className="text-xl font-bold text-[#17111f] mb-6">
+              Complete Features & Capabilities Comparison
+            </h3>
+            <table className="w-full text-left text-sm border-collapse min-w-[600px]">
+              <thead>
+                <tr className="border-b border-[#4a2372]/15 text-xs uppercase text-[#776f85]">
+                  <th className="py-3 px-4 font-bold">Feature / Specification</th>
+                  <th className="py-3 px-4 font-bold text-[#4a2372]">Starter</th>
+                  <th className="py-3 px-4 font-bold text-[#4a2372]">Business</th>
+                  <th className="py-3 px-4 font-bold text-[#4a2372]">Custom App</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#4a2372]/10 text-sm text-[#463f52]">
+                {comparisonFeatures.map((row, rIdx) => (
+                  <tr key={rIdx} className="hover:bg-[#4a2372]/5 transition-colors">
+                    <td className="py-3.5 px-4 font-semibold text-[#17111f]">{row.feature}</td>
+                    <td className="py-3.5 px-4">
+                      {typeof row.starter === 'boolean' ? (
+                        row.starter ? (
+                          <Check className="w-4 h-4 text-[#25d366] stroke-[3]" />
+                        ) : (
+                          <span className="text-[#776f85]">—</span>
+                        )
+                      ) : (
+                        <span className="font-medium text-[#17111f]">{row.starter}</span>
+                      )}
+                    </td>
+                    <td className="py-3.5 px-4 bg-[#4a2372]/5 rounded-md">
+                      {typeof row.business === 'boolean' ? (
+                        row.business ? (
+                          <Check className="w-4 h-4 text-[#25d366] stroke-[3]" />
+                        ) : (
+                          <span className="text-[#776f85]">—</span>
+                        )
+                      ) : (
+                        <span className="font-semibold text-[#4a2372]">{row.business}</span>
+                      )}
+                    </td>
+                    <td className="py-3.5 px-4">
+                      {typeof row.custom === 'boolean' ? (
+                        row.custom ? (
+                          <Check className="w-4 h-4 text-[#25d366] stroke-[3]" />
+                        ) : (
+                          <span className="text-[#776f85]">—</span>
+                        )
+                      ) : (
+                        <span className="font-medium text-[#17111f]">{row.custom}</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </section>
   );

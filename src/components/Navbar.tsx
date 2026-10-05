@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Logo } from './Logo';
 import { Phone, ArrowRight, Menu, X, MessageSquare, Sparkles } from 'lucide-react';
 import { BRAND_DATA } from '../data/content';
 
@@ -65,10 +64,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                 e.preventDefault();
                 handleNavClick('#home');
               }}
-              className="nav__brand focus:outline-none"
+              className="nav__brand focus:outline-none flex items-center"
               aria-label="Aakar Digital Home"
             >
-              <Logo size="md" />
+              <img
+                src="/AAKAR Digital Logo with Dynamic A Icon (1).png"
+                alt="Aakar Digital"
+                style={{ height: '60.9961px' }}
+                className="w-auto h-[60.9961px] max-h-[61px] object-contain block mix-blend-multiply transition-transform hover:scale-105"
+                loading="eager"
+              />
             </a>
 
             {/* Desktop Navigation Links */}
@@ -139,7 +144,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
           <div>
             {/* Top row */}
             <div className="flex items-center justify-between pb-6 border-b border-[#4a2372]/15">
-              <Logo size="md" />
+              <a
+                href="#home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('#home');
+                }}
+                className="focus:outline-none flex items-center"
+                aria-label="Aakar Digital Home"
+              >
+                <img
+                  src="/AAKAR Digital Logo with Dynamic A Icon (1).png"
+                  alt="Aakar Digital"
+                  className="h-10 sm:h-11 w-auto max-h-[44px] object-contain block mix-blend-multiply"
+                  loading="eager"
+                />
+              </a>
               <button
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-10 h-10 rounded-full bg-white shadow-sm border border-[#4a2372]/15 grid place-items-center text-[#2A1245]"

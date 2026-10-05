@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, MapPin, Sparkles, Shield, Heart } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MapPin } from 'lucide-react';
 import { BRAND_DATA } from '../data/content';
 import teamStudioImage from '../assets/images/aakar_team_studio_1789285405792.jpg';
 
@@ -11,12 +11,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
   return (
     <section id="about" className="section about" aria-labelledby="about-title">
       <div className="container">
-        {/* LeadBricks Section Header */}
+        {/* Section Header */}
         <div className="section-head section-head--center mb-12 sm:mb-16">
           <div className="eyebrow inline-flex items-center gap-2 mb-3">
-            <span className="brick brick--purple w-2 h-2 rounded-xs" />
-            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
-              ABOUT AAKAR DIGITAL
+            <span className="brick brick--purple w-2.5 h-2.5 rounded-full" />
+            <span className="font-bold tracking-wide text-[#4a2372] text-xs">
+              About Aakar Digital
             </span>
           </div>
 
@@ -25,13 +25,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
             <span className="accent">DIGITAL FORM.</span>
           </h2>
 
-          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-normal">
             The word <strong>“Aakar”</strong> means form, shape, or appearance. That is exactly what we
             do: we take a business idea and give it a clear, professional, working digital form.
           </p>
         </div>
 
-        {/* LeadBricks Bento Grid for About */}
+        {/* Bento Grid for About */}
         <div className="bento gap-4 sm:gap-6">
           {/* Main Story & Agency Positioning (Col-span 7) */}
           <div className="card col-span-12 lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
@@ -42,8 +42,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
                 <span className="text-xs text-[#776f85]">Kataka, Odisha</span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-black text-[#17111f] uppercase tracking-tight mb-4">
-                Built on Real Commercial Needs Over Empty Trends.
+              {/* Natural Title Case without uppercase (Fix Issue 8) */}
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#17111f] tracking-tight mb-4">
+                Built on Real Commercial Needs Over Empty Trends
               </h3>
 
               <div className="space-y-4 text-base text-[#463f52] leading-relaxed">
@@ -62,16 +63,16 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
 
             {/* 5 Philosophy Bricks Wall */}
             <div className="mt-8 pt-6 border-t border-[#4a2372]/10">
-              <span className="kicker text-xs font-bold tracking-widest text-[#4a2372] uppercase block mb-3">
-                The 5 Aakar Philosophy Bricks
+              <span className="kicker text-xs font-bold tracking-wider text-[#4a2372] block mb-3">
+                The 5 Aakar Philosophy Pillars
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                 {BRAND_DATA.philosophy.map((step, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl bg-white/70 border border-[#4a2372]/15 shadow-2xs flex items-center gap-2.5 hover:border-[#4a2372]/40 transition-colors"
+                    className="p-3 rounded-lg bg-white/70 border border-[#4a2372]/15 shadow-2xs flex items-center gap-2.5 hover:border-[#4a2372]/40 transition-colors"
                   >
-                    <span className="w-5 h-5 rounded-md bg-[#4a2372]/10 text-[#4a2372] font-black text-xs grid place-items-center flex-shrink-0">
+                    <span className="w-5 h-5 rounded-md bg-[#4a2372]/10 text-[#4a2372] font-bold text-xs grid place-items-center flex-shrink-0">
                       0{idx + 1}
                     </span>
                     <span className="text-xs font-bold text-[#17111f]">{step}</span>
@@ -83,19 +84,18 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
 
           {/* Cultural Heritage Card (Col-span 5 - Dark Night Theme) */}
           <div className="card card--dark col-span-12 lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-            {/* Ambient subtle glow */}
             <div className="absolute -top-16 -right-16 w-48 h-48 bg-[#6e3fa8]/30 rounded-full blur-2xl pointer-events-none" />
 
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="glass-chip text-xs font-bold">Cultural Roots</span>
-                <span className="brick brick--yellow w-2 h-2 rounded-xs" />
+                <span className="glass-chip text-xs font-bold text-white">Cultural Roots</span>
+                <span className="brick brick--yellow w-2.5 h-2.5 rounded-full" />
               </div>
 
-              <h3 className="display text-2xl sm:text-3xl text-white tracking-tight uppercase leading-tight mb-3">
-                JAGANNATH-INSPIRED. <br />
-                ODISHA-ROOTED. <br />
-                <span className="text-[#fdb52b]">DIGITALLY BUILT.</span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight mb-3">
+                Jagannath-Inspired. <br />
+                Odisha-Rooted. <br />
+                <span className="text-[#fdb52b]">Digitally Built.</span>
               </h3>
 
               <p className="text-sm text-white/80 leading-relaxed mt-4">
@@ -123,12 +123,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
           <div className="card col-span-12 md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
-                <span className="kicker text-xs font-bold tracking-widest text-[#4a2372] uppercase block mb-1">
+                <span className="kicker text-xs font-bold tracking-wider text-[#4a2372] block mb-1">
                   Global Reach & Kataka Base
                 </span>
-                <h4 className="text-xl font-bold text-[#17111f]">
+                <h3 className="text-xl font-bold text-[#17111f]">
                   Kataka, Odisha, India
-                </h4>
+                </h3>
                 <p className="text-xs text-[#776f85] mt-1">
                   Serving clients internationally with modern web standards.
                 </p>
@@ -146,7 +146,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#2a1245]/70 via-transparent to-transparent flex items-end p-4">
-                <span className="text-xs font-bold text-white uppercase tracking-wider">
+                <span className="text-xs font-bold text-white tracking-wide">
                   Devoted Craftsmanship • Built for Production
                 </span>
               </div>
@@ -156,31 +156,32 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
           {/* Fast Credentials & Action Card (Col-span 6) */}
           <div className="card card--tint-purple col-span-12 md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <span className="kicker text-xs font-bold tracking-widest text-[#4a2372] uppercase block mb-1">
+              <span className="kicker text-xs font-bold tracking-wider text-[#4a2372] block mb-1">
                 Our Guarantee
               </span>
-              <h4 className="text-2xl font-black text-[#17111f] uppercase tracking-tight mb-3">
-                Stand Behind What We Build.
-              </h4>
+              {/* Natural Title Case H3 (Fix Issue 9) */}
+              <h3 className="text-xl sm:text-2xl font-bold text-[#17111f] tracking-tight mb-3">
+                Stand Behind What We Build
+              </h3>
               <p className="text-sm text-[#463f52] leading-relaxed mb-6">
                 Every project comes with responsive design verification, speed optimization, and
                 continuous post-launch support. We believe a website should be an asset that grows with
                 your business, not a one-time project forgotten after release.
               </p>
 
-              {/* 3 Metric Pills */}
+              {/* 3 Metric Pills with accessible text-xs (Fix Issue 1) */}
               <div className="grid grid-cols-3 gap-3 text-center">
-                <div className="p-3 bg-white/80 rounded-xl border border-[#4a2372]/15 shadow-2xs">
-                  <span className="block text-xl font-black text-[#4a2372] font-mono">100%</span>
-                  <span className="text-[11px] font-bold text-[#776f85] uppercase">Handcrafted</span>
+                <div className="p-3 bg-white/80 rounded-lg border border-[#4a2372]/15 shadow-2xs">
+                  <span className="block text-xl font-bold text-[#4a2372] font-mono">100%</span>
+                  <span className="text-xs font-bold text-[#776f85]">Handcrafted</span>
                 </div>
-                <div className="p-3 bg-white/80 rounded-xl border border-[#4a2372]/15 shadow-2xs">
-                  <span className="block text-xl font-black text-[#4a2372] font-mono">90+</span>
-                  <span className="text-[11px] font-bold text-[#776f85] uppercase">Speed Score</span>
+                <div className="p-3 bg-white/80 rounded-lg border border-[#4a2372]/15 shadow-2xs">
+                  <span className="block text-xl font-bold text-[#4a2372] font-mono">90+</span>
+                  <span className="text-xs font-bold text-[#776f85]">Speed Score</span>
                 </div>
-                <div className="p-3 bg-white/80 rounded-xl border border-[#4a2372]/15 shadow-2xs">
-                  <span className="block text-xl font-black text-[#4a2372] font-mono">24/7</span>
-                  <span className="text-[11px] font-bold text-[#776f85] uppercase">Support</span>
+                <div className="p-3 bg-white/80 rounded-lg border border-[#4a2372]/15 shadow-2xs">
+                  <span className="block text-xl font-bold text-[#4a2372] font-mono">24/7</span>
+                  <span className="text-xs font-bold text-[#776f85]">Support</span>
                 </div>
               </div>
             </div>

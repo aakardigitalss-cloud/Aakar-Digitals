@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Code, Database, Sparkles, Heart, Zap, Globe, MessageSquare } from 'lucide-react';
+import { ArrowRight, Code, Database, Sparkles, Heart, Zap, Play } from 'lucide-react';
 import { BRAND_DATA } from '../data/content';
 
 interface HeroProps {
@@ -25,41 +25,41 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
   return (
     <section id="home" className="hero section pt-28 sm:pt-32 pb-16" aria-labelledby="hero-title">
       <div className="container">
-        {/* LeadBricks 12-Column Hero Bento Grid */}
-        <div className="hero__grid">
-          {/* Main Hero Card */}
-          <div className="hero__main card">
-            {/* Eyebrow badge with decorative brick dots */}
-            <div className="eyebrow flex items-center gap-2 mb-4">
-              <span className="brick brick--purple w-2 h-2 rounded-xs" />
-              <span className="brick brick--yellow w-2 h-2 rounded-xs" />
-              <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
-                DIGITAL SOLUTIONS FOR REAL GROWTH • KATAKA, ODISHA
-              </span>
-            </div>
+        {/* 12-Column Hero Bento Grid with clear focal prominence on the primary message */}
+        <div className="hero__grid items-stretch">
+          {/* Main Hero Card (Dominant Visual Anchor) */}
+          <div className="hero__main card p-8 sm:p-12 lg:p-14 flex flex-col justify-between">
+            <div>
+              {/* Eyebrow badge: Sentence case, no long all-caps (Fix Issue 5) */}
+              <div className="eyebrow flex items-center gap-2 mb-6">
+                <span className="brick brick--purple w-2.5 h-2.5 rounded-full" />
+                <span className="brick brick--yellow w-2.5 h-2.5 rounded-full" />
+                <span className="font-bold tracking-wide text-[#4a2372] text-xs">
+                  Digital Solutions for Real Growth · Kataka, Odisha
+                </span>
+              </div>
 
-            {/* Giant Geometric Display Headline matching LeadBricks */}
-            <h1 id="hero-title" className="hero__title display">
-              <span>GIVE YOUR</span>
-              <br />
-              <span>DREAMS A</span>
-              <br />
-              <span className="accent">
-                NEW FORM.
-                <i className="hero__brick-dot brick brick--yellow inline-block ml-2 w-3.5 h-3.5 rounded-xs" />
-              </span>
-            </h1>
+              {/* H1 Headline with explicit whitespace to prevent word-merging (Fix Issue 16) */}
+              <h1 id="hero-title" className="hero__title display">
+                <span>GIVE YOUR </span>
+                <br />
+                <span>DREAMS A </span>
+                <br />
+                <span className="accent">
+                  NEW FORM.{' '}
+                  <i className="hero__brick-dot brick brick--yellow inline-block ml-1 w-3.5 h-3.5 rounded-full" />
+                </span>
+              </h1>
 
-            {/* Hero Subtitle & Narrative */}
-            <div className="hero__foot mt-6">
-              <p className="hero__desc text-[#463f52] text-base sm:text-lg md:text-xl font-medium max-w-2xl leading-relaxed">
+              {/* Hero Subtitle */}
+              <p className="hero__desc text-[#463f52] text-base sm:text-lg font-normal max-w-2xl leading-relaxed mt-6">
                 We design modern websites, web applications, and digital solutions that help
                 businesses grow, connect, and create real impact. Based in Kataka, Odisha, serving
                 clients worldwide.
               </p>
 
-              {/* Dual Action Buttons */}
-              <div className="hero__actions flex flex-wrap items-center gap-3.5 mt-6">
+              {/* Dual Action Buttons (Standardized Hierarchy - Fix Issue 4) */}
+              <div className="hero__actions flex flex-wrap items-center gap-3.5 mt-8">
                 <button
                   id="hero-start-project-cta"
                   onClick={onOpenQuoteModal}
@@ -79,24 +79,24 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
                   <span>Explore Services</span>
                 </button>
               </div>
+            </div>
 
-              {/* Supporting Value Tags */}
-              <div className="hero__supporting flex flex-wrap items-center gap-3 mt-8 pt-6 border-t border-[#4a2372]/10 text-xs font-bold text-[#776f85] uppercase tracking-wider">
-                <span>Web Apps</span>
-                <span aria-hidden="true">·</span>
-                <span>UI/UX Architecture</span>
-                <span aria-hidden="true">·</span>
-                <span>AI-Assisted Workflow</span>
-                <span aria-hidden="true">·</span>
-                <span>Production Performance</span>
-              </div>
+            {/* Supporting Value Tags: Readable font size text-sm (Fix Issue 6) */}
+            <div className="hero__supporting flex flex-wrap items-center gap-3 mt-10 pt-6 border-t border-[#4a2372]/10 text-sm font-semibold text-[#463f52]">
+              <span>Web Apps</span>
+              <span aria-hidden="true" className="text-[#776f85]">·</span>
+              <span>UI/UX Architecture</span>
+              <span aria-hidden="true" className="text-[#776f85]">·</span>
+              <span>AI-Assisted Workflow</span>
+              <span aria-hidden="true" className="text-[#776f85]">·</span>
+              <span>Production Performance</span>
             </div>
           </div>
 
-          {/* Performance Marketing / Delivery Dark Card */}
+          {/* Performance Card: Softened contrast to prevent competing with H1 (Fix Issue 17) */}
           <div
             onClick={scrollToServices}
-            className="hero__perf card card--dark cursor-pointer group"
+            className="hero__perf card p-6 sm:p-8 flex flex-col justify-between cursor-pointer group hover:shadow-lift transition-all"
             role="button"
             tabIndex={0}
             aria-label="View Performance and Custom Development Services"
@@ -104,10 +104,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
             <div className="hcard__top flex items-center justify-between">
               <span className="glass-chip flex items-center gap-2">
                 <span className="hero__live" aria-hidden="true" />
-                <span className="text-xs font-bold tracking-wide">Production Ready</span>
+                <span className="text-xs font-bold text-[#17111f]">Production Ready</span>
               </span>
-              <span className="arrow-swap arrow-swap--dark">
-                <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
+              <span className="arrow-swap">
+                <ArrowRight className="w-4 h-4 text-[#4a2372] group-hover:translate-x-1 transition-transform" />
               </span>
             </div>
 
@@ -117,11 +117,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
                 <li className="glass-chip text-xs">TypeScript</li>
                 <li className="glass-chip text-xs">Cloud Scale</li>
               </ul>
-              <h2 className="hcard__title text-2xl font-black text-white">
+              {/* Natural Title Case, No All-Caps (Fix Issue 7) */}
+              <h2 className="text-xl sm:text-2xl font-bold text-[#17111f] leading-snug">
                 Websites built <br />to perform.
               </h2>
-              <p className="hcard__text text-xs text-white/80 mt-1">
-                Form, function and clean modern architecture working together.
+              <p className="text-sm text-[#463f52] mt-1.5">
+                Clean architecture, high speed, and real commercial impact.
               </p>
             </div>
           </div>
@@ -129,37 +130,39 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
           {/* Lead / Method Flow Card */}
           <div
             onClick={scrollToProcess}
-            className="hero__lead card cursor-pointer group"
+            className="hero__lead card p-6 sm:p-7 flex flex-col justify-between cursor-pointer group"
             role="button"
             tabIndex={0}
             aria-label="View Aakar 10-Step Process"
           >
-            <span className="kicker text-xs font-bold tracking-widest text-[#4a2372] uppercase">
-              Aakar Methodology
-            </span>
+            <div>
+              <span className="kicker text-xs font-bold tracking-wider text-[#4a2372]">
+                Aakar Methodology
+              </span>
 
-            {/* Animated Flow Steps */}
-            <div className="lead-flow my-4" aria-hidden="true">
-              <span className="lead-flow__step" style={{ ['--w' as any]: '100%' }}>
-                01. Idea
-              </span>
-              <span className="lead-flow__step" style={{ ['--w' as any]: '80%' }}>
-                02. Form
-              </span>
-              <span className="lead-flow__step" style={{ ['--w' as any]: '64%' }}>
-                03. Code
-              </span>
-              <span className="lead-flow__step lead-flow__step--end" style={{ ['--w' as any]: '48%' }}>
-                04. Launch
-              </span>
+              {/* Animated Flow Steps */}
+              <div className="lead-flow my-4" aria-hidden="true">
+                <span className="lead-flow__step" style={{ ['--w' as any]: '100%' }}>
+                  01. Idea
+                </span>
+                <span className="lead-flow__step" style={{ ['--w' as any]: '80%' }}>
+                  02. Form
+                </span>
+                <span className="lead-flow__step" style={{ ['--w' as any]: '64%' }}>
+                  03. Code
+                </span>
+                <span className="lead-flow__step lead-flow__step--end" style={{ ['--w' as any]: '48%' }}>
+                  04. Launch
+                </span>
+              </div>
             </div>
 
             <div>
-              <h2 className="hcard__title hcard__title--sm text-lg font-extrabold text-[#17111f]">
+              <h3 className="text-lg font-bold text-[#17111f]">
                 Idea to Reality
-              </h2>
-              <p className="hcard__text text-xs text-[#776f85] mt-0.5">
-                Clear milestones from Kataka, Odisha to global production.
+              </h3>
+              <p className="text-xs text-[#776f85] mt-0.5">
+                From Kataka, Odisha to global production.
               </p>
             </div>
           </div>
@@ -167,7 +170,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
           {/* Growth Card with curved SVG path */}
           <div
             onClick={scrollToPricing}
-            className="hero__growth card card--yellow cursor-pointer group relative"
+            className="hero__growth card card--yellow cursor-pointer group relative p-6 flex flex-col justify-end"
             role="button"
             tabIndex={0}
             aria-label="View Pricing & Growth Packages"
@@ -178,7 +181,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
             <span className="growth__arrow" aria-hidden="true">
               <ArrowRight className="w-5 h-5 text-white stroke-[2.6]" />
             </span>
-            <span className="growth__label text-2xl font-black uppercase text-[#2A1245]">
+            <span className="growth__label text-xl sm:text-2xl font-black text-[#2A1245]">
               GROWTH
             </span>
           </div>
@@ -186,7 +189,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
           {/* Interactive Mini-Browser Mockup Card */}
           <div
             onClick={scrollToServices}
-            className="hero__web card cursor-pointer group"
+            className="hero__web card p-6 cursor-pointer group flex flex-col justify-between"
             role="button"
             tabIndex={0}
             aria-label="View Modern Web Development"
@@ -203,10 +206,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
               </div>
             </div>
             <div>
-              <h2 className="hcard__title hcard__title--sm text-lg font-extrabold text-[#17111f]">
+              <h3 className="text-lg font-bold text-[#17111f]">
                 Modern Websites
-              </h2>
-              <p className="hcard__text text-xs text-[#776f85]">
+              </h3>
+              <p className="text-xs text-[#776f85]">
                 Fast. Responsive. Conversion-focused.
               </p>
             </div>
@@ -215,7 +218,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
           {/* Digital Experiences / Social Stack Card */}
           <div
             onClick={scrollToServices}
-            className="hero__social card card--tint-pink cursor-pointer group"
+            className="hero__social card card--tint-pink p-6 cursor-pointer group flex flex-col justify-between"
             role="button"
             tabIndex={0}
             aria-label="View Digital Experiences and UI/UX"
@@ -229,10 +232,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
             </div>
             <div className="hcard__row flex items-end justify-between mt-3">
               <div>
-                <h2 className="hcard__title hcard__title--sm text-lg font-extrabold text-[#17111f]">
+                <h3 className="text-lg font-bold text-[#17111f]">
                   Digital Experiences
-                </h2>
-                <p className="hcard__text text-xs text-[#776f85]">
+                </h3>
+                <p className="text-xs text-[#776f85]">
                   Interfaces people love to use.
                 </p>
               </div>
@@ -248,7 +251,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
               const el = document.getElementById('ai-development');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="hero__auto card card--tint-cyan cursor-pointer group"
+            className="hero__auto card card--tint-cyan p-6 cursor-pointer group flex flex-col justify-between"
             role="button"
             tabIndex={0}
             aria-label="View AI-Assisted Development Workflow"
@@ -271,11 +274,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
               </span>
             </div>
             <div className="mt-3">
-              <h2 className="hcard__title hcard__title--sm text-lg font-extrabold text-[#17111f]">
+              <h3 className="text-lg font-bold text-[#17111f]">
                 AI-Assisted Workflow
-              </h2>
-              <p className="hcard__text text-xs text-[#776f85]">
-                Rapid prototypes accelerated by AI, perfected by humans.
+              </h3>
+              <p className="text-xs text-[#776f85]">
+                Rapid prototypes with human polish.
               </p>
             </div>
           </div>

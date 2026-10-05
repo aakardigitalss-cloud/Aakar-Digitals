@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, MessageSquare, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, MessageSquare } from 'lucide-react';
 import { BRAND_DATA } from '../data/content';
 import { ContactFormData } from '../types';
 
@@ -53,12 +53,12 @@ export const ContactSection: React.FC = () => {
   return (
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="container">
-        {/* LeadBricks Section Header */}
+        {/* Section Header */}
         <div className="section-head section-head--center mb-12 sm:mb-16">
           <div className="eyebrow inline-flex items-center gap-2 mb-3">
-            <span className="brick brick--purple w-2 h-2 rounded-xs" />
-            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
-              LET'S START A CONVERSATION
+            <span className="brick brick--purple w-2.5 h-2.5 rounded-full" />
+            <span className="font-bold tracking-wide text-[#4a2372] text-xs">
+              Let's Start a Conversation
             </span>
           </div>
 
@@ -67,13 +67,13 @@ export const ContactSection: React.FC = () => {
             <span className="accent">DIGITAL FORM.</span>
           </h2>
 
-          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-normal">
             Fill out the project inquiry below or contact us directly. We review all requirements and
             respond within 24 hours with an actionable roadmap.
           </p>
         </div>
 
-        {/* LeadBricks Split Contact Grid */}
+        {/* Split Contact Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Direct Contact & WhatsApp */}
           <div className="lg:col-span-5 space-y-6">
@@ -95,10 +95,10 @@ export const ContactSection: React.FC = () => {
                   <span>Fastest Reply</span>
                 </span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black uppercase text-white tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                 Chat Directly on WhatsApp
               </h3>
-              <p className="text-xs sm:text-sm text-white/80 mt-1">
+              <p className="text-sm text-white/80 mt-1">
                 Immediate answers for project scopes, quotes, and technical questions.
               </p>
               <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono font-bold text-[#fdb52b]">
@@ -109,9 +109,9 @@ export const ContactSection: React.FC = () => {
 
             {/* Direct Contact Channels Card */}
             <div className="card p-6 sm:p-7 space-y-5">
-              <h4 className="text-lg font-black uppercase text-[#17111f] border-b border-[#4a2372]/10 pb-3">
+              <h3 className="text-lg font-bold text-[#17111f] border-b border-[#4a2372]/10 pb-3">
                 Direct Channels
-              </h4>
+              </h3>
 
               <div className="space-y-4">
                 <a
@@ -122,7 +122,7 @@ export const ContactSection: React.FC = () => {
                     <Mail className="w-5 h-5" />
                   </span>
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#776f85] block">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#776f85] block">
                       Email Inquiries
                     </span>
                     <span className="text-sm font-bold text-[#17111f] group-hover:text-[#4a2372]">
@@ -139,7 +139,7 @@ export const ContactSection: React.FC = () => {
                     <Phone className="w-5 h-5" />
                   </span>
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#776f85] block">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#776f85] block">
                       Phone Call
                     </span>
                     <span className="text-sm font-bold text-[#17111f] font-mono group-hover:text-[#4a2372]">
@@ -153,7 +153,7 @@ export const ContactSection: React.FC = () => {
                     <MapPin className="w-5 h-5" />
                   </span>
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#776f85] block">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#776f85] block">
                       Office Location
                     </span>
                     <span className="text-sm font-bold text-[#17111f]">
@@ -167,7 +167,7 @@ export const ContactSection: React.FC = () => {
                     <Clock className="w-5 h-5" />
                   </span>
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#776f85] block">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#776f85] block">
                       Business Hours
                     </span>
                     <span className="text-xs text-[#463f52]">
@@ -187,7 +187,7 @@ export const ContactSection: React.FC = () => {
                   <span className="w-16 h-16 rounded-full bg-[#25d366]/20 text-[#25d366] mx-auto grid place-items-center">
                     <CheckCircle2 className="w-10 h-10 stroke-[2.5]" />
                   </span>
-                  <h3 className="text-2xl font-black uppercase text-[#17111f]">
+                  <h3 className="text-2xl font-bold text-[#17111f]">
                     Inquiry Received!
                   </h3>
                   <p className="text-sm text-[#463f52] max-w-md mx-auto leading-relaxed">
@@ -204,7 +204,7 @@ export const ContactSection: React.FC = () => {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <span className="text-xs font-mono font-black uppercase text-[#4a2372] tracking-wider block mb-2">
+                    <span className="text-xs font-mono font-bold uppercase text-[#4a2372] tracking-wider block mb-2">
                       01. Select Project Type
                     </span>
                     <div className="flex flex-wrap gap-2">

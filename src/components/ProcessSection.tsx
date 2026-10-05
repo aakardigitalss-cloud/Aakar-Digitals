@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, ChevronRight } from 'lucide-react';
 import { PROCESS_STEPS } from '../data/content';
 
 export const ProcessSection: React.FC = () => {
@@ -8,7 +8,7 @@ export const ProcessSection: React.FC = () => {
   const phases = [
     {
       phaseNum: '01',
-      title: 'Discovery & Requirements',
+      title: 'Discovery & Scoping',
       subtitle: 'Understanding Goals & Scoping',
       summary: 'We learn about your business, audience, and define crystal-clear project requirements.',
       steps: [PROCESS_STEPS[0], PROCESS_STEPS[1]],
@@ -39,12 +39,12 @@ export const ProcessSection: React.FC = () => {
   return (
     <section id="process" className="section process" aria-labelledby="process-title">
       <div className="container">
-        {/* LeadBricks Section Header */}
-        <div className="section-head section-head--center mb-12 sm:mb-16">
+        {/* Section Header */}
+        <div className="section-head section-head--center mb-10 sm:mb-12">
           <div className="eyebrow inline-flex items-center gap-2 mb-3">
-            <span className="brick brick--purple w-2 h-2 rounded-xs" />
-            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
-              HOW WE WORK
+            <span className="brick brick--purple w-2.5 h-2.5 rounded-full" />
+            <span className="font-bold tracking-wide text-[#4a2372] text-xs">
+              How We Work
             </span>
           </div>
 
@@ -53,68 +53,71 @@ export const ProcessSection: React.FC = () => {
             <span className="accent">IMPACT.</span>
           </h2>
 
-          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-normal">
             A clear, disciplined 10-step process to turn your vision into a powerful, reliable digital
             experience without confusion or delays.
           </p>
         </div>
 
-        {/* Phase Progress Rail Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-8">
+        {/* Compact Horizontal Progress Tab Bar (Fix Issue 21 & Issue 12) */}
+        <div
+          role="tablist"
+          aria-label="Process Phases"
+          className="flex flex-wrap items-center justify-between gap-2 p-1.5 rounded-2xl bg-white border border-[#4a2372]/15 shadow-2xs mb-8"
+        >
           {phases.map((phase, idx) => {
             const isActive = selectedPhase === idx;
             return (
               <button
                 key={phase.phaseNum}
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={`phase-panel-${phase.phaseNum}`}
+                id={`phase-tab-${phase.phaseNum}`}
                 onClick={() => setSelectedPhase(idx)}
-                className={`card p-5 text-left transition-all cursor-pointer ${
+                className={`flex-1 min-w-[140px] py-2.5 px-4 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2.5 text-left ${
                   isActive
-                    ? 'card--dark ring-2 ring-[#4a2372] shadow-lift'
-                    : 'hover:bg-white/80'
+                    ? 'bg-[#4a2372] text-white shadow-xs'
+                    : 'text-[#463f52] hover:bg-[#4a2372]/5'
                 }`}
               >
-                <div className="flex items-center justify-between mb-2">
-                  <span
-                    className={`text-xs font-mono font-black ${
-                      isActive ? 'text-[#fdb52b]' : 'text-[#4a2372]'
-                    }`}
-                  >
-                    PHASE {phase.phaseNum}
-                  </span>
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      isActive ? 'bg-[#fdb52b] animate-ping' : 'bg-[#4a2372]/30'
-                    }`}
-                  />
-                </div>
-                <h4
-                  className={`text-sm sm:text-base font-bold uppercase tracking-tight ${
-                    isActive ? 'text-white' : 'text-[#17111f]'
+                <span
+                  className={`w-6 h-6 rounded-full text-xs font-mono font-bold grid place-items-center flex-shrink-0 ${
+                    isActive ? 'bg-[#fdb52b] text-[#17111f]' : 'bg-[#4a2372]/10 text-[#4a2372]'
                   }`}
                 >
+                  {phase.phaseNum}
+                </span>
+                {/* H3 heading so heading hierarchy is strictly H2 -> H3 (Fix Issue 12) */}
+                <h3 className="text-xs sm:text-sm font-bold whitespace-nowrap">
                   {phase.title}
-                </h4>
+                </h3>
               </button>
             );
           })}
         </div>
 
         {/* Active Phase Details Bento Card */}
-        <div className="card p-6 sm:p-10 mb-8 border border-[#4a2372]/15 shadow-soft">
+        <div
+          id={`phase-panel-${phases[selectedPhase].phaseNum}`}
+          role="tabpanel"
+          aria-labelledby={`phase-tab-${phases[selectedPhase].phaseNum}`}
+          className="card p-6 sm:p-10 mb-8 border border-[#4a2372]/15 shadow-soft"
+        >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-6 mb-8 border-b border-[#4a2372]/10 gap-4">
             <div>
-              <span className="kicker text-xs font-bold tracking-widest text-[#4a2372] uppercase block mb-1">
+              <span className="kicker text-xs font-bold tracking-wider text-[#4a2372] block mb-1">
                 Phase {phases[selectedPhase].phaseNum} • {phases[selectedPhase].subtitle}
               </span>
-              <h3 className="text-2xl sm:text-3xl font-black uppercase text-[#17111f]">
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#17111f]">
                 {phases[selectedPhase].title}
               </h3>
-              <p className="text-sm sm:text-base text-[#463f52] mt-2 max-w-2xl font-medium">
+              <p className="text-sm sm:text-base text-[#463f52] mt-2 max-w-2xl font-normal">
                 {phases[selectedPhase].summary}
               </p>
             </div>
             <span className="glass-chip self-start text-xs font-bold text-[#4a2372]">
-              {phases[selectedPhase].steps.length} Milestones
+              {phases[selectedPhase].steps.length} Milestones Included
             </span>
           </div>
 
@@ -123,27 +126,27 @@ export const ProcessSection: React.FC = () => {
             {phases[selectedPhase].steps.map((st) => (
               <div
                 key={st.step}
-                className="p-5 rounded-2xl bg-white border border-[#4a2372]/15 shadow-2xs flex flex-col justify-between hover:border-[#4a2372]/40 transition-colors"
+                className="p-5 rounded-xl bg-white border border-[#4a2372]/15 shadow-2xs flex flex-col justify-between hover:border-[#4a2372]/40 transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="w-7 h-7 rounded-lg bg-[#4a2372]/10 text-[#4a2372] font-mono font-black text-xs grid place-items-center">
+                    <span className="w-7 h-7 rounded-lg bg-[#4a2372]/10 text-[#4a2372] font-mono font-bold text-xs grid place-items-center">
                       {st.step}
                     </span>
-                    <span className="text-[11px] font-bold text-[#776f85] uppercase">
+                    <span className="text-xs font-bold text-[#776f85]">
                       Milestone
                     </span>
                   </div>
-                  <h4 className="text-base font-extrabold text-[#17111f] mb-2">{st.title}</h4>
-                  <p className="text-xs sm:text-sm text-[#463f52] leading-relaxed">
+                  <h4 className="text-base font-bold text-[#17111f] mb-2">{st.title}</h4>
+                  <p className="text-sm text-[#463f52] leading-relaxed">
                     {st.description}
                   </p>
                 </div>
                 <div className="mt-4 pt-3 border-t border-[#4a2372]/10 flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-[#4a2372] uppercase">
+                  <span className="text-xs font-bold text-[#4a2372]">
                     Aakar Standard
                   </span>
-                  <CheckCircle2 className="w-4 h-4 text-[#4a2372]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#25d366]" />
                 </div>
               </div>
             ))}
@@ -152,19 +155,19 @@ export const ProcessSection: React.FC = () => {
 
         {/* 10-Step Quick Reference Strip */}
         <div className="card card--tint-purple p-6">
-          <span className="kicker text-xs font-bold tracking-widest text-[#4a2372] uppercase block mb-3">
+          <span className="kicker text-xs font-bold tracking-wider text-[#4a2372] block mb-3">
             All 10 Steps at a Glance
           </span>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-bold">
             {PROCESS_STEPS.map((s, idx) => (
-              <div
+              <button
                 key={s.step}
                 onClick={() => setSelectedPhase(idx < 2 ? 0 : idx < 4 ? 1 : idx < 7 ? 2 : 3)}
                 className="p-2.5 rounded-xl bg-white/70 hover:bg-white border border-[#4a2372]/10 transition-colors cursor-pointer text-center"
               >
                 <span className="font-mono text-[#4a2372] block">{s.step}</span>
                 <span className="truncate block text-[#17111f] mt-0.5">{s.title}</span>
-              </div>
+              </button>
             ))}
           </div>
         </div>

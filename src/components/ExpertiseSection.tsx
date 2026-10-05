@@ -62,12 +62,12 @@ export const ExpertiseSection: React.FC<ExpertiseSectionProps> = ({ onSelectIndu
   return (
     <section id="industries" className="section industries" aria-labelledby="industries-title">
       <div className="container">
-        {/* LeadBricks Section Header */}
+        {/* Section Header */}
         <div className="section-head section-head--center mb-12 sm:mb-16">
           <div className="eyebrow inline-flex items-center gap-2 mb-3">
-            <span className="brick brick--purple w-2 h-2 rounded-xs" />
-            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
-              DOMAINS WE SPECIALIZE IN
+            <span className="brick brick--purple w-2.5 h-2.5 rounded-full" />
+            <span className="font-bold tracking-wide text-[#4a2372] text-xs">
+              Domains We Specialize In
             </span>
           </div>
 
@@ -76,7 +76,7 @@ export const ExpertiseSection: React.FC<ExpertiseSectionProps> = ({ onSelectIndu
             <span className="accent">SERVE.</span>
           </h2>
 
-          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-normal">
             We build domain-specific solutions tailored to the unique operational workflows and
             commercial requirements of diverse industries.
           </p>
@@ -84,7 +84,7 @@ export const ExpertiseSection: React.FC<ExpertiseSectionProps> = ({ onSelectIndu
 
         {/* 6-Card Bento Grid */}
         <div className="bento gap-4 sm:gap-6">
-          {industries.map((ind, idx) => {
+          {industries.map((ind) => {
             const Icon = ind.icon;
             return (
               <div
@@ -101,11 +101,11 @@ export const ExpertiseSection: React.FC<ExpertiseSectionProps> = ({ onSelectIndu
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-black uppercase text-[#17111f] mb-2">
+                  <h3 className="text-xl font-bold text-[#17111f] mb-2">
                     {ind.name}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#463f52] leading-relaxed mb-6">
+                  <p className="text-sm text-[#463f52] leading-relaxed mb-6">
                     {ind.description}
                   </p>
 
@@ -123,10 +123,10 @@ export const ExpertiseSection: React.FC<ExpertiseSectionProps> = ({ onSelectIndu
                   <span className="text-xs text-[#776f85] font-semibold">Custom Built</span>
                   <button
                     onClick={() => onSelectIndustry(ind.name)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#4a2372] hover:text-[#2A1245] uppercase tracking-wider cursor-pointer"
+                    className="btn btn--ghost btn--sm cursor-pointer"
                   >
                     <span>Request Build</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 ml-1" />
                   </button>
                 </div>
               </div>

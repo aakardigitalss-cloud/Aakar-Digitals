@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Eye, Sparkles } from 'lucide-react';
+import { ArrowRight, Eye } from 'lucide-react';
 import { CONCEPT_PROJECTS } from '../data/content';
 import { ProjectItem } from '../types';
 
@@ -37,12 +37,12 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
   return (
     <section id="work" className="section work" aria-labelledby="work-title">
       <div className="container">
-        {/* LeadBricks Section Header */}
+        {/* Section Header */}
         <div className="section-head section-head--center mb-12 sm:mb-16">
           <div className="eyebrow inline-flex items-center gap-2 mb-3">
-            <span className="brick brick--purple w-2 h-2 rounded-xs" />
-            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
-              SELECTED PROJECTS & PORTFOLIO
+            <span className="brick brick--purple w-2.5 h-2.5 rounded-full" />
+            <span className="font-bold tracking-wide text-[#4a2372] text-xs">
+              Selected Projects & Portfolio
             </span>
           </div>
 
@@ -51,7 +51,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
             <span className="accent">WORKING SOLUTIONS.</span>
           </h2>
 
-          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-normal">
             Explore our featured website concepts and production web applications built for
             commercial performance, responsiveness, and conversion.
           </p>
@@ -72,7 +72,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                 } p-6 sm:p-7 flex flex-col justify-between group overflow-hidden transition-all duration-300 hover:shadow-lift`}
               >
                 <div>
-                  {/* Image container with LeadBricks zoom and glass chip */}
+                  {/* Image container */}
                   <div className="relative rounded-2xl overflow-hidden mb-6 aspect-[16/10] bg-[#160a27]">
                     <img
                       src={projectImg}
@@ -90,6 +90,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                         onClick={() => onSelectProject(project)}
                         className="p-2.5 rounded-full bg-white/90 hover:bg-white text-[#17111f] shadow-md transition-all cursor-pointer"
                         title="View Details"
+                        aria-label={`View details for ${project.name}`}
                       >
                         <Eye className="w-4 h-4" />
                       </button>
@@ -98,11 +99,11 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
 
                   {/* Title & Industry */}
                   <div className="flex items-start justify-between gap-4 mb-2">
-                    <h3 className="text-xl sm:text-2xl font-black uppercase text-[#17111f] tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#17111f] tracking-tight">
                       {project.name}
                     </h3>
                     <span className="text-xs font-mono font-bold text-[#4a2372] bg-[#4a2372]/10 px-2 py-0.5 rounded-md flex-shrink-0">
-                      Architectural Standard
+                      Standard
                     </span>
                   </div>
 
@@ -110,17 +111,17 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                     {project.industry}
                   </p>
 
-                  <p className="text-xs sm:text-sm text-[#463f52] leading-relaxed mb-4">
+                  <p className="text-sm text-[#463f52] leading-relaxed mb-4">
                     {project.description}
                   </p>
 
-                  {/* Highlights pills */}
+                  {/* Highlights pills (Fix Issue 11: text-xs instead of text-[11px]) */}
                   {project.keyFeatures && (
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {project.keyFeatures.slice(0, 3).map((hl, hIdx) => (
                         <span
                           key={hIdx}
-                          className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-[#4a2372]/15 text-[#463f52]"
+                          className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white border border-[#4a2372]/15 text-[#463f52]"
                         >
                           {hl}
                         </span>
@@ -137,10 +138,10 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
 
                   <button
                     onClick={() => onSelectProject(project)}
-                    className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#4a2372] hover:text-[#2A1245] cursor-pointer"
+                    className="btn btn--ghost btn--sm cursor-pointer"
                   >
                     <span>View Specifications</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 ml-1" />
                   </button>
                 </div>
               </div>
@@ -151,10 +152,10 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
         {/* CTA Bar */}
         <div className="card card--tint-purple mt-8 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <h4 className="text-xl font-black uppercase text-[#17111f]">
+            <h3 className="text-xl font-bold text-[#17111f]">
               Want a website tailored specifically to your industry?
-            </h4>
-            <p className="text-xs sm:text-sm text-[#463f52] mt-1">
+            </h3>
+            <p className="text-sm text-[#463f52] mt-1">
               We design and engineer bespoke solutions with verified performance.
             </p>
           </div>
