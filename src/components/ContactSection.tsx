@@ -1,16 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Mail,
-  Phone,
-  MessageSquare,
-  MapPin,
-  Clock,
-  Send,
-  CheckCircle2,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-} from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, MessageSquare, ArrowRight } from 'lucide-react';
 import { BRAND_DATA } from '../data/content';
 import { ContactFormData } from '../types';
 
@@ -35,9 +24,9 @@ export const ContactSection: React.FC = () => {
     if (!formData.email.trim() || !formData.email.includes('@')) {
       errs.email = 'Please enter a valid email address';
     }
-    if (!formData.country.trim()) errs.country = 'Please enter your country/location';
+    if (!formData.country.trim()) errs.country = 'Please enter your location/city';
     if (!formData.projectDetails.trim()) {
-      errs.projectDetails = 'Please provide brief details about your project goals';
+      errs.projectDetails = 'Please share a brief note about your project';
     }
     setErrors(errs);
     return Object.keys(errs).length === 0;
@@ -50,378 +39,280 @@ export const ContactSection: React.FC = () => {
     }
   };
 
-  const resetForm = () => {
-    setSubmitted(false);
-    setFormData({
-      name: '',
-      businessName: '',
-      email: '',
-      country: '',
-      projectType: 'Website Design & Development',
-      budget: '₹50,000 – ₹1,00,000',
-      timeline: 'Within 1 Month',
-      projectDetails: '',
-    });
-    setErrors({});
-  };
+  const cleanPhone = BRAND_DATA.contact.phone.replace(/\D/g, '');
+  const cleanWhatsApp = BRAND_DATA.contact.whatsapp.replace(/\D/g, '');
+
+  const projectTypes = [
+    'Website Design & Development',
+    'Custom Web Application',
+    'AI-Assisted Development',
+    'Website Redesign',
+    'Performance Optimization',
+  ];
 
   return (
-    <section id="contact" className="py-20 md:py-28 bg-[#FAF9F6] border-t border-zinc-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-mono font-bold uppercase tracking-[0.2em] mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Start a Conversation</span>
+    <section id="contact" className="section contact" aria-labelledby="contact-title">
+      <div className="container">
+        {/* LeadBricks Section Header */}
+        <div className="section-head section-head--center mb-12 sm:mb-16">
+          <div className="eyebrow inline-flex items-center gap-2 mb-3">
+            <span className="brick brick--purple w-2 h-2 rounded-xs" />
+            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
+              LET'S START A CONVERSATION
+            </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
-            Tell Us What You're Building, and Let's{' '}
-            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1.5">
-              Give It a
-            </span>
-            <span className="text-[#FF5A1F] font-heading font-extrabold">Digital Form.</span>
+          <h2 id="contact-title" className="display section-head__title">
+            GIVE YOUR PROJECT A <br />
+            <span className="accent">DIGITAL FORM.</span>
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
-            Fill out the project inquiry below with your requirements or reach out directly via
-            email or WhatsApp. We review all inquiries within 24 hours.
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+            Fill out the project inquiry below or contact us directly. We review all requirements and
+            respond within 24 hours with an actionable roadmap.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Direct Contact Details & Operating Hours */}
+        {/* LeadBricks Split Contact Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Direct Contact & WhatsApp */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-3xl p-7 sm:p-8 border border-zinc-200/90 shadow-2xs space-y-6">
-              <h3 className="text-xl font-bold text-zinc-900 border-b border-zinc-100 pb-4">
-                Direct Contact Channels
+            {/* WhatsApp Quick Connect Card */}
+            <a
+              href={`https://wa.me/${cleanWhatsApp || '917008000000'}?text=${encodeURIComponent(
+                'Hello Aakar Digital, I would like to discuss a web project.'
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card card--dark p-6 sm:p-7 block hover:scale-[1.01] transition-transform duration-300 group"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <span className="w-12 h-12 rounded-2xl bg-[#25d366] text-white grid place-items-center shadow-lg">
+                  <MessageSquare className="w-6 h-6 fill-current" />
+                </span>
+                <span className="glass-chip text-white text-xs font-bold flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#25d366] animate-ping" />
+                  <span>Fastest Reply</span>
+                </span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black uppercase text-white tracking-tight">
+                Chat Directly on WhatsApp
               </h3>
+              <p className="text-xs sm:text-sm text-white/80 mt-1">
+                Immediate answers for project scopes, quotes, and technical questions.
+              </p>
+              <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono font-bold text-[#fdb52b]">
+                <span>{BRAND_DATA.contact.whatsapp}</span>
+                <span className="group-hover:translate-x-1 transition-transform">Send Message →</span>
+              </div>
+            </a>
+
+            {/* Direct Contact Channels Card */}
+            <div className="card p-6 sm:p-7 space-y-5">
+              <h4 className="text-lg font-black uppercase text-[#17111f] border-b border-[#4a2372]/10 pb-3">
+                Direct Channels
+              </h4>
 
               <div className="space-y-4">
-                {/* Email */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-semibold text-zinc-500 block">Email Address</span>
-                    <a
-                      href={`mailto:${BRAND_DATA.contact.email}`}
-                      className="text-sm sm:text-base font-bold text-zinc-900 hover:text-[#FF5A1F] transition-colors"
-                    >
-                      {BRAND_DATA.contact.email}
-                    </a>
-                    <span className="text-xs text-zinc-400 block mt-0.5">
-                      {BRAND_DATA.contact.emailPlaceholder}
-                    </span>
-                  </div>
-                </div>
-
-                {/* WhatsApp */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
-                    <MessageSquare className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-semibold text-zinc-500 block">WhatsApp Direct</span>
-                    <a
-                      href="https://wa.me/917008000000?text=Hello%20Aakar%20Digital,%20I%20would%20like%20to%20discuss%20a%20website%20project."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm sm:text-base font-bold text-emerald-700 hover:text-emerald-800 transition-colors"
-                    >
-                      {BRAND_DATA.contact.whatsapp}
-                    </a>
-                    <span className="text-xs text-zinc-400 block mt-0.5">
-                      {BRAND_DATA.contact.whatsappPlaceholder}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Location */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-semibold text-zinc-500 block">Headquarters</span>
-                    <p className="text-sm font-bold text-zinc-900">
-                      {BRAND_DATA.location}
-                    </p>
-                    <span className="text-xs text-zinc-500">
-                      Serving Clients Across India & Internationally
-                    </span>
-                  </div>
-                </div>
-
-                {/* Business Hours */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-zinc-100 text-zinc-700 flex items-center justify-center flex-shrink-0">
-                    <Clock className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-semibold text-zinc-500 block">Operating Hours</span>
-                    <p className="text-sm font-semibold text-zinc-900">
-                      {BRAND_DATA.contact.businessHours}
-                    </p>
-                    <span className="text-xs text-zinc-500">
-                      Replies typically within 24 business hours
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* WhatsApp Quick CTA Button */}
-              <div className="pt-2">
                 <a
-                  href="https://wa.me/917008000000?text=Hello%20Aakar%20Digital,%20I%20would%20like%20to%20discuss%20a%20website%20project."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+                  href={`mailto:${BRAND_DATA.contact.email}`}
+                  className="flex items-start gap-3.5 group hover:text-[#4a2372] transition-colors"
                 >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Start WhatsApp Conversation</span>
+                  <span className="w-10 h-10 rounded-xl bg-[#4a2372]/10 text-[#4a2372] grid place-items-center flex-shrink-0 group-hover:bg-[#4a2372] group-hover:text-white transition-colors">
+                    <Mail className="w-5 h-5" />
+                  </span>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#776f85] block">
+                      Email Inquiries
+                    </span>
+                    <span className="text-sm font-bold text-[#17111f] group-hover:text-[#4a2372]">
+                      {BRAND_DATA.contact.email}
+                    </span>
+                  </div>
                 </a>
-              </div>
-            </div>
 
-            {/* Privacy Promise */}
-            <div className="p-5 rounded-2xl bg-[#FFF0E8]/50 border border-orange-200/60 flex items-center gap-3 text-xs text-zinc-700">
-              <ShieldCheck className="w-5 h-5 text-[#FF5A1F] flex-shrink-0" />
-              <span>
-                Your project details remain confidential. We never share or sell your information.
-              </span>
+                <a
+                  href={`tel:${cleanPhone || '+917008000000'}`}
+                  className="flex items-start gap-3.5 group hover:text-[#4a2372] transition-colors"
+                >
+                  <span className="w-10 h-10 rounded-xl bg-[#4a2372]/10 text-[#4a2372] grid place-items-center flex-shrink-0 group-hover:bg-[#4a2372] group-hover:text-white transition-colors">
+                    <Phone className="w-5 h-5" />
+                  </span>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#776f85] block">
+                      Phone Call
+                    </span>
+                    <span className="text-sm font-bold text-[#17111f] font-mono group-hover:text-[#4a2372]">
+                      {BRAND_DATA.contact.phone}
+                    </span>
+                  </div>
+                </a>
+
+                <div className="flex items-start gap-3.5">
+                  <span className="w-10 h-10 rounded-xl bg-[#4a2372]/10 text-[#4a2372] grid place-items-center flex-shrink-0">
+                    <MapPin className="w-5 h-5" />
+                  </span>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#776f85] block">
+                      Office Location
+                    </span>
+                    <span className="text-sm font-bold text-[#17111f]">
+                      {BRAND_DATA.location}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <span className="w-10 h-10 rounded-xl bg-[#4a2372]/10 text-[#4a2372] grid place-items-center flex-shrink-0">
+                    <Clock className="w-5 h-5" />
+                  </span>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#776f85] block">
+                      Business Hours
+                    </span>
+                    <span className="text-xs text-[#463f52]">
+                      {BRAND_DATA.contact.businessHours}
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Full Interactive Contact Form with Validation & Thank You View */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-zinc-200/90 shadow-sm">
-            {submitted ? (
-              <div
-                id="contact-thank-you-view"
-                className="py-12 text-center flex flex-col items-center justify-center space-y-4 animate-in fade-in zoom-in-95 duration-200"
-              >
-                <div className="w-16 h-16 rounded-full bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center shadow-inner">
-                  <CheckCircle2 className="w-10 h-10" />
-                </div>
-                <span className="text-xs font-bold tracking-widest text-[#FF5A1F] uppercase font-mono">
-                  Inquiry Received
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-zinc-900">
-                  Thank You, {formData.name || 'Friend'}!
-                </h3>
-                <p className="text-sm text-zinc-600 max-w-md leading-relaxed">
-                  We have received your project details for{' '}
-                  <span className="font-semibold text-zinc-800">
-                    {formData.businessName || 'your business'}
+          {/* Right Column: Interactive Form Card */}
+          <div className="lg:col-span-7">
+            <div className="card p-6 sm:p-10 shadow-soft">
+              {submitted ? (
+                <div className="py-12 text-center space-y-4 animate-fade-in">
+                  <span className="w-16 h-16 rounded-full bg-[#25d366]/20 text-[#25d366] mx-auto grid place-items-center">
+                    <CheckCircle2 className="w-10 h-10 stroke-[2.5]" />
                   </span>
-                  . Our team will review your requirements and reply to{' '}
-                  <span className="font-semibold text-zinc-800">{formData.email}</span> within 24
-                  hours with preliminary thoughts and next steps.
-                </p>
-
-                <div className="pt-6 flex flex-wrap gap-3 justify-center">
-                  <button
-                    onClick={resetForm}
-                    className="px-6 py-2.5 rounded-full border border-zinc-300 text-xs font-semibold text-zinc-700 hover:bg-zinc-50"
-                  >
-                    Send Another Note
-                  </button>
-                  <a
-                    href="https://wa.me/917008000000?text=Hello%20Aakar%20Digital,%20I%20just%20submitted%20a%20project%20inquiry%20on%20your%20website."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 flex items-center gap-1.5"
-                  >
-                    <span>Follow-Up on WhatsApp</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="border-b border-zinc-100 pb-4 mb-2">
-                  <h3 className="text-xl font-bold text-zinc-900">Project Inquiry Form</h3>
-                  <p className="text-xs text-zinc-500">
-                    Tell us what your website needs to achieve. All fields marked with * are required.
+                  <h3 className="text-2xl font-black uppercase text-[#17111f]">
+                    Inquiry Received!
+                  </h3>
+                  <p className="text-sm text-[#463f52] max-w-md mx-auto leading-relaxed">
+                    Thank you, <strong className="text-[#17111f]">{formData.name}</strong>. Our engineering
+                    team will review your project details and contact you within 24 hours.
                   </p>
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    className="btn btn--primary btn--sm mt-4"
+                  >
+                    <span>Send Another Inquiry</span>
+                  </button>
                 </div>
-
-                {/* Name & Business Name */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <label htmlFor="contact-form-name" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
-                      Your Name *
-                    </label>
-                    <input
-                      type="text"
-                      id="contact-form-name"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Priya Sharma"
-                      className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none transition-colors ${
-                        errors.name
-                          ? 'border-red-500 bg-red-50/40'
-                          : 'border-zinc-200 focus:border-[#FF5A1F] bg-[#FAF9F6]'
-                      }`}
-                    />
-                    {errors.name && (
-                      <span className="text-xs text-red-500 mt-1 block">{errors.name}</span>
-                    )}
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-form-business" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
-                      Business Name
-                    </label>
-                    <input
-                      type="text"
-                      id="contact-form-business"
-                      value={formData.businessName}
-                      onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                      placeholder="e.g. Apex Health Clinic"
-                      className="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#FF5A1F] bg-[#FAF9F6] text-sm focus:outline-none transition-colors"
-                    />
-                  </div>
-                </div>
-
-                {/* Email & Country */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="contact-form-email" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      id="contact-form-email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="e.g. priya@example.com"
-                      className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none transition-colors ${
-                        errors.email
-                          ? 'border-red-500 bg-red-50/40'
-                          : 'border-zinc-200 focus:border-[#FF5A1F] bg-[#FAF9F6]'
-                      }`}
-                    />
-                    {errors.email && (
-                      <span className="text-xs text-red-500 mt-1 block">{errors.email}</span>
-                    )}
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-form-country" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
-                      Country / Location *
-                    </label>
-                    <input
-                      type="text"
-                      id="contact-form-country"
-                      value={formData.country}
-                      onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                      placeholder="e.g. India, USA, UK, UAE"
-                      className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none transition-colors ${
-                        errors.country
-                          ? 'border-red-500 bg-red-50/40'
-                          : 'border-zinc-200 focus:border-[#FF5A1F] bg-[#FAF9F6]'
-                      }`}
-                    />
-                    {errors.country && (
-                      <span className="text-xs text-red-500 mt-1 block">{errors.country}</span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Project Type, Budget & Timeline */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div>
-                    <label htmlFor="contact-form-project-type" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
-                      Project Type
-                    </label>
-                    <select
-                      id="contact-form-project-type"
-                      value={formData.projectType}
-                      onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                      className="w-full px-3.5 py-3 rounded-xl border border-zinc-200 bg-[#FAF9F6] text-xs font-medium focus:outline-none focus:border-[#FF5A1F]"
-                    >
-                      <option>Website Design</option>
-                      <option>Website Development</option>
-                      <option>Complete Redesign</option>
-                      <option>E-commerce / Store</option>
-                      <option>Custom Web Application</option>
-                      <option>Website Maintenance</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-form-budget" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
-                      Target Budget
-                    </label>
-                    <select
-                      id="contact-form-budget"
-                      value={formData.budget}
-                      onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                      className="w-full px-3.5 py-3 rounded-xl border border-zinc-200 bg-[#FAF9F6] text-xs font-medium focus:outline-none focus:border-[#FF5A1F]"
-                    >
-                      <option>Starter Tier (₹6,999)</option>
-                      <option>Business Tier (₹11,999)</option>
-                      <option>Premium Tier (₹19,999)</option>
-                      <option>Custom Scope (₹29,999+)</option>
-                      <option>Flexible / Need Advice</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-form-timeline" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
-                      Timeline
-                    </label>
-                    <select
-                      id="contact-form-timeline"
-                      value={formData.timeline}
-                      onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                      className="w-full px-3.5 py-3 rounded-xl border border-zinc-200 bg-[#FAF9F6] text-xs font-medium focus:outline-none focus:border-[#FF5A1F]"
-                    >
-                      <option>Immediately (1–2 weeks)</option>
-                      <option>Within 1 Month</option>
-                      <option>1 – 3 Months</option>
-                      <option>Planning Phase</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Project Details */}
-                <div>
-                  <label htmlFor="contact-form-details" className="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
-                    Project Details *
-                  </label>
-                  <textarea
-                    id="contact-form-details"
-                    rows={4}
-                    value={formData.projectDetails}
-                    onChange={(e) => setFormData({ ...formData, projectDetails: e.target.value })}
-                    placeholder="Tell us about your business, the goals for your website, reference links you like, or any specific tools you need integrated..."
-                    className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none transition-colors ${
-                      errors.projectDetails
-                        ? 'border-red-500 bg-red-50/40'
-                        : 'border-zinc-200 focus:border-[#FF5A1F] bg-[#FAF9F6]'
-                    }`}
-                  />
-                  {errors.projectDetails && (
-                    <span className="text-xs text-red-500 mt-1 block">
-                      {errors.projectDetails}
+                    <span className="text-xs font-mono font-black uppercase text-[#4a2372] tracking-wider block mb-2">
+                      01. Select Project Type
                     </span>
-                  )}
-                </div>
+                    <div className="flex flex-wrap gap-2">
+                      {projectTypes.map((type) => (
+                        <button
+                          key={type}
+                          type="button"
+                          onClick={() => setFormData({ ...formData, projectType: type })}
+                          className={`text-xs font-bold px-3.5 py-2 rounded-full transition-all cursor-pointer ${
+                            formData.projectType === type
+                              ? 'bg-[#4a2372] text-white shadow-xs'
+                              : 'bg-white text-[#463f52] border border-[#4a2372]/15 hover:border-[#4a2372]/40'
+                          }`}
+                        >
+                          {type}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  id="contact-form-submit-btn"
-                  className="w-full py-3.5 rounded-full text-sm sm:text-base font-bold text-white bg-[#FF5A1F] hover:bg-[#e04a12] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span>Submit Project Inquiry</span>
-                  <Send className="w-4 h-4" />
-                </button>
-              </form>
-            )}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-xs font-bold text-[#17111f] uppercase tracking-wider block mb-1.5">
+                        Your Full Name *
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="e.g. Ramesh Mohanty"
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-[#4a2372]/20 text-[#17111f] text-sm focus:outline-none focus:border-[#4a2372] focus:ring-2 focus:ring-[#4a2372]/20"
+                      />
+                      {errors.name && <span className="text-xs text-red-500 mt-1 block">{errors.name}</span>}
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-bold text-[#17111f] uppercase tracking-wider block mb-1.5">
+                        Business / Organization
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.businessName}
+                        onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
+                        placeholder="e.g. Acme Enterprises"
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-[#4a2372]/20 text-[#17111f] text-sm focus:outline-none focus:border-[#4a2372] focus:ring-2 focus:ring-[#4a2372]/20"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-xs font-bold text-[#17111f] uppercase tracking-wider block mb-1.5">
+                        Work Email *
+                      </label>
+                      <input
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="name@company.com"
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-[#4a2372]/20 text-[#17111f] text-sm focus:outline-none focus:border-[#4a2372] focus:ring-2 focus:ring-[#4a2372]/20"
+                      />
+                      {errors.email && <span className="text-xs text-red-500 mt-1 block">{errors.email}</span>}
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-bold text-[#17111f] uppercase tracking-wider block mb-1.5">
+                        Your Location / City *
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.country}
+                        onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+                        placeholder="e.g. Kataka, Bhubaneswar, Mumbai, London"
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-[#4a2372]/20 text-[#17111f] text-sm focus:outline-none focus:border-[#4a2372] focus:ring-2 focus:ring-[#4a2372]/20"
+                      />
+                      {errors.country && <span className="text-xs text-red-500 mt-1 block">{errors.country}</span>}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-[#17111f] uppercase tracking-wider block mb-1.5">
+                      Tell Us About Your Project & Objectives *
+                    </label>
+                    <textarea
+                      rows={4}
+                      value={formData.projectDetails}
+                      onChange={(e) => setFormData({ ...formData, projectDetails: e.target.value })}
+                      placeholder="Share your goals, current website (if any), timeline expectations, and any specific requirements..."
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-[#4a2372]/20 text-[#17111f] text-sm focus:outline-none focus:border-[#4a2372] focus:ring-2 focus:ring-[#4a2372]/20"
+                    />
+                    {errors.projectDetails && (
+                      <span className="text-xs text-red-500 mt-1 block">{errors.projectDetails}</span>
+                    )}
+                  </div>
+
+                  <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <span className="text-xs text-[#776f85]">
+                      🔒 100% confidential. No spam, ever.
+                    </span>
+
+                    <button type="submit" className="btn btn--primary w-full sm:w-auto">
+                      <span>Submit Project Inquiry</span>
+                      <Send className="w-4 h-4 ml-1" />
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </div>

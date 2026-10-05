@@ -1,97 +1,83 @@
 import React from 'react';
-import { Sparkles, ArrowRight, CheckCircle2, Rocket, Globe, Shield, RefreshCw } from 'lucide-react';
+import { Rocket, ShieldCheck, Headphones, RefreshCw, CheckCircle2, ArrowRight } from 'lucide-react';
 import { LAUNCH_SUPPORT_STAGES } from '../data/content';
 
 export const LaunchSupportSection: React.FC = () => {
   return (
-    <section id="launch-support" className="py-20 md:py-28 bg-[#FAF9F6] border-t border-zinc-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-mono font-bold uppercase tracking-[0.2em] mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>End-to-End Lifecycle</span>
+    <section id="launch" className="section launch" aria-labelledby="launch-title">
+      <div className="container">
+        {/* LeadBricks Section Header */}
+        <div className="section-head section-head--center mb-12 sm:mb-16">
+          <div className="eyebrow inline-flex items-center gap-2 mb-3">
+            <span className="brick brick--purple w-2 h-2 rounded-xs" />
+            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
+              SEAMLESS TRANSITION & SUPPORT
+            </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
-            Build → Test → Launch →{' '}
-            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#FF5A1F]">
-              Support.
-            </span>
+          <h2 id="launch-title" className="display section-head__title">
+            WEBSITE LAUNCH & <br />
+            <span className="accent">ONGOING CARE.</span>
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
-            Getting a website online involves more than uploading files. We help clients with every
-            step of going live, and stay available afterward.
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+            Launch day is just the starting line. We handle DNS propagation, SSL certificates, search
+            console registration, and stand behind the website with proactive support.
           </p>
         </div>
 
-        {/* 4-Stage Post-Development Roadmap Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {LAUNCH_SUPPORT_STAGES.map((stage, idx) => (
+        {/* Launch Stages in Bento Row */}
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
+          {LAUNCH_SUPPORT_STAGES.map((step) => (
             <div
-              key={stage.stage}
-              className="bg-white rounded-3xl p-6 sm:p-7 border border-zinc-200/90 shadow-2xs hover:border-orange-300 hover:shadow-md transition-all flex flex-col justify-between"
+              key={step.stage}
+              className="card p-5 flex flex-col justify-between hover:border-[#4a2372]/30 transition-all duration-300"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="w-9 h-9 rounded-xl bg-[#FFF0E8] text-[#FF5A1F] font-mono font-bold text-xs flex items-center justify-center">
-                    {stage.stage}
-                  </span>
-                  <span className="text-xs font-bold text-zinc-400 uppercase tracking-widest">
-                    Phase {idx + 1}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold text-zinc-900 mb-2">{stage.title}</h3>
-                <p className="text-xs text-[#6B6B6B] leading-relaxed mb-5">
-                  {stage.description}
-                </p>
-
-                {/* Tasks List */}
-                <div className="space-y-2 pt-3 border-t border-zinc-100">
-                  {stage.tasks.map((task, tIdx) => (
-                    <div key={tIdx} className="flex items-center gap-2 text-xs font-medium text-zinc-700">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5A1F] flex-shrink-0" />
-                      <span>{task}</span>
-                    </div>
-                  ))}
-                </div>
+                <span className="w-8 h-8 rounded-lg bg-[#4a2372]/10 text-[#4a2372] font-mono font-black text-xs grid place-items-center mb-3">
+                  {step.stage}
+                </span>
+                <h4 className="text-sm font-black uppercase text-[#17111f] mb-2">{step.title}</h4>
+                <p className="text-xs text-[#463f52] leading-relaxed mb-3">{step.description}</p>
+                {step.tasks && (
+                  <div className="space-y-1">
+                    {step.tasks.map((task, tIdx) => (
+                      <span key={tIdx} className="block text-[11px] font-semibold text-[#776f85]">
+                        • {task}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
-
-              <div className="mt-6 pt-3 text-xs font-mono text-zinc-400 border-t border-zinc-100">
-                Aakar Full Handover
+              <div className="mt-4 pt-3 border-t border-[#4a2372]/10 flex items-center justify-between text-[11px] font-bold text-[#4a2372]">
+                <span>Stage {step.stage}</span>
+                <CheckCircle2 className="w-3.5 h-3.5" />
               </div>
             </div>
           ))}
         </div>
 
-        {/* 10 Launch Essentials Pill List */}
-        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-zinc-200/90 shadow-2xs">
-          <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-4">
-            Included in Every Launch & Handover Checklist:
-          </span>
-          <div className="flex flex-wrap gap-2.5">
-            {[
-              'Domain connection',
-              'Hosting setup',
-              'SSL certificate',
-              'Deployment automation',
-              'Google Analytics',
-              'Google Search Console',
-              'Website handover walkthrough',
-              'Maintenance guidelines',
-              'CMS / updates instructions',
-              'Prompt bug fixes',
-            ].map((item) => (
-              <span
-                key={item}
-                className="px-3.5 py-1.5 rounded-full bg-[#FAF9F6] border border-zinc-200 text-xs font-semibold text-zinc-800 flex items-center gap-1.5"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
-                {item}
-              </span>
-            ))}
+        {/* Ongoing Support Panel */}
+        <div className="card card--dark p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <span className="text-xs font-mono font-bold text-[#fdb52b] uppercase tracking-widest block mb-1">
+              POST-LAUNCH DEPENDABILITY
+            </span>
+            <h3 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight">
+              We Never Abandon A Client After Launch.
+            </h3>
+            <p className="text-xs sm:text-sm text-white/80 mt-2 max-w-xl">
+              From monthly security updates to content changes and technical maintenance, our team is
+              always reachable via direct phone, email, and WhatsApp.
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="glass-chip text-white text-xs font-bold">
+              30 Days Included Support
+            </span>
+            <span className="glass-chip text-white text-xs font-bold">
+              Monthly Retainers Available
+            </span>
           </div>
         </div>
       </div>

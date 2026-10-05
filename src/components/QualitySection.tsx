@@ -1,94 +1,65 @@
-import React, { useState } from 'react';
-import { Sparkles, CheckCircle2, ShieldAlert, Check, ShieldCheck } from 'lucide-react';
+import React from 'react';
+import { CheckCircle2, ShieldCheck } from 'lucide-react';
 import { QUALITY_CHECKLIST } from '../data/content';
 
 export const QualitySection: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<string>('All');
-
-  const categories = ['All', 'User Experience', 'Engineering', 'Performance & Security'];
-
-  const filteredItems =
-    activeCategory === 'All'
-      ? QUALITY_CHECKLIST
-      : QUALITY_CHECKLIST.filter((i) => i.category === activeCategory);
-
   return (
-    <section id="quality" className="py-20 md:py-28 bg-[#FAF9F6] border-t border-zinc-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-mono font-bold uppercase tracking-[0.2em] mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Quality & Testing Rigor</span>
+    <section id="quality" className="section quality" aria-labelledby="quality-title">
+      <div className="container">
+        {/* LeadBricks Section Header */}
+        <div className="section-head section-head--center mb-12 sm:mb-16">
+          <div className="eyebrow inline-flex items-center gap-2 mb-3">
+            <span className="brick brick--purple w-2 h-2 rounded-xs" />
+            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
+              ZERO COMPROMISE STANDARDS
+            </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
-            A Website Isn't Finished{' '}
-            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1">
-              Until
-            </span>
-            <span className="text-[#FF5A1F] font-heading font-extrabold">It Works.</span>
+          <h2 id="quality-title" className="display section-head__title">
+            RIGOROUS QUALITY & <br />
+            <span className="accent">TESTING.</span>
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
-            A good-looking website is only half the job. Before any website goes live, we check it
-            against a full list of practical requirements across devices, browsers, and user flows.
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+            Every website delivered by Aakar Digital undergoes rigorous pre-launch verification
+            across real mobile devices, modern browsers, and accessibility audits.
           </p>
         </div>
 
-        {/* Brand Statement Callout */}
-        <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-white border border-orange-200/80 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#FF5A1F] text-white flex items-center justify-center flex-shrink-0">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <span className="text-xs font-mono font-bold tracking-widest text-[#FF5A1F] uppercase block mb-1">
-                The Aakar Standard
-              </span>
-              <p className="text-xl sm:text-2xl font-serif italic text-zinc-900 leading-snug font-normal">
-                “We don't consider a website finished just because it looks good. It needs to work.”
-              </p>
-            </div>
-          </div>
-
-          {/* Category Filter */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  activeCategory === cat
-                    ? 'bg-[#FF5A1F] text-white shadow-xs'
-                    : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* 11-Point Interactive Quality Checklist Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredItems.map((item, idx) => (
+        {/* 6 QA Standards Bento Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {QUALITY_CHECKLIST.map((item, idx) => (
             <div
               key={item.title}
-              className="bg-white rounded-2xl p-5 sm:p-6 border border-zinc-200/90 shadow-2xs hover:border-orange-300 hover:shadow-md transition-all flex items-start gap-4 group"
+              className="card p-6 sm:p-7 flex flex-col justify-between hover:border-[#4a2372]/30 transition-all duration-300"
             >
-              <div className="w-8 h-8 rounded-xl bg-[#FFF0E8] text-[#FF5A1F] group-hover:bg-[#FF5A1F] group-hover:text-white transition-colors flex items-center justify-center flex-shrink-0 mt-0.5">
-                <Check className="w-4 h-4 stroke-[3]" />
-              </div>
-
-              <div className="space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-zinc-900">{item.title}</h3>
-                  <span className="text-xs font-mono font-medium px-2 py-0.5 rounded bg-zinc-100 text-zinc-500">
-                    {item.category}
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="w-9 h-9 rounded-xl bg-[#4a2372]/10 text-[#4a2372] grid place-items-center">
+                    <ShieldCheck className="w-5 h-5" />
+                  </span>
+                  <span className="glass-chip text-xs font-mono font-bold text-[#4a2372]">
+                    CHECK 0{idx + 1}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-600 leading-relaxed">{item.detail}</p>
+
+                <h3 className="text-xl font-black uppercase text-[#17111f] mb-2 tracking-tight">
+                  {item.title}
+                </h3>
+
+                <p className="text-xs sm:text-sm text-[#463f52] leading-relaxed mb-6">
+                  {item.detail}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-[#4a2372]/10 flex items-center justify-between">
+                <span className="text-xs font-bold text-[#776f85] uppercase tracking-wider">
+                  {item.category}
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#25d366]">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Mandatory Pass</span>
+                </span>
               </div>
             </div>
           ))}

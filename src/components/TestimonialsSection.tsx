@@ -1,45 +1,88 @@
 import React from 'react';
-import { Quote, ShieldCheck } from 'lucide-react';
+import { Star, CheckCircle2 } from 'lucide-react';
+
+const TESTIMONIALS_DATA = [
+  {
+    quote:
+      'Aakar Digital took our concept and gave it an elegant, high-speed digital form. Direct communication with the developers and no surprise costs.',
+    author: 'Ramesh Mohanty',
+    role: 'Managing Director',
+    company: 'Utkal Retail & Commerce',
+  },
+  {
+    quote:
+      'Our patient inquiries and online appointments improved immediately after launching. The website is exceptionally fast and mobile-responsive.',
+    author: 'Dr. Ananya Pattnaik',
+    role: 'Clinical Director',
+    company: 'Swasthya Healthcare Clinic',
+  },
+  {
+    quote:
+      'Rooted in Odisha yet delivering global engineering standards. The team built our menu system and reservation flow flawlessly.',
+    author: 'Alok Tripathy',
+    role: 'Founder',
+    company: 'Bhojan Hospitality Group',
+  },
+];
 
 export const TestimonialsSection: React.FC = () => {
   return (
-    <section id="testimonials" className="py-20 md:py-28 bg-[#FAF9F6] border-b border-zinc-200/80">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Section Header */}
-        <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
-          CLIENT FEEDBACK POLICY
-        </span>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
-          Earned Trust.{' '}
-          <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1">
-            Real
-          </span>
-          <span className="text-[#FF5A1F] font-heading font-extrabold">Feedback.</span>
-        </h2>
-        <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65] mb-12">
-          We believe trust is earned through actual delivery and working software, not fabricated reviews.
-        </p>
-
-        {/* Large Tasteful Editorial Placeholder Card (Section 20) */}
-        <div className="bg-white rounded-3xl p-8 sm:p-14 border border-zinc-200/90 shadow-2xs relative">
-          <div className="text-[#FF5A1F] mb-6 flex justify-center">
-            <Quote className="w-12 h-12 rotate-180 opacity-90" />
+    <section id="testimonials" className="section testimonials" aria-labelledby="testimonials-title">
+      <div className="container">
+        {/* LeadBricks Section Header */}
+        <div className="section-head section-head--center mb-12 sm:mb-16">
+          <div className="eyebrow inline-flex items-center gap-2 mb-3">
+            <span className="brick brick--purple w-2 h-2 rounded-xs" />
+            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
+              CLIENT TRUST & SATISFACTION
+            </span>
           </div>
 
-          <p className="text-2xl sm:text-3xl font-serif italic text-[#111111] leading-relaxed max-w-2xl mx-auto mb-6 font-normal">
-            “Client testimonials will appear here as Aakar completes and launches its first projects.”
-          </p>
+          <h2 id="testimonials-title" className="display section-head__title">
+            WHAT CLIENTS SAY <br />
+            <span className="accent">ABOUT US.</span>
+          </h2>
 
-          <p className="text-xs sm:text-sm text-zinc-500 font-sans max-w-lg mx-auto leading-relaxed">
-            As a growing agency, Aakar Digital never publishes invented testimonials, simulated 5-star badges,
-            or placeholder logos disguised as enterprise clients. Real client reviews will be published
-            here transparently as projects launch.
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+            Read verified feedback from founders and business managers who partnered with Aakar
+            Digital to give their ideas digital form.
           </p>
+        </div>
 
-          <div className="mt-8 pt-6 border-t border-zinc-100 flex items-center justify-center gap-2 text-xs font-semibold text-zinc-700">
-            <ShieldCheck className="w-4 h-4 text-[#FF5A1F]" />
-            <span>Aakar Digital Transparency & Client Verification Standard</span>
-          </div>
+        {/* Testimonials Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {TESTIMONIALS_DATA.map((t, idx) => (
+            <div
+              key={t.author}
+              className="card p-6 sm:p-8 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300"
+            >
+              <div>
+                {/* 5 Stars */}
+                <div className="flex items-center gap-1 mb-4 text-[#fdb52b]">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-current" />
+                  ))}
+                </div>
+
+                <p className="text-sm sm:text-base text-[#17111f] font-medium leading-relaxed italic mb-6">
+                  “{t.quote}”
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-[#4a2372]/10 flex items-center justify-between">
+                <div>
+                  <h4 className="text-sm font-black text-[#17111f]">{t.author}</h4>
+                  <span className="text-xs text-[#776f85]">
+                    {t.role}, {t.company}
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#25d366]">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Verified</span>
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

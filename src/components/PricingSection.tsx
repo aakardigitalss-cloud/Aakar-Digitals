@@ -1,5 +1,5 @@
-import React from 'react';
-import { Check, ArrowRight, ShieldCheck, Sparkles, Clock, Compass, Zap } from 'lucide-react';
+import React, { useState } from 'react';
+import { Check, ArrowRight, Sparkles } from 'lucide-react';
 import { PRICING_TIERS } from '../data/content';
 
 interface PricingSectionProps {
@@ -7,213 +7,207 @@ interface PricingSectionProps {
 }
 
 export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) => {
+  const [filter, setFilter] = useState<'all' | 'essential' | 'growth'>('all');
+
+  const filteredTiers = PRICING_TIERS.filter((tier) => {
+    if (filter === 'essential') return tier.id === 'starter' || tier.id === 'business';
+    if (filter === 'growth') return tier.id === 'custom' || tier.id === 'growth';
+    return true;
+  });
+
   return (
-    <section id="pricing" className="py-20 md:py-28 bg-[#FAF9F6] border-b border-zinc-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-          <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
-            CHOOSE YOUR PLAN
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
-            Simple Pricing.{' '}
-            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1">
-              Real
+    <section id="pricing" className="section pricing" aria-labelledby="pricing-title">
+      <div className="container">
+        {/* LeadBricks Section Header */}
+        <div className="section-head section-head--center mb-12 sm:mb-16">
+          <div className="eyebrow inline-flex items-center gap-2 mb-3">
+            <span className="brick brick--purple w-2 h-2 rounded-xs" />
+            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
+              CLEAR & PREDICTABLE INVESTMENT
             </span>
-            <span className="text-[#FF5A1F] font-heading font-extrabold">Value.</span>
+          </div>
+
+          <h2 id="pricing-title" className="display section-head__title">
+            SIMPLE PRICING. <br />
+            <span className="accent">REAL VALUE.</span>
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
-            Affordable introductory pricing with everything you need to get started. No hidden charges.
+
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+            Affordable introductory pricing with everything you need to get started. No hidden
+            charges. Transparent deliverables from day one.
           </p>
+
+          {/* Interactive Filter Tabs matching LeadBricks style */}
+          <div className="flex items-center justify-center gap-2 mt-8">
+            <div className="inline-flex items-center p-1.5 rounded-full bg-white border border-[#4a2372]/15 shadow-2xs">
+              <button
+                onClick={() => setFilter('all')}
+                className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
+                  filter === 'all'
+                    ? 'bg-[#4a2372] text-white shadow-xs'
+                    : 'text-[#463f52] hover:text-[#17111f]'
+                }`}
+              >
+                All Packages
+              </button>
+              <button
+                onClick={() => setFilter('essential')}
+                className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
+                  filter === 'essential'
+                    ? 'bg-[#4a2372] text-white shadow-xs'
+                    : 'text-[#463f52] hover:text-[#17111f]'
+                }`}
+              >
+                Websites
+              </button>
+              <button
+                onClick={() => setFilter('growth')}
+                className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
+                  filter === 'growth'
+                    ? 'bg-[#4a2372] text-white shadow-xs'
+                    : 'text-[#463f52] hover:text-[#17111f]'
+                }`}
+              >
+                Custom & Apps
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* 4 Differentiated Package Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          {PRICING_TIERS.map((tier) => {
-            const isBusiness = tier.id === 'business';
+        {/* Pricing Cards Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          {filteredTiers.map((tier) => {
+            const isFeatured = tier.isPopular || tier.id === 'business';
             const isCustom = tier.id === 'custom';
-            const isPremium = tier.id === 'premium';
 
             return (
               <div
                 key={tier.id}
                 id={`pricing-card-${tier.id}`}
-                className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 relative ${
-                  isBusiness
-                    ? 'bg-[#111111] text-white shadow-2xl border-2 border-[#FF5A1F] scale-[1.02] z-10'
-                    : isCustom
-                    ? 'bg-white text-zinc-900 border-2 border-orange-200/80 shadow-md'
-                    : isPremium
-                    ? 'bg-white text-zinc-900 border border-orange-300/80 shadow-sm'
-                    : 'bg-white text-zinc-900 border border-zinc-200/90 shadow-2xs hover:border-zinc-300'
-                }`}
+                className={`card ${isFeatured ? 'card--dark shadow-lift ring-2 ring-[#fdb52b]' : ''} ${
+                  isCustom ? 'card--tint-purple' : ''
+                } p-6 sm:p-8 flex flex-col justify-between relative transition-all duration-300 hover:-translate-y-1.5`}
               >
+                {/* Popular Pill Badge */}
+                {isFeatured && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#fdb52b] text-[#17111f] text-xs font-black uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Most Popular</span>
+                  </div>
+                )}
+
                 <div>
-                  {/* Top Badges */}
-                  <div className="flex items-center justify-between gap-2 mb-3 min-h-[26px]">
+                  {/* Category Tag */}
+                  <div className="flex items-center justify-between gap-2 mb-4">
                     <span
-                      className={`text-xs font-mono font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full ${
-                        isBusiness
-                          ? 'bg-[#FF5A1F] text-white'
-                          : isCustom
-                          ? 'bg-[#FFF0E8] text-[#FF5A1F]'
-                          : isPremium
-                          ? 'bg-zinc-100 text-zinc-800'
-                          : 'bg-zinc-100 text-zinc-600'
+                      className={`text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
+                        isFeatured
+                          ? 'bg-white/10 text-[#fdb52b]'
+                          : 'bg-[#4a2372]/10 text-[#4a2372]'
                       }`}
                     >
                       {tier.tagline}
                     </span>
-
-                    {isBusiness && (
-                      <span className="text-xs font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white text-[#111111]">
-                        MOST POPULAR
-                      </span>
-                    )}
-
-                    {isCustom && (
-                      <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#FFF0E8] text-[#FF5A1F]">
-                        Built Around You
-                      </span>
-                    )}
+                    <span
+                      className={`text-xs font-medium ${isFeatured ? 'text-white/60' : 'text-[#776f85]'}`}
+                    >
+                      {tier.deliveryEstimate}
+                    </span>
                   </div>
 
                   {/* Tier Title */}
                   <h3
-                    className={`text-2xl font-black tracking-tight ${
-                      isBusiness ? 'text-white' : 'text-[#111111]'
+                    className={`text-2xl font-black uppercase tracking-tight mb-2 ${
+                      isFeatured ? 'text-white' : 'text-[#17111f]'
                     }`}
                   >
                     {tier.name}
                   </h3>
 
-                  {/* Short positioning explanation */}
+                  {/* Target Audience Description */}
                   <p
-                    className={`text-xs mt-1 leading-relaxed min-h-[34px] ${
-                      isBusiness ? 'text-zinc-300' : 'text-zinc-600'
+                    className={`text-xs mb-6 font-normal min-h-[34px] leading-relaxed ${
+                      isFeatured ? 'text-white/80' : 'text-[#776f85]'
                     }`}
                   >
-                    {tier.idealFor}
+                    {tier.idealFor || tier.description}
                   </p>
 
                   {/* Price Banner */}
                   <div
-                    className={`py-4 my-4 border-y ${
-                      isBusiness ? 'border-zinc-800' : 'border-zinc-100'
+                    className={`p-4 rounded-2xl mb-6 ${
+                      isFeatured ? 'bg-white/10' : 'bg-white/90 border border-[#4a2372]/15 shadow-2xs'
                     }`}
                   >
-                    <div className="flex items-baseline gap-1">
+                    <div className="flex items-baseline gap-2">
                       <span
-                        className={`text-3xl sm:text-4xl font-black tracking-tight ${
-                          isBusiness ? 'text-white' : 'text-[#111111]'
+                        className={`text-3xl sm:text-4xl font-black font-mono tracking-tight ${
+                          isFeatured ? 'text-white' : 'text-[#17111f]'
                         }`}
                       >
                         {tier.priceDisplay}
                       </span>
-                    </div>
-                    <div className="flex items-center gap-1.5 mt-1.5 text-xs">
-                      <Clock
-                        className={`w-3.5 h-3.5 ${
-                          isBusiness ? 'text-[#FF5A1F]' : 'text-zinc-400'
-                        }`}
-                      />
-                      <span
-                        className={`font-medium ${
-                          isBusiness ? 'text-zinc-300' : 'text-zinc-500'
-                        }`}
-                      >
-                        {tier.deliveryEstimate}
-                      </span>
+                      {tier.period && (
+                        <span
+                          className={`text-xs font-semibold ${
+                            isFeatured ? 'text-white/70' : 'text-[#776f85]'
+                          }`}
+                        >
+                          / {tier.period}
+                        </span>
+                      )}
                     </div>
                   </div>
 
-                  {/* Features Deliverable List */}
-                  <div className="space-y-2.5 mb-6">
+                  {/* Features Checklist */}
+                  <div className="space-y-3 mb-8">
                     <span
-                      className={`text-xs font-mono font-bold tracking-wider uppercase block mb-1 ${
-                        isBusiness ? 'text-[#FF5A1F]' : 'text-zinc-400'
+                      className={`text-xs font-bold uppercase tracking-wider block ${
+                        isFeatured ? 'text-white/90' : 'text-[#17111f]'
                       }`}
                     >
-                      Included Deliverables:
+                      Included In This Plan:
                     </span>
-                    {tier.features.map((feat, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs">
-                        <div
-                          className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
-                            isBusiness
-                              ? 'bg-[#FF5A1F] text-white'
-                              : isCustom
-                              ? 'bg-[#FFF0E8] text-[#FF5A1F]'
-                              : 'bg-zinc-100 text-zinc-700'
-                          }`}
-                        >
-                          <Check className="w-2.5 h-2.5 stroke-[3]" />
-                        </div>
-                        <span
-                          className={`leading-snug ${
-                            isBusiness
-                              ? 'text-zinc-200'
-                              : idx === 0 && feat.includes('PLUS')
-                              ? 'font-bold text-zinc-900'
-                              : 'text-zinc-700'
-                          }`}
-                        >
-                          {feat}
-                        </span>
-                      </div>
-                    ))}
+                    <ul className="space-y-2.5">
+                      {tier.features.map((feature, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm">
+                          <span
+                            className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
+                              isFeatured
+                                ? 'bg-[#fdb52b] text-[#17111f]'
+                                : 'bg-[#4a2372]/10 text-[#4a2372]'
+                            }`}
+                          >
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                          <span
+                            className={`leading-tight ${isFeatured ? 'text-white/90' : 'text-[#463f52]'}`}
+                          >
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
 
-                {/* Bottom CTA */}
-                <div className="pt-3 border-t border-zinc-100/10">
+                {/* Bottom CTA Button */}
+                <div className="pt-4 border-t border-current/10">
                   <button
-                    id={`pricing-select-${tier.id}`}
-                    onClick={() => onSelectTier(`${tier.name} Package`)}
-                    className={`w-full py-3.5 rounded-full text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                      isBusiness
-                        ? 'bg-[#FF5A1F] hover:bg-[#e04a12] text-white shadow-md hover:shadow-lg'
-                        : isCustom
-                        ? 'bg-[#111111] hover:bg-zinc-800 text-white'
-                        : 'bg-white hover:bg-zinc-50 text-[#111111] border border-zinc-300 hover:border-zinc-400'
+                    onClick={() => onSelectTier(tier.name)}
+                    className={`w-full py-3 px-6 rounded-full font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                      isFeatured
+                        ? 'bg-[#fdb52b] text-[#17111f] hover:bg-[#ffc652] shadow-md'
+                        : 'bg-[#4a2372] text-white hover:bg-[#5b2c8d] shadow-sm'
                     }`}
                   >
-                    <span>{isCustom ? 'Discuss Custom Scope' : `Choose ${tier.name}`}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>Choose {tier.name}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
             );
           })}
-        </div>
-
-        {/* Clear Comparison Clarification between Premium & Custom (Section 9 & 10) */}
-        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-white border border-zinc-200/90 shadow-2xs max-w-4xl mx-auto">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="space-y-1 max-w-xl">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#FF5A1F] uppercase block">
-                Scope Transparency
-              </span>
-              <h3 className="text-base sm:text-lg font-bold text-[#111111]">
-                Understanding Premium vs. Custom
-              </h3>
-              <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-                <strong>Premium (₹19,999)</strong> covers advanced predefined website features
-                (bookings, payments, CMS, high-end motion). <br />
-                <strong>Custom (₹29,999+)</strong> is a flexible-scope, bespoke digital product or
-                application (portals, dashboards, databases, APIs) engineered entirely around your
-                exact business workflows.
-              </p>
-            </div>
-
-            <button
-              onClick={() => onSelectTier('Custom Consultation')}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-bold transition-all cursor-pointer flex-shrink-0"
-            >
-              <span>Talk to Our Team</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#FF5A1F]" />
-            </button>
-          </div>
         </div>
       </div>
     </section>

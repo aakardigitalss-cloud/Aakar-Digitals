@@ -1,6 +1,7 @@
 import React from 'react';
 import { Logo } from './Logo';
-import { ArrowUp, Instagram, Linkedin, Youtube, MessageSquare } from 'lucide-react';
+import { ArrowUp, Mail, Phone, MapPin, MessageSquare } from 'lucide-react';
+import { BRAND_DATA } from '../data/content';
 
 interface FooterProps {
   onOpenPrivacyModal?: () => void;
@@ -12,158 +13,157 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacyModal, onOpenTermsM
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const cleanPhone = BRAND_DATA.contact.phone.replace(/\D/g, '');
+  const cleanWhatsApp = BRAND_DATA.contact.whatsapp.replace(/\D/g, '');
+
   return (
-    <footer className="bg-[#FAF9F6] text-[#111111] pt-16 pb-12 border-t border-zinc-200/80 relative overflow-hidden">
-      {/* Subtle Aakar watermark mark in bottom right */}
-      <div className="absolute right-0 bottom-0 w-80 h-80 opacity-[0.03] pointer-events-none -mr-16 -mb-16">
-        <svg viewBox="0 0 100 100" fill="currentColor">
-          <polygon points="16,82 48,18 36,18 8,82" />
-          <polygon points="48,18 84,82 68,82 40,32" />
-          <polygon points="28,60 64,60 58,72 22,72" />
-        </svg>
-      </div>
+    <footer className="footer bg-[#160a27] text-white pt-16 pb-12 relative overflow-hidden border-t border-white/10">
+      <div className="container relative z-10">
+        {/* Main Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          {/* Brand & Cultural Roots */}
+          <div className="md:col-span-5 space-y-4">
+            <Logo variant="white" size="md" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Top Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-zinc-200/80">
-          {/* Brand & Cultural Origin Statement (Section 23) */}
-          <div className="md:col-span-6 space-y-4">
-            <Logo variant="dark" size="md" />
-
-            <p className="text-base text-zinc-900 font-bold max-w-sm">
+            <p className="text-base font-bold text-white max-w-sm">
               Give Your Dreams a New Form.
             </p>
 
-            {/* Cultural Identity in Footer */}
-            <div className="pt-1">
-              <span className="text-xs font-mono font-bold text-[#FF5A1F] uppercase tracking-[0.2em] block">
+            <div className="pt-2">
+              <span className="text-[11px] font-mono font-bold text-[#fdb52b] uppercase tracking-[0.2em] block">
                 Brand Origin
               </span>
-              <p className="font-serif italic text-lg sm:text-xl text-zinc-900 leading-snug mt-1 font-normal">
+              <p className="font-extrabold uppercase text-lg text-white leading-tight mt-1" style={{ letterSpacing: '-0.02em' }}>
                 Jagannath-inspired. <br />
                 Odisha-rooted. <br />
                 Digitally built.
               </p>
-              <p className="text-xs text-zinc-500 mt-1.5 max-w-sm leading-relaxed font-sans">
+              <p className="text-xs text-white/70 mt-2 max-w-sm leading-relaxed">
                 Born in Odisha, creating professional digital solutions for businesses worldwide.
               </p>
             </div>
 
-            {/* Contact channels */}
-            <div className="pt-2 flex items-center gap-3">
+            {/* Quick Contact Chips */}
+            <div className="pt-3 flex flex-wrap items-center gap-2">
               <a
-                href="https://wa.me/917008000000?text=Hello%20Aakar%20Digital"
+                href={`https://wa.me/${cleanWhatsApp || '917008000000'}?text=${encodeURIComponent(
+                  'Hello Aakar Digital'
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-300 hover:border-emerald-500 hover:text-emerald-600 bg-white text-xs font-semibold text-zinc-700 transition-colors"
-                aria-label="WhatsApp Direct"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
               >
-                <MessageSquare className="w-3.5 h-3.5 text-emerald-500" />
-                <span>WhatsApp Inquiry</span>
+                <MessageSquare className="w-3.5 h-3.5 text-[#25d366]" />
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href={`mailto:${BRAND_DATA.contact.email}`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#fdb52b]" />
+                <span>{BRAND_DATA.contact.email}</span>
               </a>
             </div>
           </div>
 
-          {/* Navigation Column - Fixed Issue 15: H3 instead of H4 to maintain proper heading hierarchy */}
+          {/* Navigation Links */}
           <div className="md:col-span-3 space-y-3">
-            <h3 className="text-sm font-bold text-[#111111]">Navigation</h3>
-            <ul className="space-y-2 text-xs font-medium text-zinc-600">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-[#fdb52b]">
+              Navigation
+            </h4>
+            <ul className="space-y-2 text-xs font-medium text-white/80">
               <li>
-                <a href="#home" className="hover:text-[#FF5A1F] transition-colors">
+                <a href="#home" className="hover:text-white transition-colors">
                   Home
                 </a>
               </li>
               <li>
-                <a href="#about" className="hover:text-[#FF5A1F] transition-colors">
-                  About
+                <a href="#about" className="hover:text-white transition-colors">
+                  About Aakar Digital
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
+                <a href="#services" className="hover:text-white transition-colors">
                   Services
                 </a>
               </li>
               <li>
-                <a href="#work" className="hover:text-[#FF5A1F] transition-colors">
+                <a href="#work" className="hover:text-white transition-colors">
                   Work & Portfolio
                 </a>
               </li>
               <li>
-                <a href="#pricing" className="hover:text-[#FF5A1F] transition-colors">
+                <a href="#pricing" className="hover:text-white transition-colors">
                   Pricing & Packages
                 </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-[#FF5A1F] transition-colors">
+                <a href="#process" className="hover:text-white transition-colors">
+                  10-Step Process
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="hover:text-white transition-colors">
                   Contact
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Services Column (Section 8 5-service structure) - Fixed Issue 15: H3 instead of H4 */}
-          <div className="md:col-span-3 space-y-3">
-            <h3 className="text-sm font-bold text-[#111111]">Our Services</h3>
-            <ul className="space-y-2 text-xs font-medium text-zinc-600">
-              <li>
-                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
-                  01. Website Design
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
-                  02. Website Development
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
-                  03. Business Functionality
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
-                  04. Website Optimization
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-[#FF5A1F] transition-colors">
-                  05. Website Maintenance
-                </a>
-              </li>
+          {/* Capabilities */}
+          <div className="md:col-span-4 space-y-3">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-[#fdb52b]">
+              Capabilities & Headquarters
+            </h4>
+            <ul className="space-y-1.5 text-xs text-white/80">
+              <li>• Website Design (UI/UX)</li>
+              <li>• Custom Web Application Development</li>
+              <li>• AI-Assisted Accelerated Prototyping</li>
+              <li>• Core Web Vitals & Speed Optimization</li>
+              <li>• Website Redesign & Modernization</li>
+              <li>• Production DevOps & Ongoing Care</li>
             </ul>
+
+            <div className="pt-4 border-t border-white/10 text-xs text-white/70 space-y-1">
+              <p className="font-semibold text-white">Aakar Digital Studio</p>
+              <p>{BRAND_DATA.location}</p>
+              <p className="font-mono text-white/60">{BRAND_DATA.contact.businessHours}</p>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <div>
-            <span>© {new Date().getFullYear()} Aakar Digital. All rights reserved.</span>
-            <span className="mx-2">•</span>
+            <span>© 2026 Aakar Digital. All rights reserved.</span>
+            <span className="mx-2">·</span>
             <span>Kataka, Odisha, India</span>
           </div>
 
           <div className="flex items-center gap-6">
-            <button
-              onClick={onOpenPrivacyModal}
-              className="hover:text-zinc-900 transition-colors cursor-pointer"
-            >
-              Privacy Policy
-            </button>
-            <span className="text-zinc-300">|</span>
-            <button
-              onClick={onOpenTermsModal}
-              className="hover:text-zinc-900 transition-colors cursor-pointer"
-            >
-              Terms of Service
-            </button>
-
+            {onOpenPrivacyModal && (
+              <button
+                onClick={onOpenPrivacyModal}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Privacy Policy
+              </button>
+            )}
+            {onOpenTermsModal && (
+              <button
+                onClick={onOpenTermsModal}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Terms of Service
+              </button>
+            )}
             <button
               onClick={scrollToTop}
-              className="w-11 h-11 rounded-full border border-zinc-200 hover:border-zinc-400 bg-white flex items-center justify-center text-zinc-700 ml-2 cursor-pointer transition-colors"
-              title="Back to Top"
-              aria-label="Scroll back to top"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+              aria-label="Back to top"
             >
-              <ArrowUp className="w-4 h-4" />
+              <span>Back to Top</span>
+              <ArrowUp className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>

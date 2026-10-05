@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Check, UserCheck, Zap, Sparkles } from 'lucide-react';
+import { ShieldCheck, Check, Zap, Sparkles, UserCheck } from 'lucide-react';
 
 export const AiDevelopmentSection: React.FC = () => {
   const aiAssistsWith = [
@@ -20,132 +20,114 @@ export const AiDevelopmentSection: React.FC = () => {
   ];
 
   return (
-    <section
-      id="ai-development"
-      className="py-20 md:py-28 bg-[#111111] text-white relative overflow-hidden border-y border-zinc-800"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12">
-          <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
-            MODERN WORKFLOW • HUMAN EXPERTISE
-          </span>
+    <section id="ai-development" className="section bg-[#160a27] text-white relative overflow-hidden">
+      {/* Ambient Glows */}
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#6e3fa8]/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-[#18a7e6]/15 rounded-full blur-3xl pointer-events-none" />
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white tracking-[-0.03em] leading-[1.12] mb-4">
-            AI Accelerates Our Workflow. <br />
-            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-white mr-2">
-              Human Expertise
+      <div className="container relative z-10">
+        {/* LeadBricks Section Header for Dark Theme */}
+        <div className="section-head section-head--center mb-12 sm:mb-16">
+          <div className="eyebrow eyebrow--dark inline-flex items-center gap-2 mb-3">
+            <span className="brick brick--yellow w-2 h-2 rounded-xs" />
+            <span className="font-bold tracking-widest text-[#fdb52b] text-xs uppercase">
+              MODERN WORKFLOW • HUMAN EXPERTISE
             </span>
-            <span className="text-[#FF5A1F] font-heading font-extrabold">Controls the Final Result.</span>
+          </div>
+
+          <h2 className="display text-white section-head__title">
+            AI ACCELERATES OUR WORKFLOW. <br />
+            <span className="text-[#fdb52b]">HUMAN EXPERTISE CONTROLS THE RESULT.</span>
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-300 font-sans font-normal leading-[1.68]">
+          <p className="lead text-white/80 max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
             We use modern AI-assisted development tools, including{' '}
-            <strong className="text-white font-semibold">Google AI Studio</strong> and{' '}
-            <strong className="text-white font-semibold">Antigravity</strong>, to work more efficiently. Even so,
-            the people responsible for your website's success are our team, not the software.
+            <strong className="text-white font-bold">Google AI Studio</strong> and{' '}
+            <strong className="text-white font-bold">Antigravity</strong>, to work more efficiently.
+            Even so, the people responsible for your website's success are our team, not the
+            software.
           </p>
         </div>
 
-        {/* Most Important Key Message Banner (Editorial & Bold) */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 sm:p-8 mb-12 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-start sm:items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#FF5A1F] text-white flex items-center justify-center flex-shrink-0">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
+        {/* Commitment Banner */}
+        <div className="card card--dark border border-white/10 p-6 sm:p-8 mb-10 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <span className="w-12 h-12 rounded-2xl bg-[#fdb52b] text-[#160a27] grid place-items-center flex-shrink-0 font-bold">
+              <ShieldCheck className="w-7 h-7 stroke-[2.5]" />
+            </span>
             <div>
-              <span className="text-xs font-mono font-bold tracking-widest text-[#FF5A1F] uppercase block mb-1">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#fdb52b] uppercase block mb-1">
                 OUR NON-NEGOTIABLE COMMITMENT
               </span>
-              <p className="text-2xl sm:text-3xl font-serif italic text-white tracking-normal font-normal">
-                “AI is part of how we work. It is not what we sell.”
+              <p className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight">
+                No generic templates. No unverified code.
               </p>
             </div>
           </div>
-
-          <div className="text-xs text-zinc-400 max-w-sm md:text-right leading-relaxed">
-            Every website that reaches you has been strategically planned, coded, reviewed, tested,
-            and approved by our developers.
-          </div>
+          <span className="text-xs text-white/70 max-w-md">
+            Every component is audited, tested, and tailored to your exact business requirements.
+          </span>
         </div>
 
-        {/* Two-Column Comparison Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left: How AI Accelerates Workflow */}
-          <div className="lg:col-span-6 bg-zinc-900/90 rounded-2xl p-7 sm:p-8 border border-zinc-800 flex flex-col justify-between">
+        {/* Two Column Bento Comparison Grid */}
+        <div className="bento gap-6">
+          {/* Column 1: AI Assists */}
+          <div className="card card--dark col-span-12 md:col-span-5 p-6 sm:p-8 border border-white/10 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-zinc-800 text-[#FF5A1F] flex items-center justify-center border border-zinc-700">
-                  <Zap className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-white">How Modern AI Tools Assist Us</h3>
-                  <span className="text-xs text-zinc-400 font-mono">
-                    Google AI Studio & Antigravity
-                  </span>
-                </div>
+              <div className="flex items-center gap-2 mb-4">
+                <Zap className="w-5 h-5 text-[#18a7e6]" />
+                <span className="text-xs font-mono font-black uppercase text-[#18a7e6] tracking-wider">
+                  Where AI Assists (Speed)
+                </span>
               </div>
-
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-6">
-                Modern developer tools empower our developers to eliminate manual boilerplate,
-                explore layout alternatives faster, and validate edge cases rapidly.
-              </p>
-
-              <div className="space-y-3">
-                {aiAssistsWith.map((point, idx) => (
-                  <div key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-zinc-300">
-                    <div className="w-4 h-4 rounded-full bg-[#FF5A1F]/20 text-[#FF5A1F] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </div>
-                    <span>{point}</span>
-                  </div>
+              <h3 className="text-xl font-black uppercase text-white mb-6">
+                Development Acceleration
+              </h3>
+              <ul className="space-y-3.5">
+                {aiAssistsWith.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-sm text-white/80">
+                    <span className="w-5 h-5 rounded-full bg-[#18a7e6]/20 text-[#18a7e6] grid place-items-center flex-shrink-0 mt-0.5">
+                      <Check className="w-3 h-3 stroke-[3]" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-zinc-800 text-xs font-mono text-zinc-400">
-              Tooling: Google AI Studio • Antigravity Ecosystem
+            <div className="mt-8 pt-4 border-t border-white/10 text-xs text-white/60">
+              Cuts turnaround times without compromising architectural integrity.
             </div>
           </div>
 
-          {/* Right: Where Human Expertise Controls the Outcome */}
-          <div className="lg:col-span-6 bg-zinc-900/90 rounded-2xl p-7 sm:p-8 border border-zinc-800 flex flex-col justify-between">
+          {/* Column 2: Humans Control */}
+          <div className="card card--dark col-span-12 md:col-span-7 p-6 sm:p-8 border border-white/10 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-[#FF5A1F] text-white flex items-center justify-center">
-                  <UserCheck className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-white">
-                    Where Our Team Remains 100% Responsible
-                  </h3>
-                  <span className="text-xs text-[#FF5A1F] font-mono">
-                    Aakar Digital Human Leadership
-                  </span>
-                </div>
+              <div className="flex items-center gap-2 mb-4">
+                <UserCheck className="w-5 h-5 text-[#fdb52b]" />
+                <span className="text-xs font-mono font-black uppercase text-[#fdb52b] tracking-wider">
+                  Where Humans Lead (Quality & Craft)
+                </span>
               </div>
-
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-6">
-                Our designers and engineers maintain complete authority over craftsmanship,
-                empathy, business alignment, and technical reliability.
-              </p>
-
-              {/* Fixed Issues 9 & 10: Removed truncate so points display fully without clipping */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {teamControls.map((point, idx) => (
+              <h3 className="text-xl font-black uppercase text-white mb-6">
+                Architectural & Creative Control
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {teamControls.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2 p-2.5 rounded-lg bg-zinc-800/80 text-xs font-medium text-zinc-200 border border-zinc-700/60"
+                    className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-start gap-2.5 text-xs sm:text-sm text-white/90"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] flex-shrink-0 mt-1.5" />
-                    <span className="leading-snug break-words">{point}</span>
+                    <Check className="w-4 h-4 text-[#fdb52b] flex-shrink-0 mt-0.5 stroke-[2.5]" />
+                    <span>{item}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-zinc-800 text-xs font-mono text-zinc-400">
-              Outcome: Zero generic templates — only tested, bespoke production code.
+            <div className="mt-8 pt-4 border-t border-white/10 text-xs text-white/60 flex items-center justify-between">
+              <span>Human verification is non-negotiable on every project.</span>
+              <span className="text-[#fdb52b] font-bold">Aakar Quality Standard</span>
             </div>
           </div>
         </div>

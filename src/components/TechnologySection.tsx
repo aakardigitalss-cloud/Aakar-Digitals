@@ -1,114 +1,82 @@
 import React from 'react';
-import {
-  PenTool,
-  Laptop,
-  Server,
-  Database,
-  Cloud,
-  Share2,
-  Sparkles,
-  Check,
-} from 'lucide-react';
+import { Layers, Database, Cpu, Cloud, Shield } from 'lucide-react';
 import { TECH_CATEGORIES } from '../data/content';
 
 export const TechnologySection: React.FC = () => {
-  const getIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'PenTool':
-        return PenTool;
-      case 'Laptop':
-        return Laptop;
-      case 'Server':
-        return Server;
-      case 'Database':
+  const getCategoryIcon = (category: string) => {
+    switch (category.toLowerCase()) {
+      case 'design':
+        return Layers;
+      case 'frontend':
+        return Layers;
+      case 'backend & api':
+      case 'backend':
         return Database;
-      case 'Cloud':
+      case 'ai & modern tooling':
+        return Cpu;
+      case 'devops & infrastructure':
+      case 'cloud & infrastructure':
         return Cloud;
-      case 'Share2':
-        return Share2;
-      case 'Sparkles':
-        return Sparkles;
       default:
-        return Laptop;
+        return Shield;
     }
   };
 
   return (
-    <section id="technology" className="py-20 md:py-28 bg-[#FAF9F6] border-t border-zinc-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-mono font-bold uppercase tracking-[0.2em] mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Architecture & Frameworks</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
-            Technology Chosen for{' '}
-            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1">
-              Real
+    <section id="technology" className="section technology" aria-labelledby="tech-title">
+      <div className="container">
+        {/* LeadBricks Section Header */}
+        <div className="section-head section-head--center mb-12 sm:mb-16">
+          <div className="eyebrow inline-flex items-center gap-2 mb-3">
+            <span className="brick brick--purple w-2 h-2 rounded-xs" />
+            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
+              MODERN TECHNICAL STACK
             </span>
-            <span className="text-[#FF5A1F] font-heading font-extrabold">Needs.</span>
+          </div>
+
+          <h2 id="tech-title" className="display section-head__title">
+            ENGINEERED WITH <br />
+            <span className="accent">PRECISION.</span>
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
-            We choose technology based on what each project actually needs, not a fixed stack. Below
-            is the range of tools, platforms, and AI-accelerated frameworks we work with.
+
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+            We avoid outdated bloat and fragile page-builders. We build exclusively on industry-standard,
+            high-performance open technologies.
           </p>
         </div>
 
-        {/* Categories Grid */}
+        {/* Category Bento Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {TECH_CATEGORIES.map((cat) => {
-            const Icon = getIcon(cat.icon);
-            const isAi = cat.category.includes('AI-Assisted');
-
+          {TECH_CATEGORIES.map((cat, idx) => {
+            const Icon = getCategoryIcon(cat.category);
             return (
               <div
                 key={cat.category}
-                className={`rounded-3xl p-7 border transition-all flex flex-col justify-between ${
-                  isAi
-                    ? 'bg-zinc-900 text-white border-zinc-800 shadow-md md:col-span-2 lg:col-span-1'
-                    : 'bg-white text-zinc-900 border-zinc-200/90 shadow-2xs hover:shadow-md'
-                }`}
+                className="card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300"
               >
                 <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center ${
-                        isAi
-                          ? 'bg-[#FF5A1F] text-white'
-                          : 'bg-[#FFF0E8] text-[#FF5A1F]'
-                      }`}
-                    >
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="w-10 h-10 rounded-xl bg-[#4a2372]/10 text-[#4a2372] grid place-items-center">
                       <Icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3
-                        className={`text-lg font-bold leading-snug ${
-                          isAi ? 'text-white' : 'text-zinc-900'
-                        }`}
-                      >
-                        {cat.category}
-                      </h3>
-                      <span
-                        className={`text-xs block ${
-                          isAi ? 'text-zinc-400' : 'text-zinc-500'
-                        }`}
-                      >
-                        {cat.description}
-                      </span>
-                    </div>
+                    </span>
+                    <span className="text-xs font-mono font-bold text-[#776f85]">
+                      0{idx + 1}
+                    </span>
                   </div>
 
-                  {/* List of tools */}
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {cat.tools.map((tool) => (
+                  <h3 className="text-lg font-black uppercase text-[#17111f] mb-2 tracking-tight">
+                    {cat.category}
+                  </h3>
+
+                  <p className="text-xs text-[#776f85] mb-6 leading-relaxed">
+                    {cat.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {cat.tools.map((tool, iIdx) => (
                       <span
-                        key={tool}
-                        className={`text-xs font-semibold px-3 py-1.5 rounded-lg border ${
-                          isAi
-                            ? 'bg-zinc-800 border-zinc-700 text-zinc-200'
-                            : 'bg-[#FAF9F6] border-zinc-200 text-zinc-700'
-                        }`}
+                        key={iIdx}
+                        className="text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-[#4a2372]/15 text-[#17111f] shadow-2xs"
                       >
                         {tool}
                       </span>
@@ -116,12 +84,9 @@ export const TechnologySection: React.FC = () => {
                   </div>
                 </div>
 
-                <div
-                  className={`mt-6 pt-4 border-t text-xs font-mono ${
-                    isAi ? 'border-zinc-800 text-orange-400' : 'border-zinc-100 text-zinc-400'
-                  }`}
-                >
-                  {isAi ? 'Speed & Prototyping' : 'Production Grade'}
+                <div className="pt-4 border-t border-[#4a2372]/10 flex items-center justify-between text-[11px] font-bold text-[#4a2372] uppercase">
+                  <span>Industry Grade</span>
+                  <span>100% Tested</span>
                 </div>
               </div>
             );

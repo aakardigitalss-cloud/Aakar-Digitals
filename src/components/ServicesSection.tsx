@@ -1,15 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   PenTool,
   Code2,
   Workflow,
   Gauge,
+  RefreshCw,
   ShieldCheck,
   ArrowRight,
   CheckCircle2,
-  Sparkles,
-  ChevronRight,
-  Layers,
 } from 'lucide-react';
 import { SERVICES_DATA } from '../data/content';
 
@@ -18,20 +16,19 @@ interface ServicesSectionProps {
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectService }) => {
-  const [activeServiceId, setActiveServiceId] = useState<string>('design');
-
-  const getServiceIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Layout':
-      case 'PenTool':
+  const getServiceIcon = (id: string) => {
+    switch (id) {
+      case 'design':
         return PenTool;
-      case 'Code2':
+      case 'custom-dev':
         return Code2;
-      case 'Workflow':
+      case 'ai-development':
         return Workflow;
-      case 'Gauge':
+      case 'performance':
         return Gauge;
-      case 'ShieldCheck':
+      case 'redesign':
+        return RefreshCw;
+      case 'maintenance':
         return ShieldCheck;
       default:
         return PenTool;
@@ -39,187 +36,141 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   };
 
   return (
-    <section id="services" className="py-20 md:py-28 bg-[#FAF9F6] border-b border-zinc-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header with Eyebrow and Explore Link */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 gap-4">
-          <div>
-            <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
-              OUR SERVICES
+    <section id="services" className="section services" aria-labelledby="services-title">
+      <div className="container">
+        {/* LeadBricks Section Header */}
+        <div className="section-head section-head--center mb-12 sm:mb-16">
+          <div className="eyebrow inline-flex items-center gap-2 mb-3">
+            <span className="brick brick--purple w-2 h-2 rounded-xs" />
+            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
+              OUR CAPABILITIES
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12]">
-              Everything You Need <br className="hidden sm:inline" />
-              <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-2">
-                to Grow
-              </span>
-              <span className="text-[#FF5A1F] font-heading font-extrabold">Online.</span>
-            </h2>
           </div>
 
-          <button
-            onClick={() => onSelectService('All Services')}
-            className="inline-flex items-center gap-2 text-sm font-bold font-heading text-[#FF5A1F] hover:text-[#e04a12] transition-colors cursor-pointer self-start sm:self-end"
-          >
-            <span>Explore All Services</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <h2 id="services-title" className="display section-head__title">
+            EVERYTHING YOU NEED TO <br />
+            <span className="accent">GROW ONLINE.</span>
+          </h2>
+
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+            Aakar Digital offers end-to-end web development services, from first design concept to a
+            fully functional, tested, and supported website.
+          </p>
         </div>
 
-        {/* Editorial Split Layout: Left Pitch & Right Interactive Expanding List */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* LEFT: Editorial Philosophy & Context */}
-          <div className="lg:col-span-5 space-y-6">
-            <p className="text-base sm:text-lg text-zinc-600 font-normal leading-[1.7]">
-              Aakar Digital offers end-to-end web development services, from first design concept to
-              a fully functional, tested, and supported website.
-            </p>
+        {/* 12-Column Services Bento Grid */}
+        <div className="bento gap-4 sm:gap-6">
+          {SERVICES_DATA.map((svc, index) => {
+            const Icon = getServiceIcon(svc.id);
+            const isFeatured = index === 0;
+            const isDark = index === 1;
 
-            <div className="p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs space-y-4">
-              <span className="text-xs font-bold text-zinc-900 uppercase tracking-wider block">
-                How We Deliver Value:
-              </span>
-              <ul className="space-y-3 text-xs sm:text-sm text-zinc-700">
-                <li className="flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-full bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                  </div>
-                  <span>
-                    <strong>Business Alignment:</strong> Built around your real commercial goals,
-                    not abstract design trends.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-full bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                  </div>
-                  <span>
-                    <strong>Production Rigor:</strong> Handled with modern frameworks, clean code,
-                    and cross-device verification.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-full bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                  </div>
-                  <span>
-                    <strong>Long-Term Support:</strong> We stay by your side after launch for
-                    updates, bug fixes, and maintenance.
-                  </span>
-                </li>
-              </ul>
-            </div>
+            // Layout arrangement for dynamic Bento visual rhythm
+            const colSpan =
+              index === 0
+                ? 'col-span-12 lg:col-span-7'
+                : index === 1
+                ? 'col-span-12 lg:col-span-5'
+                : index === 5
+                ? 'col-span-12'
+                : 'col-span-12 md:col-span-6 lg:col-span-4';
 
-            <div className="pt-2">
-              <button
-                onClick={() => onSelectService('Custom Consultation')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-sm font-bold shadow-sm transition-all cursor-pointer"
+            return (
+              <div
+                key={svc.id}
+                id={`service-card-${svc.id}`}
+                className={`card ${isDark ? 'card--dark' : ''} ${
+                  index === 2 ? 'card--tint-cyan' : index === 3 ? 'card--tint-yellow' : index === 4 ? 'card--tint-pink' : ''
+                } ${colSpan} p-6 sm:p-8 flex flex-col justify-between group transition-all duration-300`}
               >
-                <span>Discuss Your Requirements</span>
-                <ArrowRight className="w-4 h-4 text-[#FF5A1F]" />
-              </button>
-            </div>
-          </div>
-
-          {/* RIGHT: Interactive Editorial Service List (Expands on Click/Hover) */}
-          <div className="lg:col-span-7 space-y-3">
-            {SERVICES_DATA.map((service, index) => {
-              const Icon = getServiceIcon(service.icon);
-              const isExpanded = activeServiceId === service.id;
-
-              return (
-                <div
-                  key={service.id}
-                  id={`service-item-${service.id}`}
-                  onClick={() => setActiveServiceId(service.id)}
-                  className={`rounded-2xl transition-all duration-200 cursor-pointer border overflow-hidden ${
-                    isExpanded
-                      ? 'bg-white border-[#FF5A1F] shadow-md'
-                      : 'bg-white/80 hover:bg-white border-zinc-200/90 hover:border-zinc-300'
-                  }`}
-                >
-                  {/* Service Row Header */}
-                  <div className="p-5 sm:p-6 flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                      <div
-                        className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors flex-shrink-0 ${
-                          isExpanded
-                            ? 'bg-[#FF5A1F] text-white'
-                            : 'bg-[#FFF0E8] text-[#FF5A1F]'
-                        }`}
-                      >
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-mono font-bold text-zinc-400">
-                            {service.number}
-                          </span>
-                          <h3 className="text-lg sm:text-xl font-bold text-[#111111]">
-                            {service.title}
-                          </h3>
-                        </div>
-                        <p className="text-xs text-[#6B6B6B] mt-0.5 line-clamp-1">
-                          {service.description}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-transform duration-200 ${
-                        isExpanded
-                          ? 'bg-[#FFF0E8] text-[#FF5A1F] rotate-90'
-                          : 'bg-zinc-100 text-zinc-400'
+                <div>
+                  {/* Top Bar: Number + Tag */}
+                  <div className="flex items-center justify-between gap-2 mb-6">
+                    <span
+                      className={`text-xs font-mono font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${
+                        isDark
+                          ? 'bg-white/10 text-white'
+                          : 'bg-[#4a2372]/10 text-[#4a2372]'
                       }`}
                     >
-                      <ChevronRight className="w-4 h-4" />
-                    </div>
+                      {svc.number} • {svc.tag}
+                    </span>
+
+                    <span
+                      className={`w-10 h-10 rounded-xl grid place-items-center ${
+                        isDark ? 'bg-white/10 text-white' : 'bg-white shadow-2xs text-[#4a2372]'
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </span>
                   </div>
 
-                  {/* Expanded Sub-Services & Inquire Action */}
-                  {isExpanded && (
-                    <div className="px-5 sm:px-6 pb-6 pt-1 border-t border-zinc-100 bg-[#FAF9F6]/50 animate-in fade-in duration-150">
-                      <p className="text-sm text-zinc-700 leading-relaxed mb-4">
-                        {service.description}
-                      </p>
+                  {/* Title */}
+                  <h3
+                    className={`text-2xl sm:text-3xl font-black uppercase tracking-tight mb-3 ${
+                      isDark ? 'text-white' : 'text-[#17111f]'
+                    }`}
+                  >
+                    {svc.title}
+                  </h3>
 
-                      <div className="space-y-2 mb-5">
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-500 block">
-                          Included Capabilities:
-                        </span>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {service.subServices.map((sub) => (
-                            <div
-                              key={sub}
-                              className="flex items-center gap-2 text-xs font-medium text-zinc-800 bg-white px-3 py-2 rounded-lg border border-zinc-200/70"
-                            >
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] flex-shrink-0" />
-                              <span>{sub}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
+                  {/* Description */}
+                  <p
+                    className={`text-sm sm:text-base leading-relaxed mb-6 font-normal ${
+                      isDark ? 'text-white/80' : 'text-[#463f52]'
+                    }`}
+                  >
+                    {svc.description}
+                  </p>
 
-                      <div className="flex items-center justify-between pt-2">
-                        <span className="text-xs text-zinc-500">
-                          Tailored specifically to your business model
-                        </span>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onSelectService(service.title);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white bg-[#FF5A1F] hover:bg-[#e04a12] transition-colors cursor-pointer"
+                  {/* Subservices Tag Pills */}
+                  {svc.subServices && svc.subServices.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-2 mb-6">
+                      {svc.subServices.map((sub, sIdx) => (
+                        <span
+                          key={sIdx}
+                          className={`text-xs font-semibold px-3 py-1 rounded-full ${
+                            isDark
+                              ? 'bg-white/10 text-white/90 border border-white/10'
+                              : 'bg-white border border-[#4a2372]/15 text-[#463f52]'
+                          }`}
                         >
-                          <span>Inquire About {service.title}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
+                          {sub}
+                        </span>
+                      ))}
                     </div>
                   )}
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Bottom Action */}
+                <div
+                  className={`pt-5 border-t flex items-center justify-between ${
+                    isDark ? 'border-white/10' : 'border-[#4a2372]/10'
+                  }`}
+                >
+                  <span
+                    className={`text-xs font-bold uppercase tracking-wider ${
+                      isDark ? 'text-white/60' : 'text-[#776f85]'
+                    }`}
+                  >
+                    Production Standard
+                  </span>
+
+                  <button
+                    onClick={() => onSelectService(svc.title)}
+                    className={`inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider py-2 px-4 rounded-full transition-all cursor-pointer ${
+                      isDark
+                        ? 'bg-white text-[#2A1245] hover:bg-white/90'
+                        : 'bg-[#4a2372] text-white hover:bg-[#5b2c8d]'
+                    }`}
+                  >
+                    <span>Request Service</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

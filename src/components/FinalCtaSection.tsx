@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowRight, Clock, ShieldCheck, CheckCircle2, Eye } from 'lucide-react';
+import { ArrowRight, Eye, Sparkles, MessageSquare, CheckCircle2 } from 'lucide-react';
+import { BRAND_DATA } from '../data/content';
 
 interface FinalCtaSectionProps {
   onOpenQuoteModal: () => void;
@@ -8,68 +9,77 @@ interface FinalCtaSectionProps {
 export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ onOpenQuoteModal }) => {
   const scrollToWork = () => {
     const el = document.getElementById('work');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const cleanWhatsApp = BRAND_DATA.contact.whatsapp.replace(/\D/g, '');
+
   return (
-    <section className="py-20 md:py-28 bg-[#111111] text-white relative overflow-hidden">
-      {/* Warm ambient studio lighting in background */}
-      <div className="absolute top-1/2 right-1/4 w-[450px] h-[450px] bg-[#FF5A1F]/15 rounded-full blur-3xl pointer-events-none" />
+    <section className="section py-20 md:py-28 relative overflow-hidden">
+      <div className="container">
+        {/* LeadBricks Deep Night CTA Card */}
+        <div className="card card--night p-8 sm:p-14 md:p-16 relative overflow-hidden text-center shadow-2xl border border-white/10">
+          {/* Ambient Purple/Gold Shine */}
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#6e3fa8]/30 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-[#fdb52b]/15 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-3">
-          START YOUR DIGITAL JOURNEY
-        </span>
+          <div className="relative z-10 max-w-3xl mx-auto">
+            {/* Eyebrow */}
+            <div className="eyebrow eyebrow--dark inline-flex items-center gap-2 mb-4">
+              <span className="brick brick--yellow w-2 h-2 rounded-xs" />
+              <span className="font-bold tracking-widest text-[#fdb52b] text-xs uppercase">
+                START YOUR DIGITAL JOURNEY
+              </span>
+            </div>
 
-        {/* Section 22 Headline */}
-        <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold font-heading text-white tracking-[-0.035em] leading-[1.08] mb-4">
-          Have an{' '}
-          <span className="font-serif italic font-normal text-4xl sm:text-6xl md:text-7xl tracking-tight text-white">
-            idea?
-          </span>{' '}
-          <br />
-          Let's give it <span className="text-[#FF5A1F] font-heading font-extrabold">form.</span>
-        </h2>
+            {/* Giant Display Headline */}
+            <h2 className="display text-3xl sm:text-5xl md:text-6xl text-white tracking-tight uppercase leading-[1.05] mb-6">
+              HAVE AN IDEA? <br />
+              LET'S GIVE IT <span className="text-[#fdb52b]">FORM.</span>
+            </h2>
 
-        {/* Section 22 Supporting Copy */}
-        <p className="text-base sm:text-lg md:text-xl text-zinc-300 font-sans font-normal leading-[1.65] max-w-xl mx-auto mb-10">
-          Tell us what you're building. We'll help turn the idea into a clear, functional digital experience.
-        </p>
+            {/* Subtitle */}
+            <p className="text-base sm:text-lg md:text-xl text-white/80 font-medium max-w-xl mx-auto mb-10 leading-relaxed">
+              Tell us what you're building. We'll help turn the idea into a clear, functional digital
+              experience that drives real results.
+            </p>
 
-        {/* CTAs (Section 22: Start a Project & Explore Our Work) */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
-            onClick={onOpenQuoteModal}
-            className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#FF5A1F] hover:bg-[#e04a12] text-white text-sm sm:text-base font-bold shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer group"
-          >
-            <span>Start a Project</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </button>
+            {/* Dual CTAs */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button
+                onClick={onOpenQuoteModal}
+                className="btn btn--primary py-4 px-8 text-base shadow-xl group w-full sm:w-auto"
+              >
+                <span>Start a Project</span>
+                <span className="arrow-swap" aria-hidden="true">
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </button>
 
-          <button
-            onClick={scrollToWork}
-            className="w-full sm:w-auto px-7 py-4 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <Eye className="w-4 h-4 text-orange-400" />
-            <span>Explore Our Work</span>
-          </button>
-        </div>
+              <button
+                onClick={scrollToWork}
+                className="btn btn--glass-dark py-4 px-7 text-base text-white border border-white/20 hover:border-white/40 w-full sm:w-auto"
+              >
+                <Eye className="w-4 h-4 mr-1 text-[#fdb52b]" />
+                <span>Explore Our Work</span>
+              </button>
+            </div>
 
-        {/* Three Trust Footers */}
-        <div className="mt-12 pt-8 border-t border-zinc-800 flex flex-wrap items-center justify-center gap-y-3 gap-x-8 text-xs font-semibold text-zinc-400">
-          <div className="flex items-center gap-2">
-            <Clock className="w-3.5 h-3.5 text-[#FF5A1F]" />
-            <span>Quick 24h Response</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5A1F]" />
-            <span>Free Scope Consultation</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#FF5A1F]" />
-            <span>Clear Transparent Pricing</span>
+            {/* Trust Footer Indicators */}
+            <div className="mt-12 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-y-2 gap-x-8 text-xs font-bold text-white/70 uppercase tracking-wider">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#fdb52b]" />
+                <span>Kataka, Odisha Studio</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#fdb52b]" />
+                <span>Serving Clients Internationally</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#fdb52b]" />
+                <span>Production-Grade Quality</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

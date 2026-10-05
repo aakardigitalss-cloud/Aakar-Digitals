@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ChevronDown, Plus, Minus, ArrowRight } from 'lucide-react';
+import { Plus, Minus, ArrowRight, HelpCircle } from 'lucide-react';
+import { FAQ_DATA } from '../data/content';
 
 interface FaqSectionProps {
   onOpenQuoteModal: () => void;
@@ -8,104 +9,76 @@ interface FaqSectionProps {
 export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const faqs = [
-    {
-      question: 'How much does a website cost?',
-      answer:
-        'Our website packages start from ₹9,999 for foundational business websites. The final cost depends on the number of pages, custom design depth, e-commerce features, and API integrations you require. We provide a transparent, itemized quote with zero hidden charges.',
-    },
-    {
-      question: 'How long does it take to build a website?',
-      answer:
-        'A standard 5–10 page business website typically takes 2 to 3 weeks from initial kickoff to final deployment. More complex websites, e-commerce stores, or custom web applications take 4 to 6 weeks. Every project adheres strictly to our 10-step milestone schedule.',
-    },
-    {
-      question: 'Will my website be mobile-friendly?',
-      answer:
-        'Yes, 100%. We design mobile-first. Your website is rigorously tested on real iOS, Android, tablet, laptop, and desktop screens to ensure flawless responsiveness, sharp typography, and ultra-fast touch interactions.',
-    },
-    {
-      question: 'Do you provide domain and hosting setup?',
-      answer:
-        'Yes. We help you choose, configure, and connect your custom domain name, SSL security certificates, business email accounts, and reliable high-speed cloud hosting (Vercel, AWS, or your preferred provider).',
-    },
-    {
-      question: 'Can you redesign my existing website?',
-      answer:
-        'Absolutely. We frequently redesign outdated, slow, or poorly converting websites. We preserve your existing search rankings (SEO URLs) while giving your brand a modern, high-converting digital form.',
-    },
-    {
-      question: 'Do you offer support after launch?',
-      answer:
-        'Yes. Every project includes complimentary post-launch support (1 to 6 months depending on package). We also offer monthly retainer plans for continuous feature updates, security audits, backups, and content updates.',
-    },
-  ];
-
-  const toggleAccordion = (idx: number) => {
+  const toggle = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
   };
 
   return (
-    <section id="faq" className="py-20 md:py-28 bg-[#FAF9F6] border-b border-zinc-200/80">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header (matches reference design) */}
-        <div className="text-center mb-12">
-          <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5A1F] block mb-2">
-            FREQUENTLY ASKED QUESTIONS
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-3">
-            Got{' '}
-            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1">
-              Questions?
-            </span>{' '}
-            <span className="text-[#FF5A1F] font-heading font-extrabold">We've Got Answers.</span>
+    <section id="faq" className="section faq" aria-labelledby="faq-title">
+      <div className="container">
+        {/* LeadBricks Section Header */}
+        <div className="section-head section-head--center mb-12 sm:mb-16">
+          <div className="eyebrow inline-flex items-center gap-2 mb-3">
+            <span className="brick brick--purple w-2 h-2 rounded-xs" />
+            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
+              TRANSPARENT ANSWERS
+            </span>
+          </div>
+
+          <h2 id="faq-title" className="display section-head__title">
+            FREQUENTLY ASKED <br />
+            <span className="accent">QUESTIONS.</span>
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
-            Everything you need to know about our pricing, timelines, and post-launch support.
+
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+            Have questions before getting started? Here are clear, upfront answers about our process,
+            pricing, and technical standards.
           </p>
         </div>
 
-        {/* FAQ Accordion List (matches reference design) */}
-        <div className="space-y-3">
-          {faqs.map((item, idx) => {
+        {/* FAQ Accordion List */}
+        <div className="max-w-4xl mx-auto space-y-4">
+          {FAQ_DATA.map((faq, idx) => {
             const isOpen = openIndex === idx;
-
             return (
               <div
-                key={idx}
+                key={faq.question}
                 id={`faq-item-${idx}`}
-                className={`rounded-2xl border transition-all duration-200 overflow-hidden bg-white ${
-                  isOpen
-                    ? 'border-[#FF5A1F] shadow-sm'
-                    : 'border-zinc-200/90 hover:border-zinc-300'
+                className={`card p-6 sm:p-7 transition-all duration-300 ${
+                  isOpen ? 'shadow-lift border-[#4a2372]/30 ring-1 ring-[#4a2372]/20' : 'hover:border-[#4a2372]/25'
                 }`}
               >
                 <button
-                  onClick={() => toggleAccordion(idx)}
-                  className="w-full p-5 sm:p-6 flex items-center justify-between text-left gap-4 cursor-pointer"
+                  onClick={() => toggle(idx)}
+                  className="w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none"
                   aria-expanded={isOpen}
                 >
+                  <div className="flex items-center gap-3.5">
+                    <span className="w-8 h-8 rounded-lg bg-[#4a2372]/10 text-[#4a2372] font-mono font-black text-xs grid place-items-center flex-shrink-0">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="text-base sm:text-lg font-black uppercase text-[#17111f] tracking-tight">
+                      {faq.question}
+                    </h3>
+                  </div>
+
                   <span
-                    className={`text-base sm:text-lg font-bold transition-colors ${
-                      isOpen ? 'text-[#FF5A1F]' : 'text-[#111111]'
-                    }`}
-                  >
-                    {item.question}
-                  </span>
-                  <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
-                      isOpen
-                        ? 'bg-[#FFF0E8] text-[#FF5A1F]'
-                        : 'bg-zinc-100 text-zinc-500'
+                    className={`w-8 h-8 rounded-full grid place-items-center flex-shrink-0 transition-transform duration-300 ${
+                      isOpen ? 'bg-[#4a2372] text-white rotate-180' : 'bg-white shadow-2xs text-[#4a2372]'
                     }`}
                   >
                     {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                  </div>
+                  </span>
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-1 text-sm sm:text-base text-zinc-600 leading-relaxed border-t border-zinc-100 animate-in fade-in duration-150">
-                    <p>{item.answer}</p>
+                  <div className="mt-4 pt-4 border-t border-[#4a2372]/10 text-xs sm:text-sm text-[#463f52] leading-relaxed font-normal pl-11 animate-fade-in">
+                    <p>{faq.answer}</p>
+                    {faq.category && (
+                      <span className="inline-block mt-3 text-[11px] font-mono font-bold text-[#4a2372] bg-[#4a2372]/10 px-2 py-0.5 rounded">
+                        Category: {faq.category}
+                      </span>
+                    )}
                   </div>
                 )}
               </div>
@@ -113,17 +86,19 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
           })}
         </div>
 
-        {/* Bottom Callout */}
-        <div className="mt-10 text-center">
-          <p className="text-sm font-medium text-zinc-700 mb-3">
-            Have a custom requirement or question not listed here?
-          </p>
-          <button
-            onClick={onOpenQuoteModal}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-zinc-50 border border-zinc-300 text-xs sm:text-sm font-bold text-[#111111] hover:text-[#FF5A1F] transition-all shadow-2xs cursor-pointer"
-          >
-            <span>Ask Us Directly</span>
-            <ArrowRight className="w-4 h-4 text-[#FF5A1F]" />
+        {/* Still have questions card */}
+        <div className="max-w-4xl mx-auto card card--tint-purple mt-8 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h4 className="text-lg font-black uppercase text-[#17111f]">
+              Have a question not listed here?
+            </h4>
+            <p className="text-xs sm:text-sm text-[#463f52] mt-1">
+              Ask us directly via WhatsApp or schedule a quick discovery call.
+            </p>
+          </div>
+          <button onClick={onOpenQuoteModal} className="btn btn--primary flex-shrink-0">
+            <span>Ask Our Engineering Team</span>
+            <ArrowRight className="w-4 h-4 ml-1" />
           </button>
         </div>
       </div>

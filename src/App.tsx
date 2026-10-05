@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { TrustBands } from './components/TrustBands';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { PricingSection } from './components/PricingSection';
@@ -19,6 +20,7 @@ import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { FinalCtaSection } from './components/FinalCtaSection';
 import { Footer } from './components/Footer';
+import { WhatsAppButton } from './components/WhatsAppButton';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { QuickQuoteModal } from './components/QuickQuoteModal';
 import { LegalModal } from './components/LegalModal';
@@ -36,80 +38,101 @@ export default function App() {
   };
 
   const handleSelectIndustry = (industryName: string) => {
-    handleOpenQuote(`${industryName} Website`);
+    handleOpenQuote(`${industryName} Website Build`);
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#111111] antialiased selection:bg-[#FF5A1F]/20 selection:text-[#FF5A1F]">
-      {/* Top Sticky Navigation Bar */}
+    <div className="relative min-h-screen text-[#17111f] overflow-x-clip">
+      {/* Accessible Skip Link */}
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
+      {/* LeadBricks Ambient Animated Background with Drifting Orbs & Masked Grid */}
+      <div className="ambient" aria-hidden="true">
+        <div className="ambient__orb ambient__orb--purple" />
+        <div className="ambient__orb ambient__orb--cyan" />
+        <div className="ambient__orb ambient__orb--pink" />
+        <div className="ambient__orb ambient__orb--yellow" />
+        <div className="ambient__grid" />
+      </div>
+
+      {/* Floating Glass Navbar */}
       <Navbar onOpenQuoteModal={() => handleOpenQuote('General Inquiry')} />
 
-      <main>
-        {/* 01. Hero Section */}
+      {/* Main Content */}
+      <main id="main-content">
+        {/* 01. Bento Grid Hero Section */}
         <Hero onOpenQuoteModal={() => handleOpenQuote('New Project Consultation')} />
 
-        {/* 02. About Section */}
+        {/* 02. Iconic Double-Angled Crossing Marquee Ribbons */}
+        <TrustBands />
+
+        {/* 03. About Aakar Digital Bento Grid */}
         <AboutSection onOpenQuoteModal={() => handleOpenQuote('About Consultation')} />
 
-        {/* 03. Services Section */}
+        {/* 04. 12-Column Services Bento Grid */}
         <ServicesSection onSelectService={(service) => handleOpenQuote(`Service: ${service}`)} />
 
-        {/* 04. Pricing Section */}
+        {/* 05. Transparent Pricing Packages with Filter Tabs */}
         <PricingSection onSelectTier={(tier) => handleOpenQuote(`Pricing Tier: ${tier}`)} />
 
-        {/* 05. 10-Step Process Section */}
+        {/* 06. 10-Step Disciplined Process Stepper */}
         <ProcessSection />
 
-        {/* 06. Why Choose Aakar Digital Section */}
+        {/* 07. Why Choose Us Tinted Bento Cards */}
         <WhyChooseUsSection onOpenQuoteModal={() => handleOpenQuote('Aakar Discovery Session')} />
 
-        {/* 07. AI-Assisted Development Section */}
+        {/* 08. AI-Assisted Development Deep Night Panel */}
         <AiDevelopmentSection />
 
-        {/* 08. Industries We Serve & Technical Expertise */}
+        {/* 09. Domain Specialization / Industries We Serve */}
         <ExpertiseSection onSelectIndustry={handleSelectIndustry} />
 
-        {/* 09. Our Work & Concept Demos */}
+        {/* 10. Selected Portfolio & Concept Demos Bento */}
         <WorkSection
           onSelectProject={(project) => setSelectedProject(project)}
           onOpenQuoteModal={() => handleOpenQuote('Portfolio Inspired Website')}
         />
 
-        {/* 10. Structured Case Studies Section */}
+        {/* 11. Structured Case Studies with Quantitative Metrics */}
         <CaseStudiesSection />
 
-        {/* 11. Technology Stack Section */}
+        {/* 12. Modern Technical Stack Grid */}
         <TechnologySection />
 
-        {/* 12. Quality & Rigorous Testing Section */}
+        {/* 13. Quality & Rigorous Testing Standard */}
         <QualitySection />
 
-        {/* 13. Website Launch & Ongoing Support Section */}
+        {/* 14. Website Launch Stages & Ongoing Care */}
         <LaunchSupportSection />
 
-        {/* 14. Testimonials & Client Feedback Standard */}
+        {/* 15. Verified Client Feedback */}
         <TestimonialsSection />
 
-        {/* 15. Mission & Vision Section */}
+        {/* 16. Mission & Long-Term Vision */}
         <MissionVisionSection />
 
-        {/* 16. Frequently Asked Questions Section */}
+        {/* 17. Frequently Asked Questions Accordion */}
         <FaqSection onOpenQuoteModal={() => handleOpenQuote('FAQ Clarification')} />
 
-        {/* 17. Contact Us & Interactive Inquiry Section */}
+        {/* 18. Split Contact & Project Inquiry Bento */}
         <ContactSection />
 
-        {/* 18. Final Call to Action Section */}
+        {/* 19. Final High-Impact Night CTA Banner */}
         <FinalCtaSection onOpenQuoteModal={() => handleOpenQuote('Start Website Project')} />
       </main>
 
-      {/* 19. Global Footer */}
+      {/* 20. LeadBricks Night Footer Panel */}
       <Footer
         onOpenPrivacyModal={() => setLegalModalType('privacy')}
         onOpenTermsModal={() => setLegalModalType('terms')}
       />
 
-      {/* Interactive Project Details Modal */}
+      {/* Floating WhatsApp Action Pill with Live Pulse */}
+      <WhatsAppButton />
+
+      {/* Project Details Modal */}
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}

@@ -1,107 +1,87 @@
 import React from 'react';
-import { Target, Compass, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Target, Compass, Sparkles } from 'lucide-react';
 
 export const MissionVisionSection: React.FC = () => {
   return (
-    <section id="mission-vision" className="py-20 md:py-28 bg-[#FAF9F6] border-t border-zinc-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-mono font-bold uppercase tracking-[0.2em] mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Guiding Principles</span>
+    <section id="mission-vision" className="section mission-vision" aria-labelledby="mv-title">
+      <div className="container">
+        {/* LeadBricks Section Header */}
+        <div className="section-head section-head--center mb-12 sm:mb-16">
+          <div className="eyebrow inline-flex items-center gap-2 mb-3">
+            <span className="brick brick--purple w-2 h-2 rounded-xs" />
+            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
+              OUR GUIDING PURPOSE
+            </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12] mb-4">
-            <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1.5">
-              Mission
-            </span>{' '}
-            & <span className="text-[#FF5A1F] font-heading font-extrabold">Vision.</span>
+          <h2 id="mv-title" className="display section-head__title">
+            MISSION & <br />
+            <span className="accent">VISION.</span>
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
-            The enduring principles that guide every client interaction, project roadmap, and line
-            of code at Aakar Digital.
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+            Building digital foundations that stand the test of time through clarity, craft, and
+            steadfast responsibility.
           </p>
         </div>
 
-        {/* 2 Balanced Editorial Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* 2-Card Split Bento */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Mission Card */}
-          <div className="bg-white rounded-3xl p-8 sm:p-10 border border-zinc-200/90 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
+          <div className="card p-7 sm:p-10 flex flex-col justify-between hover:shadow-lift transition-all duration-300">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center mb-6">
-                <Target className="w-6 h-6" />
+              <div className="flex items-center justify-between mb-6">
+                <span className="w-12 h-12 rounded-2xl bg-[#4a2372]/10 text-[#4a2372] grid place-items-center">
+                  <Target className="w-6 h-6 stroke-[2.2]" />
+                </span>
+                <span className="glass-chip text-xs font-bold text-[#4a2372]">
+                  Our Daily Mission
+                </span>
               </div>
 
-              <span className="text-xs font-mono font-bold text-[#FF5A1F] uppercase tracking-wider block mb-2">
-                Purpose
-              </span>
-
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 mb-5">
-                Our Mission
+              <h3 className="text-2xl sm:text-3xl font-black uppercase text-[#17111f] mb-4 tracking-tight">
+                To Give Ideas A Clear, Reliable Digital Form.
               </h3>
 
-              <p className="text-base text-zinc-700 leading-relaxed mb-6 font-normal">
-                Our mission is to help businesses build a strong digital presence through websites
-                that are{' '}
-                <strong className="text-zinc-950 font-bold">
-                  well designed, fully functional, and genuinely useful
-                </strong>
-                . We aim to make professional web development accessible to businesses of all sizes
-                by combining modern technology with careful, human-led quality control, so every
-                client receives a website they can rely on.
+              <p className="text-base text-[#463f52] leading-relaxed mb-6 font-normal">
+                To empower ambitious businesses with digital experiences, websites, and applications
+                that are meticulously architected, effortlessly usable, and strictly aligned with real
+                commercial growth.
               </p>
             </div>
 
-            <div className="pt-6 border-t border-zinc-100 flex flex-wrap gap-2 text-xs font-semibold text-zinc-600">
-              <span className="px-3 py-1 rounded-full bg-[#FAF9F6] border border-zinc-200">
-                Well Designed
-              </span>
-              <span className="px-3 py-1 rounded-full bg-[#FAF9F6] border border-zinc-200">
-                Fully Functional
-              </span>
-              <span className="px-3 py-1 rounded-full bg-[#FAF9F6] border border-zinc-200">
-                Genuinely Useful
-              </span>
+            <div className="pt-4 border-t border-[#4a2372]/10 flex items-center justify-between text-xs font-bold text-[#776f85] uppercase">
+              <span>Purposeful Execution</span>
+              <span>Devotion to Craft</span>
             </div>
           </div>
 
           {/* Vision Card */}
-          <div className="bg-white rounded-3xl p-8 sm:p-10 border border-zinc-200/90 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
+          <div className="card card--dark p-7 sm:p-10 flex flex-col justify-between hover:shadow-lift transition-all duration-300">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-zinc-900 text-[#FF5A1F] flex items-center justify-center mb-6">
-                <Compass className="w-6 h-6" />
+              <div className="flex items-center justify-between mb-6">
+                <span className="w-12 h-12 rounded-2xl bg-white/10 text-[#fdb52b] grid place-items-center">
+                  <Compass className="w-6 h-6 stroke-[2.2]" />
+                </span>
+                <span className="glass-chip text-xs font-bold text-white">
+                  Long-Term Vision
+                </span>
               </div>
 
-              <span className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider block mb-2">
-                Long-Term Horizon
-              </span>
-
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 mb-5">
-                Our Vision
+              <h3 className="text-2xl sm:text-3xl font-black uppercase text-white mb-4 tracking-tight">
+                To Be Odisha's Most Trusted Digital Engineering Studio.
               </h3>
 
-              <p className="text-base text-zinc-700 leading-relaxed mb-6 font-normal">
-                Our vision is to grow into a trusted web development partner for businesses around the
-                world, known for a{' '}
-                <strong className="text-zinc-950 font-bold">
-                  clear process, dependable delivery
-                </strong>
-                , and websites that genuinely support the goals of the people we build them for.
+              <p className="text-base text-white/80 leading-relaxed mb-6 font-normal">
+                To establish a global standard for digital development originating from Kataka,
+                Odisha — celebrated for uncompromised engineering quality, transparent client
+                relationships, and lasting commercial success.
               </p>
             </div>
 
-            <div className="pt-6 border-t border-zinc-100 flex flex-wrap gap-2 text-xs font-semibold text-zinc-600">
-              <span className="px-3 py-1 rounded-full bg-[#FAF9F6] border border-zinc-200">
-                Clear Process
-              </span>
-              <span className="px-3 py-1 rounded-full bg-[#FAF9F6] border border-zinc-200">
-                Dependable Delivery
-              </span>
-              <span className="px-3 py-1 rounded-full bg-[#FAF9F6] border border-zinc-200">
-                Real Business Support
-              </span>
+            <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-[#fdb52b] uppercase">
+              <span>Rooted in Odisha</span>
+              <span>Built for the World</span>
             </div>
           </div>
         </div>

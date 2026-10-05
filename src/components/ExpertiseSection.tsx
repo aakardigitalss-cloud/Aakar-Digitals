@@ -1,161 +1,138 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
-  HardHat,
-  Building2,
   Stethoscope,
-  Hotel,
-  UtensilsCrossed,
   ShoppingBag,
+  UtensilsCrossed,
+  Building2,
   Briefcase,
-  Zap,
-  Factory,
   GraduationCap,
-  UserCheck,
-  Palette,
-  Sparkles,
-  CheckCircle2,
   ArrowRight,
 } from 'lucide-react';
-import { EXPERTISE_ITEMS, INDUSTRIES_ITEMS } from '../data/content';
 
 interface ExpertiseSectionProps {
-  onSelectIndustry?: (industry: string) => void;
+  onSelectIndustry: (industryName: string) => void;
 }
 
 export const ExpertiseSection: React.FC<ExpertiseSectionProps> = ({ onSelectIndustry }) => {
-  const [activeTab, setActiveTab] = useState<'industries' | 'expertise'>('industries');
-
-  const getIndustryIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'HardHat':
-        return HardHat;
-      case 'Building2':
-        return Building2;
-      case 'Stethoscope':
-        return Stethoscope;
-      case 'Hotel':
-        return Hotel;
-      case 'UtensilsCrossed':
-        return UtensilsCrossed;
-      case 'ShoppingBag':
-        return ShoppingBag;
-      case 'Briefcase':
-        return Briefcase;
-      case 'Zap':
-        return Zap;
-      case 'Factory':
-        return Factory;
-      case 'GraduationCap':
-        return GraduationCap;
-      case 'UserCheck':
-        return UserCheck;
-      case 'Palette':
-        return Palette;
-      default:
-        return Building2;
-    }
-  };
+  const industries = [
+    {
+      name: 'Healthcare & Clinics',
+      description: 'Patient appointment booking, practitioner profiles, HIPAA compliance & secure records.',
+      icon: Stethoscope,
+      features: ['Appointment scheduling', 'Doctor directories', 'Mobile-first UX'],
+      badge: 'Healthcare',
+    },
+    {
+      name: 'Retail & E-Commerce',
+      description: 'High-conversion online storefronts, catalog filters, payment gateways, and inventory sync.',
+      icon: ShoppingBag,
+      features: ['Razorpay & Stripe', 'Speed optimized checkout', 'Abandoned cart flows'],
+      badge: 'E-Commerce',
+    },
+    {
+      name: 'Hospitality & Food',
+      description: 'Interactive digital menus, reservation flows, ambiance showcases, and location maps.',
+      icon: UtensilsCrossed,
+      features: ['Table reservations', 'Online ordering', 'Instant WhatsApp orders'],
+      badge: 'Hospitality',
+    },
+    {
+      name: 'Real Estate & Builders',
+      description: 'High-impact project galleries, floor plan viewers, virtual tour embeds, and lead funnels.',
+      icon: Building2,
+      features: ['Interactive masterplans', 'Brochure downloads', 'Verified leads'],
+      badge: 'Real Estate',
+    },
+    {
+      name: 'Professional Services',
+      description: 'Credibility-building portfolios, service architecture, case studies, and client portals.',
+      icon: Briefcase,
+      features: ['Lead capture forms', 'Service showcases', 'SEO authority'],
+      badge: 'Corporate',
+    },
+    {
+      name: 'Education & Training',
+      description: 'Course curriculum catalogs, enrollment pipelines, student feedback, and event listings.',
+      icon: GraduationCap,
+      features: ['Course enrollment', 'Resource downloads', 'Campus showcase'],
+      badge: 'Education',
+    },
+  ];
 
   return (
-    <section id="expertise" className="py-20 md:py-28 bg-[#FAF9F6] border-t border-zinc-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0E8] text-[#FF5A1F] text-xs font-mono font-bold uppercase tracking-[0.2em] mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Scope & Domains</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-[-0.03em] leading-[1.12]">
-              Industries We Serve &{' '}
-              <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-[#111111] mr-1">
-                Our
-              </span>
-              <span className="text-[#FF5A1F] font-heading font-extrabold">Expertise.</span>
-            </h2>
-            <p className="mt-4 text-base sm:text-lg md:text-xl text-zinc-600 font-sans font-normal leading-[1.65]">
-              We work with businesses across a wide range of industries, adapting our technical and
-              design approach to each one's specific operational needs.
-            </p>
+    <section id="industries" className="section industries" aria-labelledby="industries-title">
+      <div className="container">
+        {/* LeadBricks Section Header */}
+        <div className="section-head section-head--center mb-12 sm:mb-16">
+          <div className="eyebrow inline-flex items-center gap-2 mb-3">
+            <span className="brick brick--purple w-2 h-2 rounded-xs" />
+            <span className="font-bold tracking-widest text-[#4a2372] text-xs uppercase">
+              DOMAINS WE SPECIALIZE IN
+            </span>
           </div>
 
-          {/* Interactive Toggle */}
-          <div className="inline-flex items-center p-1 bg-zinc-200/80 rounded-2xl text-xs font-bold">
-            <button
-              onClick={() => setActiveTab('industries')}
-              className={`px-5 py-2 rounded-xl transition-all ${
-                activeTab === 'industries'
-                  ? 'bg-white text-zinc-900 shadow-sm'
-                  : 'text-zinc-600 hover:text-zinc-900'
-              }`}
-            >
-              12 Industries We Serve
-            </button>
-            <button
-              onClick={() => setActiveTab('expertise')}
-              className={`px-5 py-2 rounded-xl transition-all ${
-                activeTab === 'expertise'
-                  ? 'bg-white text-zinc-900 shadow-sm'
-                  : 'text-zinc-600 hover:text-zinc-900'
-              }`}
-            >
-              12 Technical Expertise Areas
-            </button>
-          </div>
+          <h2 id="industries-title" className="display section-head__title">
+            INDUSTRIES WE <br />
+            <span className="accent">SERVE.</span>
+          </h2>
+
+          <p className="lead text-[#463f52] max-w-2xl mx-auto text-base sm:text-lg mt-4 leading-relaxed font-medium">
+            We build domain-specific solutions tailored to the unique operational workflows and
+            commercial requirements of diverse industries.
+          </p>
         </div>
 
-        {/* View 1: Industries We Serve (12 items) */}
-        {activeTab === 'industries' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 animate-in fade-in duration-200">
-            {INDUSTRIES_ITEMS.map((ind) => {
-              const Icon = getIndustryIcon(ind.icon);
-              return (
-                <div
-                  key={ind.name}
-                  onClick={() => onSelectIndustry?.(ind.name)}
-                  className="bg-white rounded-2xl p-5 border border-zinc-200/90 hover:border-orange-300 shadow-2xs hover:shadow-md transition-all group cursor-pointer flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-11 h-11 rounded-xl bg-[#FFF0E8] text-[#FF5A1F] group-hover:bg-[#FF5A1F] group-hover:text-white transition-colors flex items-center justify-center mb-4">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-base font-bold text-zinc-900 group-hover:text-[#FF5A1F] transition-colors mb-1.5">
-                      {ind.name}
-                    </h3>
-                    <p className="text-xs text-zinc-500 leading-relaxed">
-                      {ind.note}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-xs font-semibold text-zinc-400 group-hover:text-[#FF5A1F]">
-                    <span>Custom Solution</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* View 2: Our Technical Expertise (12 items) */}
-        {activeTab === 'expertise' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 animate-in fade-in duration-200">
-            {EXPERTISE_ITEMS.map((exp, idx) => (
+        {/* 6-Card Bento Grid */}
+        <div className="bento gap-4 sm:gap-6">
+          {industries.map((ind, idx) => {
+            const Icon = ind.icon;
+            return (
               <div
-                key={exp}
-                className="bg-white rounded-2xl p-5 border border-zinc-200/90 shadow-2xs hover:border-orange-300 transition-all flex items-center gap-3.5"
+                key={ind.name}
+                className="card col-span-12 md:col-span-6 lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#FFF0E8] text-[#FF5A1F] flex items-center justify-center flex-shrink-0 font-mono text-xs font-bold">
-                  {(idx + 1).toString().padStart(2, '0')}
-                </div>
                 <div>
-                  <h3 className="text-sm font-bold text-zinc-900">{exp}</h3>
-                  <span className="text-xs text-zinc-500">Core Capability</span>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="w-10 h-10 rounded-xl bg-[#4a2372]/10 text-[#4a2372] grid place-items-center">
+                      <Icon className="w-5 h-5" />
+                    </span>
+                    <span className="glass-chip text-xs font-bold text-[#4a2372]">
+                      {ind.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl font-black uppercase text-[#17111f] mb-2">
+                    {ind.name}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-[#463f52] leading-relaxed mb-6">
+                    {ind.description}
+                  </p>
+
+                  <div className="space-y-2 mb-6">
+                    {ind.features.map((feat, fIdx) => (
+                      <div key={fIdx} className="flex items-center gap-2 text-xs font-semibold text-[#17111f]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#fdb52b]" />
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[#4a2372]/10 flex items-center justify-between">
+                  <span className="text-xs text-[#776f85] font-semibold">Custom Built</span>
+                  <button
+                    onClick={() => onSelectIndustry(ind.name)}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#4a2372] hover:text-[#2A1245] uppercase tracking-wider cursor-pointer"
+                  >
+                    <span>Request Build</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
-            ))}
-          </div>
-        )}
+            );
+          })}
+        </div>
       </div>
     </section>
   );
