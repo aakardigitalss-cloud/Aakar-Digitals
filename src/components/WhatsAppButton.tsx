@@ -10,14 +10,14 @@ export const WhatsAppButton: React.FC = () => {
   )}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 sm:gap-3 max-w-[calc(100vw-2rem)] pointer-events-none" style={{ right: 'max(1rem, env(safe-area-inset-right))', bottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
       {/* Quick Tooltip Popover */}
       {showTooltip && (
-        <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#160a27] text-white text-xs font-semibold shadow-2xl border border-white/10 animate-fade-in">
+        <div className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#111111] text-[#FAF9F6] text-xs font-semibold shadow-2xl border border-white/15 animate-fade-in pointer-events-auto whitespace-nowrap">
           <span>Chat directly with our team</span>
           <button
             onClick={() => setShowTooltip(false)}
-            className="text-white/60 hover:text-white ml-1 p-0.5"
+            className="text-white/60 hover:text-white ml-1 p-0.5 cursor-pointer"
             aria-label="Dismiss tooltip"
           >
             <X className="w-3 h-3" />
@@ -31,18 +31,18 @@ export const WhatsAppButton: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         onMouseEnter={() => setShowTooltip(true)}
-        className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25d366] text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.6)] hover:shadow-[0_16px_36px_-6px_rgba(37,211,102,0.8)] hover:scale-105 active:scale-95 transition-all duration-300 font-bold text-sm select-none"
+        className="group relative flex items-center gap-2 sm:gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full bg-[#25d366] text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.6)] hover:shadow-[0_16px_36px_-6px_rgba(37,211,102,0.8)] hover:scale-105 active:scale-95 transition-all duration-300 font-bold text-sm select-none pointer-events-auto flex-shrink-0"
         aria-label="Chat with Aakar Digital on WhatsApp"
       >
         {/* Pulsing indicator dot */}
-        <span className="relative flex h-3 w-3">
+        <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-white"></span>
         </span>
 
         {/* WhatsApp Icon */}
         <svg
-          className="w-5 h-5 fill-current"
+          className="w-5 h-5 fill-current flex-shrink-0"
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
         >
