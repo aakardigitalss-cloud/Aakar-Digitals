@@ -24,7 +24,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacyModal, onOpenTermsM
     { label: 'About', href: '#about' },
     { label: 'Process', href: '#process' },
     { label: 'Pricing', href: '#pricing' },
-    { label: 'Case Studies', href: '#case-studies' },
     { label: 'FAQ', href: '#faq' },
     { label: 'Contact', href: '#contact' },
   ];

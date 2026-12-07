@@ -10,7 +10,6 @@ import { WhyChooseUsSection } from './components/WhyChooseUsSection';
 import { AiDevelopmentSection } from './components/AiDevelopmentSection';
 import { ExpertiseSection } from './components/ExpertiseSection';
 import { WorkSection } from './components/WorkSection';
-import { CaseStudiesSection } from './components/CaseStudiesSection';
 import { TechnologySection } from './components/TechnologySection';
 import { QualitySection } from './components/QualitySection';
 import { LaunchSupportSection } from './components/LaunchSupportSection';
@@ -94,10 +93,7 @@ export default function App() {
           onOpenQuoteModal={() => handleOpenQuote('Portfolio Inspired Website')}
         />
 
-        {/* 11. Structured Case Studies with Quantitative Metrics */}
-        <CaseStudiesSection />
-
-        {/* 12. Modern Technical Stack Grid */}
+        {/* 11. Modern Technical Stack Grid */}
         <TechnologySection />
 
         {/* 13. Quality & Rigorous Testing Standard */}

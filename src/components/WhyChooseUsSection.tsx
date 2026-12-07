@@ -80,7 +80,9 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
               <div
                 key={item.title}
                 id={`why-card-${idx}`}
-                className={`card ${tint} col-span-12 md:col-span-6 lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1`}
+                className={`card ${tint} col-span-12 md:col-span-6 lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
+                  idx === 2 ? '' : 'hover:-translate-y-1'
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">

@@ -56,17 +56,6 @@ export interface ProjectItem {
   keyFeatures: string[];
 }
 
-export interface CaseStudyItem {
-  id: string;
-  client: string;
-  industry: string;
-  challenge: string;
-  solution: string;
-  development: string;
-  outcome: string;
-  isPlaceholder?: boolean;
-}
-
 export interface TechCategory {
   category: string;
   description: string;

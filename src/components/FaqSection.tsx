@@ -97,7 +97,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
             </p>
           </div>
           <button onClick={onOpenQuoteModal} className="btn btn--primary flex-shrink-0">
-            <span>Ask Our Engineering Team</span>
+            <span>Ask Our Team</span>
             <ArrowRight className="w-4 h-4 ml-1" />
           </button>
         </div>

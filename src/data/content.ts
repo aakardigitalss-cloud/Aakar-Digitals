@@ -4,7 +4,6 @@ import {
   WhyChoosePoint,
   PricingTier,
   ProjectItem,
-  CaseStudyItem,
   TechCategory,
   QualityCheckItem,
   LaunchStep,
@@ -456,29 +455,6 @@ export const CONCEPT_PROJECTS: ProjectItem[] = [
       'Newsletter and early-access onboarding modal',
       'Lighthouse 98 Performance Score',
     ],
-  },
-];
-
-export const CASE_STUDIES_DATA: CaseStudyItem[] = [
-  {
-    id: 'cs-1',
-    client: '[CLIENT: Healthcare Clinic Practice]',
-    industry: '[INDUSTRY: Healthcare / Medical]',
-    challenge: '[CHALLENGE: Outdated website with high bounce rates, lack of mobile support, and phone lines clogged with routine booking queries.]',
-    solution: '[SOLUTION: Complete ground-up redesign with clean typography, mobile-first booking module, and physician credentials clarity.]',
-    development: '[DEVELOPMENT DETAILS: Engineered modular React architecture, integrated automated email alerts for bookings, optimized assets for 0.8s load.]',
-    outcome: '[REAL RESULT: Formatted placeholder — verified metrics will appear once client deployment and quarterly review conclude.]',
-    isPlaceholder: true,
-  },
-  {
-    id: 'cs-2',
-    client: '[CLIENT: Boutique Real Estate Consultancy]',
-    industry: '[INDUSTRY: Real Estate & Property Development]',
-    challenge: '[CHALLENGE: Difficult for buyers to filter listings; properties looked flat on competitor-templated pages; poor local search visibility.]',
-    solution: '[SOLUTION: Tailored architectural UI showcasing high-res architectural renders, dynamic neighborhood filter, and instant WhatsApp inquiry routing.]',
-    development: '[DEVELOPMENT DETAILS: Fast image CDN pipeline, schema.org structured real estate data for local search engines, accessible layout.]',
-    outcome: '[REAL RESULT: Formatted placeholder — verified metrics will appear once client deployment and quarterly review conclude.]',
-    isPlaceholder: true,
   },
 ];
 
