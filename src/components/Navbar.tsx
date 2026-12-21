@@ -126,12 +126,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
               {/* Mobile Burger Toggle */}
               <button
                 id="mobile-menu-toggle-btn"
+                type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="nav__burger lg:hidden"
                 aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
                 aria-expanded={mobileMenuOpen}
               >
-                {mobileMenuOpen ? <X className="w-5 h-5 text-[#2A1245]" /> : <Menu className="w-5 h-5 text-[#2A1245]" />}
+                {mobileMenuOpen ? (
+                  <X className="w-5 h-5 text-[#17111f]" strokeWidth={2.5} aria-hidden="true" />
+                ) : (
+                  <Menu className="w-5 h-5 text-white" strokeWidth={2.25} aria-hidden="true" />
+                )}
               </button>
             </div>
           </div>
