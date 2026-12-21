@@ -1,12 +1,15 @@
 import React from 'react';
 import { ArrowRight, Code, Database, Sparkles, Heart, Zap, Play } from 'lucide-react';
+import { motion } from 'motion/react';
 import { BRAND_DATA } from '../data/content';
+import { MagneticButton, useMagneticMotion } from './ui/MotionPrimitives';
 
 interface HeroProps {
   onOpenQuoteModal: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
+  const startCtaMagnetic = useMagneticMotion(9, 1.5);
   const scrollToServices = () => {
     const el = document.getElementById('services');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -58,26 +61,39 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
                 clients worldwide.
               </p>
 
-              {/* Dual Action Buttons (Standardized Hierarchy - Fix Issue 4) */}
+              {/* Dual Action Buttons with Magnetic Cursor Parallax */}
               <div className="hero__actions flex flex-wrap items-center gap-3.5 mt-8">
-                <button
+                <motion.button
+                  ref={startCtaMagnetic.ref}
+                  data-magnetic-managed="true"
+                  style={{ x: startCtaMagnetic.btnX, y: startCtaMagnetic.btnY }}
+                  onPointerMove={startCtaMagnetic.onPointerMove}
+                  onPointerLeave={startCtaMagnetic.onPointerLeave}
+                  whileTap={{ scale: 0.97 }}
                   id="hero-start-project-cta"
                   onClick={onOpenQuoteModal}
                   className="btn btn--primary"
                 >
-                  <span>Start a Project</span>
-                  <span className="arrow-swap" aria-hidden="true">
+                  <motion.span style={{ x: startCtaMagnetic.innerX, y: startCtaMagnetic.innerY }}>
+                    Start a Project
+                  </motion.span>
+                  <motion.span
+                    style={{ x: startCtaMagnetic.innerX, y: startCtaMagnetic.innerY }}
+                    className="arrow-swap"
+                    aria-hidden="true"
+                  >
                     <ArrowRight className="w-4 h-4" />
-                  </span>
-                </button>
+                  </motion.span>
+                </motion.button>
 
-                <button
+                <MagneticButton
                   id="hero-explore-services-cta"
                   onClick={scrollToServices}
                   className="btn btn--ghost"
+                  strength={7}
                 >
                   <span>Explore Services</span>
-                </button>
+                </MagneticButton>
               </div>
             </div>
 
@@ -106,8 +122,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
                 <span className="hero__live" aria-hidden="true" />
                 <span className="text-xs font-bold text-[#17111f]">Production Ready</span>
               </span>
-              <span className="arrow-swap">
-                <ArrowRight className="w-4 h-4 text-[#4a2372] group-hover:translate-x-1 transition-transform" />
+              <span className="arrow-swap" aria-hidden="true">
+                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4" />
               </span>
             </div>
 
@@ -247,10 +264,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
 
           {/* AI-Assisted Workflow Card */}
           <div
-            onClick={() => {
-              const el = document.getElementById('ai-development');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
+            onClick={scrollToProcess}
             className="hero__auto card card--tint-cyan p-6 cursor-pointer group flex flex-col justify-between"
             role="button"
             tabIndex={0}

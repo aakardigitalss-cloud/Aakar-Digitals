@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowRight, Eye } from 'lucide-react';
 import { CONCEPT_PROJECTS } from '../data/content';
 import { ProjectItem } from '../types';
+import { LiquidHeartButton, MagneticButton } from './ui/MotionPrimitives';
 
 import restaurantImg from '../assets/images/portfolio_restaurant_1789285468584.jpg';
 import healthcareImg from '../assets/images/portfolio_healthcare_1789285490565.jpg';
@@ -17,6 +18,12 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
   onSelectProject,
   onOpenQuoteModal,
 }) => {
+  const [likedIds, setLikedIds] = useState<Record<string, boolean>>({});
+
+  const toggleLike = (id: string) => {
+    setLikedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   const getProjectImage = (id: string, idx: number) => {
     switch (id) {
       case 'bhojan':
@@ -86,6 +93,11 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                     </div>
 
                     <div className="absolute bottom-3 right-3 flex items-center gap-2">
+                      <LiquidHeartButton
+                        liked={!!likedIds[project.id]}
+                        onToggle={() => toggleLike(project.id)}
+                        ariaLabel={`Favorite ${project.name}`}
+                      />
                       <button
                         onClick={() => onSelectProject(project)}
                         className="p-2.5 rounded-full bg-white/90 hover:bg-white text-[#17111f] shadow-md transition-all cursor-pointer"
@@ -159,10 +171,10 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
               We design and engineer bespoke solutions with verified performance.
             </p>
           </div>
-          <button onClick={onOpenQuoteModal} className="btn btn--primary flex-shrink-0">
+          <MagneticButton onClick={onOpenQuoteModal} className="btn btn--primary flex-shrink-0">
             <span>Request Bespoke Proposal</span>
             <ArrowRight className="w-4 h-4 ml-1" />
-          </button>
+          </MagneticButton>
         </div>
       </div>
     </section>

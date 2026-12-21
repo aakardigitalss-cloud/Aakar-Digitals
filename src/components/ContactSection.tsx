@@ -1,22 +1,56 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, Trash2 } from 'lucide-react';
 import { BRAND_DATA } from '../data/content';
 import { ContactFormData } from '../types';
+import {
+  TabPillGlide,
+  VelocityTiltSlider,
+  HoldToConfirmButton,
+  ButtonToProgress,
+} from './ui/MotionPrimitives';
+
+const BUDGET_TIERS = [
+  '₹7,000 – ₹12,000',
+  '₹12,000 – ₹25,000',
+  '₹25,000 – ₹50,000',
+  '₹50,000 – ₹1,00,000',
+  '₹1,00,000+',
+];
 
 export const ContactSection: React.FC = () => {
+  const [budgetStep, setBudgetStep] = useState(3);
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
     businessName: '',
     email: '',
     country: '',
     projectType: 'Website Design & Development',
-    budget: '₹50,000 – ₹1,00,000',
+    budget: BUDGET_TIERS[3],
     timeline: 'Within 1 Month',
     projectDetails: '',
   });
 
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const hasDraft = Boolean(
+    formData.name || formData.businessName || formData.email || formData.country || formData.projectDetails
+  );
+
+  const handleClearDraft = () => {
+    setFormData({
+      name: '',
+      businessName: '',
+      email: '',
+      country: '',
+      projectType: 'Website Design & Development',
+      budget: BUDGET_TIERS[3],
+      timeline: 'Within 1 Month',
+      projectDetails: '',
+    });
+    setBudgetStep(3);
+    setErrors({});
+  };
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -215,21 +249,55 @@ export const ContactSection: React.FC = () => {
                       01. Select Project Type
                     </span>
                     <div className="flex flex-wrap gap-2">
-                      {projectTypes.map((type) => (
-                        <button
-                          key={type}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, projectType: type })}
-                          className={`text-xs font-bold px-3.5 py-2 rounded-full transition-all cursor-pointer ${
-                            formData.projectType === type
-                              ? 'bg-[#4a2372] text-white shadow-xs'
-                              : 'bg-white text-[#463f52] border border-[#4a2372]/15 hover:border-[#4a2372]/40'
-                          }`}
-                        >
-                          {type}
-                        </button>
-                      ))}
+                      {projectTypes.map((type) => {
+                        const isSelected = formData.projectType === type;
+                        return (
+                          <button
+                            key={type}
+                            type="button"
+                            onClick={() => setFormData({ ...formData, projectType: type })}
+                            className={`relative text-xs font-bold px-3.5 py-2 rounded-full transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'text-white'
+                                : 'bg-white text-[#463f52] border border-[#4a2372]/15 hover:border-[#4a2372]/40'
+                            }`}
+                          >
+                            {isSelected && (
+                              <TabPillGlide
+                                layoutId="contact-project-type-pill"
+                                className="absolute inset-0 rounded-full bg-[#4a2372] shadow-xs"
+                              />
+                            )}
+                            <span className={`relative z-10 transition-colors ${isSelected ? 'text-white' : 'text-[#463f52]'}`}>
+                              {type}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
+                  </div>
+
+                  {/* 02. Interactive Velocity-Tilt Budget Range Slider */}
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-xs font-mono font-bold uppercase text-[#4a2372] tracking-wider">
+                        02. Estimated Investment Range
+                      </span>
+                      <span className="text-xs font-mono font-bold text-[#17111f]">
+                        {formData.budget}
+                      </span>
+                    </div>
+                    <VelocityTiltSlider
+                      value={budgetStep}
+                      min={0}
+                      max={BUDGET_TIERS.length - 1}
+                      step={1}
+                      onChange={(stepIdx) => {
+                        setBudgetStep(stepIdx);
+                        setFormData({ ...formData, budget: BUDGET_TIERS[stepIdx] });
+                      }}
+                      formatLabel={(idx) => BUDGET_TIERS[idx]}
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -308,14 +376,29 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <span className="text-xs text-[#776f85]">
-                      🔒 100% confidential. No spam, ever.
-                    </span>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="text-xs text-[#776f85]">
+                        🔒 100% confidential. No spam, ever.
+                      </span>
+                      {hasDraft && (
+                        <HoldToConfirmButton
+                          onConfirm={handleClearDraft}
+                          label="Hold to Clear"
+                          holdingLabel="Keep holding..."
+                          icon={<Trash2 className="w-3.5 h-3.5" />}
+                        />
+                      )}
+                    </div>
 
-                    <button type="submit" className="btn btn--primary w-full sm:w-auto">
-                      <span>Submit Project Inquiry</span>
-                      <Send className="w-4 h-4 ml-1" />
-                    </button>
+                    <ButtonToProgress
+                      type="submit"
+                      idleLabel="Submit Project Inquiry"
+                      doneLabel="Inquiry Sent"
+                      icon={<Send className="w-4 h-4 ml-1" />}
+                      onTrigger={validate}
+                      onComplete={() => setSubmitted(true)}
+                      className="btn btn--primary w-full sm:w-auto"
+                    />
                   </div>
                 </form>
               )}

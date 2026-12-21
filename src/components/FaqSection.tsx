@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
-import { Plus, Minus, ArrowRight, HelpCircle } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Plus, Minus, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import { FAQ_DATA } from '../data/content';
+import { SearchExpand, MagneticButton } from './ui/MotionPrimitives';
 
 interface FaqSectionProps {
   onOpenQuoteModal: () => void;
@@ -8,6 +10,18 @@ interface FaqSectionProps {
 
 export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [query, setQuery] = useState('');
+
+  const filteredFaqs = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return FAQ_DATA;
+    return FAQ_DATA.filter(
+      (f) =>
+        f.question.toLowerCase().includes(q) ||
+        f.answer.toLowerCase().includes(q) ||
+        (f.category && f.category.toLowerCase().includes(q))
+    );
+  }, [query]);
 
   const toggle = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
@@ -36,54 +50,85 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
           </p>
         </div>
 
+        {/* Search Expand Bar */}
+        <div className="max-w-4xl mx-auto mb-6 flex items-center justify-between gap-3">
+          <span className="text-xs font-mono font-bold text-[#776f85]">
+            {filteredFaqs.length} {filteredFaqs.length === 1 ? 'Question' : 'Questions'}
+          </span>
+          <SearchExpand
+            value={query}
+            onChange={(val) => {
+              setQuery(val);
+              setOpenIndex(0);
+            }}
+            placeholder="Search pricing, timeline, SEO..."
+          />
+        </div>
+
         {/* FAQ Accordion List */}
         <div className="max-w-4xl mx-auto space-y-4">
-          {FAQ_DATA.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={faq.question}
-                id={`faq-item-${idx}`}
-                className={`card p-6 sm:p-7 transition-all duration-300 ${
-                  isOpen ? 'shadow-lift border-[#4a2372]/30 ring-1 ring-[#4a2372]/20' : 'hover:border-[#4a2372]/25'
-                }`}
-              >
-                <button
-                  onClick={() => toggle(idx)}
-                  className="w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none"
-                  aria-expanded={isOpen}
+          {filteredFaqs.length === 0 ? (
+            <div className="card p-8 text-center text-sm text-[#463f52]">
+              No matching answers for <strong className="text-[#17111f]">"{query}"</strong>.
+            </div>
+          ) : (
+            filteredFaqs.map((faq, idx) => {
+              const isOpen = openIndex === idx;
+              return (
+                <div
+                  key={faq.question}
+                  id={`faq-item-${idx}`}
+                  className={`card p-6 sm:p-7 transition-all duration-300 ${
+                    isOpen ? 'shadow-lift border-[#4a2372]/30 ring-1 ring-[#4a2372]/20' : 'hover:border-[#4a2372]/25'
+                  }`}
                 >
-                  <div className="flex items-center gap-3.5">
-                    <span className="w-8 h-8 rounded-lg bg-[#4a2372]/10 text-[#4a2372] font-mono font-black text-xs grid place-items-center flex-shrink-0">
-                      0{idx + 1}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-black uppercase text-[#17111f] tracking-tight">
-                      {faq.question}
-                    </h3>
-                  </div>
-
-                  <span
-                    className={`w-8 h-8 rounded-full grid place-items-center flex-shrink-0 transition-transform duration-300 ${
-                      isOpen ? 'bg-[#4a2372] text-white rotate-180' : 'bg-white shadow-2xs text-[#4a2372]'
-                    }`}
+                  <button
+                    onClick={() => toggle(idx)}
+                    className="w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none"
+                    aria-expanded={isOpen}
                   >
-                    {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div className="mt-4 pt-4 border-t border-[#4a2372]/10 text-xs sm:text-sm text-[#463f52] leading-relaxed font-normal pl-11 animate-fade-in">
-                    <p>{faq.answer}</p>
-                    {faq.category && (
-                      <span className="inline-block mt-3 text-[11px] font-mono font-bold text-[#4a2372] bg-[#4a2372]/10 px-2 py-0.5 rounded">
-                        Category: {faq.category}
+                    <div className="flex items-center gap-3.5">
+                      <span className="w-8 h-8 rounded-lg bg-[#4a2372]/10 text-[#4a2372] font-mono font-black text-xs grid place-items-center flex-shrink-0">
+                        0{idx + 1}
                       </span>
+                      <h3 className="text-base sm:text-lg font-black uppercase text-[#17111f] tracking-tight">
+                        {faq.question}
+                      </h3>
+                    </div>
+
+                    <span
+                      className={`w-8 h-8 rounded-full grid place-items-center flex-shrink-0 transition-transform duration-300 ${
+                        isOpen ? 'bg-[#4a2372] text-white rotate-180' : 'bg-white shadow-2xs text-[#4a2372]'
+                      }`}
+                    >
+                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="mt-4 pt-4 border-t border-[#4a2372]/10 text-xs sm:text-sm text-[#463f52] leading-relaxed font-normal pl-11">
+                          <p>{faq.answer}</p>
+                          {faq.category && (
+                            <span className="inline-block mt-3 text-[11px] font-mono font-bold text-[#4a2372] bg-[#4a2372]/10 px-2 py-0.5 rounded">
+                              Category: {faq.category}
+                            </span>
+                          )}
+                        </div>
+                      </motion.div>
                     )}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                  </AnimatePresence>
+                </div>
+              );
+            })
+          )}
         </div>
 
         {/* Still have questions card */}
@@ -96,10 +141,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenQuoteModal }) => {
               Ask us directly via WhatsApp or schedule a quick discovery call.
             </p>
           </div>
-          <button onClick={onOpenQuoteModal} className="btn btn--primary flex-shrink-0">
+          <MagneticButton onClick={onOpenQuoteModal} className="btn btn--primary flex-shrink-0">
             <span>Ask Our Team</span>
             <ArrowRight className="w-4 h-4 ml-1" />
-          </button>
+          </MagneticButton>
         </div>
       </div>
     </section>

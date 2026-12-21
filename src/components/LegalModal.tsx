@@ -13,30 +13,33 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
   const isPrivacy = type === 'privacy';
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#160a27]/75 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-fade-in">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-[150] bg-[#160a27]/45 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fade-in"
+    >
       <div
-        className="card max-w-2xl w-full overflow-hidden shadow-lift border border-[#4a2372]/20 relative my-8"
+        className="max-w-lg w-full max-h-[82vh] flex flex-col rounded-3xl bg-white/65 backdrop-blur-[22px] backdrop-saturate-[180%] overflow-hidden border border-white/90 shadow-[0_0_0_1px_rgba(74,35,114,0.12),0_24px_60px_-20px_rgba(22,10,39,0.45)] relative"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-6 border-b border-[#4a2372]/10 flex items-center justify-between bg-white">
+        <div className="px-5 py-4 border-b border-white/70 flex items-center justify-between bg-white/40 backdrop-blur-md flex-shrink-0">
           <div className="flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-lg bg-[#4a2372]/10 text-[#4a2372] grid place-items-center">
+            <span className="w-8 h-8 rounded-lg bg-[#4a2372]/15 text-[#4a2372] grid place-items-center">
               <Shield className="w-4 h-4" />
             </span>
-            <h3 className="text-lg font-black uppercase text-[#17111f] tracking-tight">
+            <h3 className="text-base sm:text-lg font-black uppercase text-[#17111f] tracking-tight">
               {isPrivacy ? 'Privacy Policy' : 'Terms of Service'}
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[#17111f] grid place-items-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-white/60 hover:bg-white/90 border border-white/80 text-[#17111f] grid place-items-center transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-6 max-h-[60vh] overflow-y-auto text-xs sm:text-sm text-[#463f52] space-y-4 leading-relaxed bg-[#f7f4f8]">
+        <div className="p-5 flex-1 min-h-0 overflow-y-auto text-xs sm:text-sm text-[#463f52] space-y-3.5 leading-relaxed bg-transparent">
           {isPrivacy ? (
             <>
               <p>
@@ -87,7 +90,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
           )}
         </div>
 
-        <div className="p-4 bg-white border-t border-[#4a2372]/10 flex justify-end">
+        <div className="px-5 py-3.5 bg-white/40 backdrop-blur-md border-t border-white/70 flex justify-end flex-shrink-0">
           <button onClick={onClose} className="btn btn--primary btn--sm">
             Close Window
           </button>

@@ -61,7 +61,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         <div className="bento gap-4 sm:gap-6">
           {SERVICES_DATA.map((svc, index) => {
             const Icon = getServiceIcon(svc.id);
-            const isDark = index === 1;
+            const isDark = false;
 
             const colSpan =
               index === 0
@@ -76,8 +76,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               <div
                 key={svc.id}
                 id={`service-card-${svc.id}`}
-                className={`card ${isDark ? 'card--dark' : ''} ${
-                  index === 2 ? 'card--tint-cyan' : index === 3 ? 'card--tint-yellow' : index === 4 ? 'card--tint-pink' : ''
+                className={`card ${
+                  index === 1
+                    ? 'card--tint-purple'
+                    : index === 2
+                    ? 'card--tint-cyan'
+                    : index === 3
+                    ? 'card--tint-yellow'
+                    : index === 4
+                    ? 'card--tint-pink'
+                    : ''
                 } ${colSpan} p-6 sm:p-8 flex flex-col justify-between group transition-all duration-300`}
               >
                 <div>

@@ -34,9 +34,6 @@ export const MissionVisionSection: React.FC = () => {
                 <span className="w-12 h-12 rounded-2xl bg-[#4a2372]/10 text-[#4a2372] grid place-items-center">
                   <Target className="w-6 h-6 stroke-[2.2]" />
                 </span>
-                <span className="glass-chip text-xs font-bold text-[#4a2372]">
-                  Our Daily Mission
-                </span>
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-black uppercase text-[#17111f] mb-4 tracking-tight">

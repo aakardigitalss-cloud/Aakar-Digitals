@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { TrustBands } from './components/TrustBands';
@@ -7,7 +8,6 @@ import { ServicesSection } from './components/ServicesSection';
 import { PricingSection } from './components/PricingSection';
 import { ProcessSection } from './components/ProcessSection';
 import { WhyChooseUsSection } from './components/WhyChooseUsSection';
-import { AiDevelopmentSection } from './components/AiDevelopmentSection';
 import { ExpertiseSection } from './components/ExpertiseSection';
 import { WorkSection } from './components/WorkSection';
 import { TechnologySection } from './components/TechnologySection';
@@ -22,6 +22,7 @@ import { WhatsAppButton } from './components/WhatsAppButton';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { QuickQuoteModal } from './components/QuickQuoteModal';
 import { LegalModal } from './components/LegalModal';
+import { GlobalMagneticButtons } from './components/ui/MotionPrimitives';
 import { ProjectItem } from './types';
 
 export default function App() {
@@ -29,6 +30,15 @@ export default function App() {
   const [selectedTopic, setSelectedTopic] = useState('');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | null>(null);
+  const [modalOrigin, setModalOrigin] = useState<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const capturePointer = (e: PointerEvent) => {
+      setModalOrigin({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener('pointerdown', capturePointer, { capture: true, passive: true });
+    return () => window.removeEventListener('pointerdown', capturePointer, { capture: true });
+  }, []);
 
   const handleOpenQuote = (topic = 'Website Design & Development') => {
     setSelectedTopic(topic);
@@ -40,6 +50,8 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
+    <GlobalMagneticButtons />
     <div className="relative min-h-screen text-[#17111f] overflow-x-clip">
       {/* Accessible Skip Link */}
       <a href="#main-content" className="skip-link">
@@ -80,9 +92,6 @@ export default function App() {
 
         {/* 07. Why Choose Us Tinted Bento Cards */}
         <WhyChooseUsSection onOpenQuoteModal={() => handleOpenQuote('Aakar Discovery Session')} />
-
-        {/* 08. AI-Assisted Development Deep Night Panel */}
-        <AiDevelopmentSection />
 
         {/* 09. Domain Specialization / Industries We Serve */}
         <ExpertiseSection onSelectIndustry={handleSelectIndustry} />
@@ -129,6 +138,7 @@ export default function App() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
         onOpenQuoteWithProject={(pName) => handleOpenQuote(`Inquiry regarding ${pName}`)}
+        origin={modalOrigin}
       />
 
       {/* Quick Discovery / Quote Modal */}
@@ -136,10 +146,12 @@ export default function App() {
         isOpen={isQuoteModalOpen}
         onClose={() => setIsQuoteModalOpen(false)}
         preselectedTopic={selectedTopic}
+        origin={modalOrigin}
       />
 
       {/* Legal & Compliance Modal */}
       <LegalModal type={legalModalType} onClose={() => setLegalModalType(null)} />
     </div>
+    </MotionConfig>
   );
 }

@@ -40,7 +40,7 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onOpenQu
   const cardTints = [
     'card--tint-purple',
     'card--tint-cyan',
-    'card--dark',
+    'card--tint-purple',
     'card--tint-yellow',
     'card--tint-pink',
     '',

@@ -53,7 +53,7 @@ export const QualitySection: React.FC = () => {
 
         {/* 3 Pillar Cards grouping items (Fix Issue 19: replaces repetitive wall of text) */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {categories.map((cat, idx) => {
+          {categories.map((cat) => {
             const Icon = cat.icon;
             return (
               <div
@@ -64,9 +64,6 @@ export const QualitySection: React.FC = () => {
                   <div className="flex items-center justify-between mb-4">
                     <span className="w-10 h-10 rounded-xl bg-[#4a2372]/10 text-[#4a2372] grid place-items-center">
                       <Icon className="w-5 h-5" />
-                    </span>
-                    <span className="glass-chip text-xs font-bold text-[#4a2372]">
-                      Pillar 0{idx + 1}
                     </span>
                   </div>
 

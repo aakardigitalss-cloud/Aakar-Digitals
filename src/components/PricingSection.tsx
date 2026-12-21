@@ -1,13 +1,27 @@
 import React, { useState } from 'react';
 import { Check, ArrowRight, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import { PRICING_TIERS } from '../data/content';
+import {
+  ToggleSquash,
+  TabPillGlide,
+  SkeletonHandoff,
+  MagneticButton,
+} from './ui/MotionPrimitives';
 
 interface PricingSectionProps {
   onSelectTier: (tierName: string) => void;
 }
 
+const USD_PRICES: Record<string, string> = {
+  starter: '$99',
+  business: '$179',
+  premium: '$299',
+  custom: '$449+',
+};
+
 export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) => {
   const [filter, setFilter] = useState<'all' | 'essential' | 'growth'>('all');
+  const [isUsd, setIsUsd] = useState(false);
   const [showComparisonTable, setShowComparisonTable] = useState(false);
 
   const filteredTiers = PRICING_TIERS.filter((tier) => {
@@ -50,45 +64,59 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
             charges. Transparent deliverables from day one.
           </p>
 
-          {/* Filter Tabs */}
-          <div className="flex items-center justify-center gap-2 mt-8">
+          {/* Filter Tabs (Tab Pill Glide) & Currency Switch (Toggle Squash) */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
             <div className="inline-flex items-center p-1.5 rounded-full bg-white border border-[#4a2372]/15 shadow-2xs">
-              <button
-                onClick={() => setFilter('all')}
-                className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
-                  filter === 'all'
-                    ? 'bg-[#4a2372] text-white shadow-xs'
-                    : 'text-[#463f52] hover:text-[#17111f]'
-                }`}
-              >
-                All Packages
-              </button>
-              <button
-                onClick={() => setFilter('essential')}
-                className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
-                  filter === 'essential'
-                    ? 'bg-[#4a2372] text-white shadow-xs'
-                    : 'text-[#463f52] hover:text-[#17111f]'
-                }`}
-              >
-                Websites
-              </button>
-              <button
-                onClick={() => setFilter('growth')}
-                className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
-                  filter === 'growth'
-                    ? 'bg-[#4a2372] text-white shadow-xs'
-                    : 'text-[#463f52] hover:text-[#17111f]'
-                }`}
-              >
-                Custom & Apps
-              </button>
+              {(
+                [
+                  { id: 'all', label: 'All Packages' },
+                  { id: 'essential', label: 'Websites' },
+                  { id: 'growth', label: 'Custom & Apps' },
+                ] as const
+              ).map((tab) => {
+                const active = filter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setFilter(tab.id)}
+                    className={`relative px-4 py-1.5 text-xs font-bold rounded-full transition-colors cursor-pointer ${
+                      active ? 'text-white' : 'text-[#463f52] hover:text-[#17111f]'
+                    }`}
+                  >
+                    {active && (
+                      <TabPillGlide
+                        layoutId="pricing-filter-pill"
+                        className="absolute inset-0 rounded-full bg-[#4a2372] shadow-xs"
+                      />
+                    )}
+                    <span
+                      className={`relative z-10 transition-colors ${
+                        active ? 'text-white' : 'text-[#463f52] hover:text-[#17111f]'
+                      }`}
+                    >
+                      {tab.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="px-4 py-1.5 rounded-full bg-white/80 border border-[#4a2372]/15 shadow-2xs">
+              <ToggleSquash
+                checked={isUsd}
+                onChange={setIsUsd}
+                leftLabel="INR ₹"
+                rightLabel="USD $"
+                ariaLabel="Switch pricing currency between INR and USD"
+              />
             </div>
           </div>
         </div>
 
-        {/* Pricing Cards (Fix Issue 18: Streamlined height & focused on core value proposition) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        {/* Pricing Cards with Skeleton Shimmer Handoff on Filter/Currency Switch */}
+        <SkeletonHandoff triggerKey={`${filter}-${isUsd ? 'usd' : 'inr'}`} className="pt-4 -mt-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch pt-3">
           {filteredTiers.map((tier) => {
             const isFeatured = tier.isPopular || tier.id === 'business';
             const isCustom = tier.id === 'custom';
@@ -158,7 +186,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
                           isFeatured ? 'text-white' : 'text-[#17111f]'
                         }`}
                       >
-                        {tier.priceDisplay}
+                        {isUsd ? USD_PRICES[tier.id] || tier.priceDisplay : tier.priceDisplay}
                       </span>
                       {tier.period && (
                         <span
@@ -206,7 +234,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
 
                 {/* Bottom CTA Button */}
                 <div className="pt-4 border-t border-current/10">
-                  <button
+                  <MagneticButton
+                    strength={6}
                     onClick={() => onSelectTier(tier.name)}
                     className={`w-full py-3 px-6 rounded-full font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
                       isFeatured
@@ -214,14 +243,17 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
                         : 'bg-[#4a2372] text-white hover:bg-[#5b2c8d] shadow-sm'
                     }`}
                   >
-                    <span>Choose {tier.name}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                    <span className={isFeatured ? 'text-[#17111f]' : 'text-white'}>
+                      Choose {tier.name}
+                    </span>
+                    <ArrowRight className={`w-3.5 h-3.5 ${isFeatured ? 'text-[#17111f]' : 'text-white'}`} />
+                  </MagneticButton>
                 </div>
               </div>
             );
           })}
-        </div>
+          </div>
+        </SkeletonHandoff>
 
         {/* Comparison Table Toggle Button (Fix Issue 18) */}
         <div className="mt-12 text-center">

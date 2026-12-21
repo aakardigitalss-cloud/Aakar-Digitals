@@ -96,9 +96,6 @@ export const ExpertiseSection: React.FC<ExpertiseSectionProps> = ({ onSelectIndu
                     <span className="w-10 h-10 rounded-xl bg-[#4a2372]/10 text-[#4a2372] grid place-items-center">
                       <Icon className="w-5 h-5" />
                     </span>
-                    <span className="glass-chip text-xs font-bold text-[#4a2372]">
-                      {ind.badge}
-                    </span>
                   </div>
 
                   <h3 className="text-xl font-bold text-[#17111f] mb-2">

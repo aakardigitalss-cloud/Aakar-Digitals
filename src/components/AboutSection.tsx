@@ -37,7 +37,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
           <div className="card col-span-12 lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <span className="glass-chip text-xs font-bold text-[#4a2372]">Concept & Purpose</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#efe8f8]/85 border border-[#4a2372]/20 backdrop-blur-md px-3 py-1.5 text-xs font-bold tracking-[0.06em] text-[#4a2372]">
+                  Concept & Purpose
+                </span>
                 <span className="text-xs text-[#776f85]">·</span>
                 <span className="text-xs text-[#776f85]">Kataka, Odisha</span>
               </div>
@@ -193,7 +195,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenQuoteModal }) 
                 className="btn btn--primary btn--sm"
               >
                 <span>Consult Our Team</span>
-                <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                <ArrowRight className="w-3.5 h-3.5 mr-3" />
               </button>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { CheckCircle2, ChevronRight } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { PROCESS_STEPS } from '../data/content';
+import { TabPillGlide, SkeletonHandoff } from './ui/MotionPrimitives';
 
 export const ProcessSection: React.FC = () => {
   const [selectedPhase, setSelectedPhase] = useState<number>(0);
@@ -59,11 +60,11 @@ export const ProcessSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Compact Horizontal Progress Tab Bar (Fix Issue 21 & Issue 12) */}
+        {/* Compact Horizontal Progress Tab Bar with Tab Pill Glide */}
         <div
           role="tablist"
           aria-label="Process Phases"
-          className="flex flex-wrap items-center justify-between gap-2 p-1.5 rounded-2xl bg-white border border-[#4a2372]/15 shadow-2xs mb-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-white border border-[#4a2372]/15 shadow-2xs mb-8"
         >
           {phases.map((phase, idx) => {
             const isActive = selectedPhase === idx;
@@ -75,21 +76,31 @@ export const ProcessSection: React.FC = () => {
                 aria-controls={`phase-panel-${phase.phaseNum}`}
                 id={`phase-tab-${phase.phaseNum}`}
                 onClick={() => setSelectedPhase(idx)}
-                className={`flex-1 min-w-[140px] py-2.5 px-4 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2.5 text-left ${
+                className={`relative w-full py-3 px-4 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-2.5 text-center ${
                   isActive
-                    ? 'bg-[#4a2372] text-white shadow-xs'
+                    ? 'text-white'
                     : 'text-[#463f52] hover:bg-[#4a2372]/5'
                 }`}
               >
+                {isActive && (
+                  <TabPillGlide
+                    layoutId="process-phase-pill"
+                    className="absolute inset-0 rounded-xl bg-[#4a2372] shadow-xs"
+                  />
+                )}
                 <span
-                  className={`w-6 h-6 rounded-full text-xs font-mono font-bold grid place-items-center flex-shrink-0 ${
+                  className={`relative z-10 w-6 h-6 rounded-full text-xs font-mono font-bold leading-none grid place-items-center flex-shrink-0 transition-colors ${
                     isActive ? 'bg-[#fdb52b] text-[#17111f]' : 'bg-[#4a2372]/10 text-[#4a2372]'
                   }`}
                 >
                   {phase.phaseNum}
                 </span>
                 {/* H3 heading so heading hierarchy is strictly H2 -> H3 (Fix Issue 12) */}
-                <h3 className="text-xs sm:text-sm font-bold whitespace-nowrap">
+                <h3
+                  className={`relative z-10 text-xs xl:text-sm font-bold leading-none whitespace-nowrap transition-colors ${
+                    isActive ? 'text-white' : 'text-[#463f52]'
+                  }`}
+                >
                   {phase.title}
                 </h3>
               </button>
@@ -97,13 +108,14 @@ export const ProcessSection: React.FC = () => {
           })}
         </div>
 
-        {/* Active Phase Details Bento Card */}
-        <div
-          id={`phase-panel-${phases[selectedPhase].phaseNum}`}
-          role="tabpanel"
-          aria-labelledby={`phase-tab-${phases[selectedPhase].phaseNum}`}
-          className="card p-6 sm:p-10 mb-8 border border-[#4a2372]/15 shadow-soft"
-        >
+        {/* Active Phase Details Bento Card with Skeleton Shimmer Handoff */}
+        <SkeletonHandoff triggerKey={selectedPhase} className="mb-8 rounded-[26px]">
+          <div
+            id={`phase-panel-${phases[selectedPhase].phaseNum}`}
+            role="tabpanel"
+            aria-labelledby={`phase-tab-${phases[selectedPhase].phaseNum}`}
+            className="card p-6 sm:p-10 border border-[#4a2372]/15 shadow-soft"
+          >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-6 mb-8 border-b border-[#4a2372]/10 gap-4">
             <div>
               <span className="kicker text-xs font-bold tracking-wider text-[#4a2372] block mb-1">
@@ -116,9 +128,6 @@ export const ProcessSection: React.FC = () => {
                 {phases[selectedPhase].summary}
               </p>
             </div>
-            <span className="glass-chip self-start text-xs font-bold text-[#4a2372]">
-              {phases[selectedPhase].steps.length} Milestones Included
-            </span>
           </div>
 
           {/* Sub-steps in this phase */}
@@ -152,6 +161,7 @@ export const ProcessSection: React.FC = () => {
             ))}
           </div>
         </div>
+        </SkeletonHandoff>
 
         {/* 10-Step Quick Reference Strip */}
         <div className="card card--tint-purple p-6">
